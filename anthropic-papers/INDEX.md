@@ -4,5 +4,6 @@
 
 | 날짜 | 제목 | 링크 | 노트 파일 |
 |---|---|---|---|
+| 2026-12-10 | A new dwarf planet, hidden in public data | [원문](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) | [노트](./2026-12-10-dwarf-planet-public-data.md) · [시각 자료](./visuals/2026-12-10-shift-and-stack.html) |
 | 2026-12-09 | Coding agents in the social sciences | [원문](https://www.anthropic.com/research/working-papers/2026-03) | [노트](./2026-12-09-coding-agents-social-sciences.md) |
 | 2026-12-08 | Measuring model capabilities for pacing the frontier | [원문](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) | [노트](./2026-12-08-measuring-capabilities-pacing-frontier.md) |
