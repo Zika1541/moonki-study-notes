@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밀어서 겹치기 (shift-and-stack)</title>
+<meta name="claude:search" content="천문학의 shift-and-stack 기법을 움직이는 그림으로 보여 주는 설명 페이지. 투명 필름처럼 겹친 사진들이 천체의 움직임만큼 밀리면서 흐린 점들이 한 점에 모이는 과정을 단계별 애니메이션으로 보고, 아래에서는 잡음 섞인 가짜 망원경 사진으로 속도를 직접 추측하거나 자동 탐색을 돌려 숨은 천체를 찾아본다. 밤하늘 같은 어두운 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 과학 해설, 대학 4학년에게 처음부터 쉽게
+   IDEA: 관측실 라이트박스 위에 겹쳐 놓은 투명 필름 사진들
+   PICTURE: 색이 다른 필름 4장이 실제로 밀리며 점이 한 점으로 모이는 애니메이션
+   COLOUR and TYPE: 밤하늘 #0c0f16 바탕, 필름 4색, 천체는 분홍 #ff5d8f; Noto Sans KR
+   LAYOUT: 상단 큰 애니메이션 + 단계 설명, 아래 직접 해 보는 실험 4칸 */
+:root{color-scheme:dark;--bg:#0c0f16;--panel:#151a25;--line:#2a3142;--ink:#e9edf5;--mute:#9aa4b8;--obj:#ff5d8f;--acc:#5fd3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 8px;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--mute);font-size:17px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-top:20px}
+.fig{position:relative;min-height:360px;background:#070910;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.step-n{color:var(--acc);font-weight:700;font-size:14px}
+.cap h3{margin:0;font-size:22px;line-height:1.25}
+.cap p{margin:0;color:#cfd6e4}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:#1e2533;color:var(--ink);cursor:pointer}
+button:hover{background:#273043}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:#04121a;border-color:var(--acc);font-weight:700}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--acc)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cell h4{margin:0;font-size:16px}
+.cell small{color:var(--mute);font-size:13px;line-height:1.45}
+.px{width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:8px;background:#000;display:block}
+.sl{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px}
+input[type=range]{width:100%;height:32px;accent-color:var(--obj)}
+.badge{font-weight:700;font-size:15px;padding:6px 10px;border-radius:8px;background:#222838;text-align:center}
+.badge.hit{background:var(--obj);color:#1a0610}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.key{border-left:4px solid var(--obj);padding:8px 14px;background:var(--panel);border-radius:0 10px 10px 0;margin:18px 0 0;max-width:70ch}
+a{color:var(--acc)}
+@media(max-width:900px){.lab{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}}
+@media(max-width:420px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>"밀어서 겹치기"를 눈으로 보기</h1>
+  <p class="lead">사진 한 장에서는 안 보이는 천체를, 그 천체가 움직인 만큼 사진을 <b>거꾸로 밀어서</b> 겹치면 한 점으로 모아 볼 수 있어요. 아래 애니메이션은 사진 4장을 색이 다른 <b>투명 필름</b>으로 그렸어요.</p>
+  <div class="stage">
+    <div class="fig" id="fig"><canvas id="cv" aria-label="투명 필름 4장이 밀리며 점이 모이는 애니메이션"></canvas></div>
+    <div class="cap">
+      <div class="dots" id="dots"></div>
+      <div class="step-n" id="sn"></div>
+      <h3 id="st"></h3>
+      <p id="sp"></p>
+      <div class="legend">
+        <span style="--c:#6fb7ff">1번 사진</span><span style="--c:#8de0a0">2번</span><span style="--c:#ffd36b">3번</span><span style="--c:#ff7aa8">4번</span>
+      </div>
+      <div class="ctrl">
+        <button id="prev" aria-label="이전 단계">◀ 이전</button>
+        <button id="play" class="pri">일시정지</button>
+        <button id="next" aria-label="다음 단계">다음 ▶</button>
+      </div>
+    </div>
+  </div>
+  <p class="key"><b>핵심:</b> '밀기'는 사진을 <b>천체가 움직인 거리만큼 반대 방향으로</b> 옮기는 거예요. 그러면 매 사진의 천체가 전부 같은 자리에 와서 빛이 쌓여요. 별은 미리 지워 둬요.</p>
+</section>
+
+<section class="band" style="padding-top:0">
+  <h2>직접 해 보기: 잡음 속에 숨은 천체 찾기</h2>
+  <p>망원경 사진 30장을 흉내 낸 <b>가짜 데이터</b>예요. 천체 하나가 한 장에서는 잡음보다 어둡게, 일정한 속도로 움직이고 있어요. 속도를 추측해서 밀어 겹쳐 보세요.</p>
+  <div class="lab">
+    <div class="cell"><h4>① 사진 한 장</h4><canvas class="px" id="c1" width="64" height="64"></canvas><small>별(흰 점)만 보이고 천체는 잡음에 묻혀서 안 보여요.</small></div>
+    <div class="cell"><h4>② 별에 맞춰 그냥 겹침</h4><canvas class="px" id="c2" width="64" height="64"></canvas><small>별은 더 선명해지지만, 천체는 매번 다른 자리에 있어서 번져서 사라져요.</small></div>
+    <div class="cell"><h4>③ 별 지우고, 내 추측대로 밀어 겹침</h4><canvas class="px" id="c3" width="64" height="64"></canvas>
+      <div class="sl"><label for="vx">가로</label><input type="range" id="vx" min="-10" max="10" step="1" value="0"><output id="ox">0</output></div>
+      <div class="sl"><label for="vy">세로</label><input type="range" id="vy" min="-10" max="10" step="1" value="0"><output id="oy">0</output></div>
+      <div class="badge" id="bd">안 보임</div>
+      <small>값 = 사진 1장당 몇 칸씩 움직였다고 추측하는지 (×0.15칸)</small></div>
+    <div class="cell"><h4>④ 자동 탐색 (경로 441개)</h4><canvas class="px" id="c4" width="21" height="21" style="cursor:crosshair" aria-label="속도 추측별 밝기 지도"></canvas>
+      <button id="go" class="pri">탐색 시작</button>
+      <small>칸 하나 = 추측 하나. 밝을수록 겹쳤을 때 점이 진하게 떴다는 뜻. 칸을 누르면 ③에 그 추측이 들어가요.</small></div>
+  </div>
+  <p class="note">실제 연구에서는 사진 1,000장 이상, 하늘 구역당 경로 최대 25,000개를 시도했어요. 위 실험은 원리를 보여 주려고 만든 가짜 이미지이고, 실제 TESS 사진이 아니에요. 원문: <a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">A new dwarf planet, hidden in public data</a> (Anthropic, 2026-12-08)</p>
+</section>
+
+<script>
+{
+// ---------- 1. 필름 애니메이션 ----------
+const STEPS=[
+ ["사진 4장을 시간 순서로 보면","영상처럼 넘겨 보면 분홍 점 하나가 조금씩 움직여요. 실제로는 이 점이 너무 어두워서 한 장에서는 거의 안 보여요."],
+ ["별에 맞춰 그대로 겹치면","별은 4장 모두 같은 자리라서 진해져요. 천체는 4곳에 흩어져서 각각 흐린 그대로예요."],
+ ["먼저 별을 지워요","모든 사진에 공통으로 있는 것(움직이지 않는 별)을 빼요. 이제 움직이는 것만 남아요."],
+ ["필름을 '거꾸로 밀어요'","천체가 1장마다 움직인 만큼 2번은 1칸, 3번은 2칸, 4번은 3칸 반대 방향으로 밀어요. 필름 테두리가 움직이는 걸 보세요."],
+ ["한 점에 모였어요","4장의 흐린 빛이 같은 자리에 쌓여서 진해졌어요. 이 '움직인 만큼'을 모르니까 실제로는 경우의 수를 수만 가지 시도해요."]
+];
+const COL=["#6fb7ff","#8de0a0","#ffd36b","#ff7aa8"];
+const LW=520,LH=320,OX=170,OY=40,SW=250,SH=170,V=[45,-25],P0=[40,140];
+const STARS=[[22,24],[70,40],[120,18],[200,30],[230,90],[150,70],[95,100],[180,140],[30,80],[215,155],[130,150],[60,160],[240,55],[105,60]];
+const cv=document.getElementById('cv'),fig=document.getElementById('fig'),ctx=cv.getContext('2d');
+const dots=document.getElementById('dots');dots.innerHTML=STEPS.map(()=>'<i></i>').join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step=0,t0=performance.now(),playing=!reduce;const DUR=[3200,2600,2400,3400,2600];
+function setStep(n){step=(n+STEPS.length)%STEPS.length;t0=performance.now();
+  document.getElementById('sn').textContent=`단계 ${step+1} / ${STEPS.length}`;
+  document.getElementById('st').textContent=STEPS[step][0];document.getElementById('sp').textContent=STEPS[step][1];
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=step));}
+function size(){const r=fig.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;}
+const ro1=new ResizeObserver(size);ro1.observe(fig);
+const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+function glow(x,y,r,c,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1;}
+function draw(now){
+  const k=Math.min(1,(now-t0)/DUR[step]);
+  const W=cv.width,H=cv.height,s=Math.min(W/LW,H/LH);
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
+  ctx.setTransform(s,0,0,s,(W-LW*s)/2,(H-LH*s)/2);
+  ctx.globalCompositeOperation='lighter';
+  const flip=Math.floor((now-t0)/700)%4;
+  for(let t=0;t<4;t++){
+    if(step===0&&t!==flip)continue;
+    let shift=0;if(step===3)shift=ease(reduce?1:k);if(step===4)shift=1;
+    const ox=OX-V[0]*t*shift,oy=OY-V[1]*t*shift;
+    let starA=1;if(step===2)starA=1-ease(reduce?1:k);if(step>2)starA=0;
+    ctx.globalAlpha=.9;ctx.strokeStyle=COL[t];ctx.lineWidth=2;ctx.strokeRect(ox,oy,SW,SH);
+    ctx.fillStyle=COL[t];ctx.globalAlpha=.06;ctx.fillRect(ox,oy,SW,SH);ctx.globalAlpha=1;
+    if(step===0){ctx.fillStyle=COL[t];ctx.font='bold 15px "Noto Sans KR",sans-serif';ctx.fillText(`${t+1}번 사진`,ox+8,oy+20);}
+    if(starA>0)for(const[a,b]of STARS){ctx.globalAlpha=starA*(step===0?1:.5);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ox+a,oy+b,2.6,0,7);ctx.fill();}
+    ctx.globalAlpha=1;
+    const px=ox+P0[0]+V[0]*t,py=oy+P0[1]+V[1]*t;
+    glow(px,py,16,'#ff5d8f',step===0?.55:.35);
+    if(step===1||step===2){ctx.strokeStyle=COL[t];ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(px,py,13,0,7);ctx.stroke();ctx.globalAlpha=1;}
+    if(step===3&&t>0&&k<.98){ctx.strokeStyle=COL[t];ctx.lineWidth=2;ctx.globalAlpha=.7;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(OX+P0[0],OY+P0[1]);ctx.stroke();ctx.globalAlpha=1;}
+  }
+  if(step===4){const pulse=.75+.25*Math.sin(now/300);glow(OX+P0[0],OY+P0[1],34,'#ff9fbd',pulse);}
+  ctx.globalCompositeOperation='source-over';
+  if(playing&&now-t0>DUR[step]+900)setStep(step+1);
+  requestAnimationFrame(draw);
+}
+document.getElementById('prev').onclick=()=>setStep(step-1);
+document.getElementById('next').onclick=()=>setStep(step+1);
+const pb=document.getElementById('play');
+pb.onclick=()=>{playing=!playing;pb.textContent=playing?'일시정지':'자동 재생';if(playing)t0=performance.now();};
+if(!playing)pb.textContent='자동 재생';
+setStep(0);requestAnimationFrame(draw);
+
+// ---------- 2. 직접 해 보기 (가짜 데이터) ----------
+const S=64,N=30,STEP=.15,TV=[5,-3];
+let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd());
+function psf(a,x,y,amp){for(let j=Math.floor(y)-3;j<=Math.floor(y)+3;j++)for(let i=Math.floor(x)-3;i<=Math.floor(x)+3;i++){if(i<0||j<0||i>=S||j>=S)continue;a[j*S+i]+=amp*Math.exp(-((i-x)**2+(j-y)**2)/(2*.9*.9));}}
+const stars=Array.from({length:34},()=>[rnd()*S,rnd()*S,3+rnd()*25]);
+const P=[12,44],VV=[TV[0]*STEP,TV[1]*STEP];
+const frames=[];
+for(let t=0;t<N;t++){const a=new Float32Array(S*S);for(let i=0;i<a.length;i++)a[i]=gauss();for(const[x,y,m]of stars)psf(a,x,y,m);psf(a,P[0]+VV[0]*t,P[1]+VV[1]*t,1.7);frames.push(a);}
+const med=new Float32Array(S*S),buf=new Float32Array(N);
+for(let i=0;i<S*S;i++){for(let t=0;t<N;t++)buf[t]=frames[t][i];buf.sort();med[i]=(buf[14]+buf[15])/2;}
+const diff=frames.map(f=>f.map((v,i)=>v-med[i]));
+function stack(vx,vy){const o=new Float32Array(S*S),c=new Uint8Array(S*S);
+  for(let t=0;t<N;t++){const dx=Math.round(vx*t),dy=Math.round(vy*t),f=diff[t];
+    for(let y=0;y<S;y++){const sy=y+dy;if(sy<0||sy>=S)continue;for(let x=0;x<S;x++){const sx=x+dx;if(sx<0||sx>=S)continue;o[y*S+x]+=f[sy*S+sx];c[y*S+x]++;}}}
+  let best=0;for(let i=0;i<o.length;i++){o[i]=c[i]?o[i]/Math.sqrt(c[i]):0;const y=i/S|0,x=i%S;if(c[i]>N*.6&&x>2&&y>2&&x<S-3&&y<S-3&&o[i]>best)best=o[i];}
+  return[o,best];}
+function paint(id,arr,lo,hi,tint){const c=document.getElementById(id),g=c.getContext('2d'),im=g.createImageData(S,S);
+  for(let i=0;i<arr.length;i++){const v=Math.max(0,Math.min(1,(arr[i]-lo)/(hi-lo)))*255;im.data[i*4]=v;im.data[i*4+1]=tint?v*.55:v;im.data[i*4+2]=tint?v*.75:v;im.data[i*4+3]=255;}
+  g.putImageData(im,0,0);}
+paint('c1',frames[0],-1,10);
+const mean=new Float32Array(S*S);for(const f of frames)for(let i=0;i<S*S;i++)mean[i]+=f[i]/N;paint('c2',mean,-.3,10);
+const vx=document.getElementById('vx'),vy=document.getElementById('vy'),bd=document.getElementById('bd');
+function upd(){const a=+vx.value,b=+vy.value;document.getElementById('ox').textContent=a;document.getElementById('oy').textContent=b;
+  const[o,best]=stack(a*STEP,b*STEP);paint('c3',o,-1,6,true);
+  const hit=best>5.2;bd.textContent=hit?`점이 떴다! (밝기 ${best.toFixed(1)})`:`안 보임 (밝기 ${best.toFixed(1)})`;bd.classList.toggle('hit',hit);}
+vx.oninput=upd;vy.oninput=upd;upd();
+// 자동 탐색
+const c4=document.getElementById('c4'),g4=c4.getContext('2d');g4.fillStyle='#000';g4.fillRect(0,0,21,21);
+const score=new Float32Array(441);let running=false;
+function color(v){const k=Math.max(0,Math.min(1,(v-3.4)/4));return`rgb(${Math.round(40+215*k)},${Math.round(30+60*k)},${Math.round(60+90*k)})`;}
+document.getElementById('go').onclick=()=>{if(running)return;running=true;let i=0;g4.fillStyle='#000';g4.fillRect(0,0,21,21);
+  const tick=()=>{for(let n=0;n<14&&i<441;n++,i++){const a=i%21-10,b=(i/21|0)-10;score[i]=stack(a*STEP,b*STEP)[1];g4.fillStyle=color(score[i]);g4.fillRect(a+10,b+10,1,1);}
+    if(i<441)requestAnimationFrame(tick);else{running=false;let m=0;for(let j=1;j<441;j++)if(score[j]>score[m])m=j;
+      vx.value=m%21-10;vy.value=(m/21|0)-10;upd();g4.strokeStyle='#5fd3ff';g4.lineWidth=.25;g4.strokeRect(m%21+.1,(m/21|0)+.1,.8,.8);}};
+  tick();};
+c4.onclick=e=>{const r=c4.getBoundingClientRect();const a=Math.floor((e.clientX-r.left)/r.width*21),b=Math.floor((e.clientY-r.top)/r.height*21);vx.value=a-10;vy.value=b-10;upd();};
+}
+</script>
+</body>
+</html>
