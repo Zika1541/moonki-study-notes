@@ -41,7 +41,7 @@
     "where": "Anthropic 연구 포스트 · 천문학",
     "note": "anthropic-papers/2026-12-10-dwarf-planet-public-data.md",
     "source": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
-    "extra": {"label": "밀어서 겹치기 인터랙티브", "href": "../anthropic-papers/visuals/2026-12-10-shift-and-stack.html"},
+    "extra": {"label": "밀어서 겹치기 애니메이션", "href": "../anthropic-papers/visuals/2026-12-10-shift-and-stack.html"},
     "line": "사진 수천 장을 '천체가 움직였을 만큼' 거꾸로 밀어서 겹치면, 한 장에선 안 보이던 어두운 점이 진하게 뜬다.",
     "cards": [
       "공개된 망원경 사진 속에 아직 못 찾은 큰 천체가 숨어 있을까? 별이 빽빽한 은하수 띠는 사각지대였다",
@@ -97,7 +97,7 @@
     "note": "lab-papers/yonsei-min-song/2026-12-11-jamendo-mt-qa.md",
     "source": "https://aclanthology.org/2026.findings-acl.125/",
     "learning": "learning/2026-12-11-lab-jamendo-mt-qa.md",
-    "extra": {"label": "그림으로 자세히 (시험지 공장)", "href": "visuals/2026-12-11-jamendo-mt-qa.html"},
+    "extra": {"label": "시험지 공장 그림", "href": "visuals/2026-12-11-jamendo-mt-qa.html"},
     "kind": "시험지(벤치마크)를 만든 논문 · 문제를 푸는 AI가 아님",
     "line": "짜장 vs 짬뽕: '어느 게 더 맛있어?'는 시험에 못 내고, '어느 게 더 매워?'는 낸다. 이 시험지는 '뭐가 다른지'를 묻는다.",
     "cards": [

@@ -1,54 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 633" width="1200" height="633" role="img" aria-label="AIM-SciQA: Automatic Inter-document Multi-hop Scientific QA Generation 한눈에 보기">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 687" width="1000" height="687" role="img" aria-label="AIM-SciQA: Automatic Inter-document Multi-hop Scientific QA Generation 한눈에 보기">
 <title>AIM-SciQA: Automatic Inter-document Multi-hop Scientific QA Generation 한눈에 보기</title>
 <style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;}</style>
-<rect x="1" y="1" width="1198" height="631" rx="22" fill="#ffffff" stroke="#ddd6e4" stroke-width="2"/>
-<rect x="40" y="48" width="113" height="30" rx="15" fill="#2a4560"/>
-<text x="54" y="69" font-size="16" font-weight="700" fill="#fff">연구실 논문</text>
-<text x="167" y="69" font-size="16" fill="#5d5666">2026-12-10 · 연세대 송민 교수 연구실 · LREC 2026 · 1/5</text>
-<text x="40" y="122" font-size="36" font-weight="800" fill="#16121c">AIM-SciQA: Automatic Inter-document Multi-hop Scientific</text>
-<text x="40" y="166" font-size="36" font-weight="800" fill="#16121c">QA Generation</text>
-<text x="40" y="206" font-size="17" font-weight="700" fill="#e2432f">⚠ 시험지(데이터셋)를 만든 논문 · 문제를 푸는 AI가 아님</text>
-<rect x="40" y="222" width="4" height="51" rx="2" fill="#2a4560"/>
-<text x="60" y="248" font-size="20" font-weight="400" fill="#5d5666">“AI용 &#x27;통합형 시험지 출제기&#x27;를 만들고 시험을 쳐 봤더니, AI는 지문(논문) 찾기에서 많이 틀렸다.”</text>
-<rect x="40" y="288" width="258" height="218" rx="16" fill="#f5f2f8"/>
-<circle cx="70" cy="318" r="14" fill="#16121c"/>
-<text x="70" y="324" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text>
-<text x="92" y="324" font-size="19" font-weight="800" fill="#16121c">질문</text>
-<text x="56" y="362" font-size="19" font-weight="400" fill="#16121c">LLM이 논문 여러 편을</text>
-<text x="56" y="390" font-size="19" font-weight="400" fill="#16121c">엮어서 추론할 수 있나?</text>
-<text x="56" y="418" font-size="19" font-weight="400" fill="#16121c">그걸 잴 &#x27;두 편을 같이</text>
-<text x="56" y="446" font-size="19" font-weight="400" fill="#16121c">읽어야 풀리는&#x27; 과학</text>
-<text x="56" y="474" font-size="19" font-weight="400" fill="#16121c">시험지가 드물었다</text>
-<path d="M306 388 L318 397 L306 406" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="328" y="288" width="258" height="218" rx="16" fill="#f5f2f8"/>
-<circle cx="358" cy="318" r="14" fill="#16121c"/>
-<text x="358" y="324" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text>
-<text x="380" y="324" font-size="19" font-weight="800" fill="#16121c">한 일</text>
-<text x="344" y="362" font-size="19" font-weight="400" fill="#16121c">논문 한 편짜리 쉬운</text>
-<text x="344" y="390" font-size="19" font-weight="400" fill="#16121c">문제를 대량으로 만들고,</text>
-<text x="344" y="418" font-size="19" font-weight="400" fill="#16121c">짝지은 두 논문의 문제를</text>
-<text x="344" y="446" font-size="19" font-weight="400" fill="#16121c">이어 붙여 어려운 문제를</text>
-<text x="344" y="474" font-size="19" font-weight="400" fill="#16121c">자동 조립했다</text>
-<path d="M593 388 L606 397 L593 406" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="615" y="288" width="258" height="218" rx="16" fill="#e2f6ee"/>
-<circle cx="645" cy="318" r="14" fill="#0f8a5f"/>
-<text x="645" y="324" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text>
-<text x="667" y="324" font-size="19" font-weight="800" fill="#0f8a5f">알게 된 것</text>
-<text x="631" y="362" font-size="19" font-weight="400" fill="#16121c">최신 모델도 사람보다</text>
-<text x="631" y="390" font-size="19" font-weight="400" fill="#16121c">낮았고, 두 번째 논문을</text>
-<text x="631" y="418" font-size="19" font-weight="400" fill="#16121c">스스로 찾아야 하면 더</text>
-<text x="631" y="446" font-size="19" font-weight="400" fill="#16121c">떨어졌다. 약점은 &#x27;엮어</text>
-<text x="631" y="474" font-size="19" font-weight="400" fill="#16121c">읽기&#x27;보다 &#x27;맞는 논문 찾기&#x27;</text>
-<path d="M880 388 L894 397 L880 406" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="902" y="288" width="258" height="218" rx="16" fill="#ffe6e2" stroke="#e2432f" stroke-width="2"/>
-<circle cx="932" cy="318" r="14" fill="#e2432f"/>
-<text x="932" y="324" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
-<text x="954" y="324" font-size="19" font-weight="800" fill="#e2432f">말할 수 없는 것</text>
-<text x="918" y="362" font-size="19" font-weight="400" fill="#16121c">두 편이 꼭 필요한</text>
-<text x="918" y="390" font-size="19" font-weight="400" fill="#16121c">문제라는 보장은 없다.</text>
-<text x="918" y="418" font-size="19" font-weight="400" fill="#16121c">논문 2편·생의학 한 분야만</text>
-<text x="918" y="446" font-size="19" font-weight="400" fill="#16121c">다룬다. 채점 모델이</text>
-<text x="918" y="474" font-size="19" font-weight="400" fill="#16121c">시험도 본다</text>
-<rect x="40" y="532" width="1120" height="61" rx="14" fill="#16121c"/>
-<text x="64" y="569" font-size="20" font-weight="700" fill="#ffffff">엮어 읽기 시험지가 없었다 → 쉬운 문제를 이어 붙여 자동 출제 → AI는 논문 찾기에서 더 약했다 → 다만 2편·한 분야뿐</text>
+<rect x="0.5" y="0.5" width="999" height="686" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="48" y="62" font-size="15" fill="#6b6b6b">연구실 논문 · 2026-12-10 · 연세대 송민 교수 연구실 · LREC 2026 · 1/5</text>
+<text x="48" y="108" font-size="30" font-weight="700" fill="#111111">AIM-SciQA: Automatic Inter-document Multi-hop Scientific</text>
+<text x="48" y="146" font-size="30" font-weight="700" fill="#111111">QA Generation</text>
+<text x="48" y="176" font-size="16" fill="#6b6b6b">시험지(데이터셋)를 만든 논문 · 문제를 푸는 AI가 아님</text>
+<text x="48" y="216" font-size="19" font-weight="400" fill="#111111">AI용 &#x27;통합형 시험지 출제기&#x27;를 만들고 시험을 쳐 봤더니, AI는 지문(논문) 찾기에서 많이 틀렸다.</text>
+<line x1="48" y1="246" x2="952" y2="246" stroke="#d9d9d9" stroke-width="1"/>
+<text x="48" y="290" font-size="16" font-weight="700" fill="#6b6b6b">1. 질문</text>
+<text x="218" y="290" font-size="18" font-weight="400" fill="#111111">LLM이 논문 여러 편을 엮어서 추론할 수 있나? 그걸 잴 &#x27;두 편을 같이 읽어야 풀리는&#x27; 과학</text>
+<text x="218" y="319" font-size="18" font-weight="400" fill="#111111">시험지가 드물었다</text>
+<text x="48" y="363" font-size="16" font-weight="700" fill="#6b6b6b">2. 한 일</text>
+<text x="218" y="363" font-size="18" font-weight="400" fill="#111111">논문 한 편짜리 쉬운 문제를 대량으로 만들고, 짝지은 두 논문의 문제를 이어 붙여 어려운</text>
+<text x="218" y="392" font-size="18" font-weight="400" fill="#111111">문제를 자동 조립했다</text>
+<text x="48" y="436" font-size="16" font-weight="700" fill="#6b6b6b">3. 알게 된 것</text>
+<text x="218" y="436" font-size="18" font-weight="400" fill="#111111">최신 모델도 사람보다 낮았고, 두 번째 논문을 스스로 찾아야 하면 더 떨어졌다. 약점은</text>
+<text x="218" y="465" font-size="18" font-weight="400" fill="#111111">&#x27;엮어 읽기&#x27;보다 &#x27;맞는 논문 찾기&#x27;</text>
+<text x="48" y="509" font-size="16" font-weight="700" fill="#6b6b6b">4. 말할 수 없는 것</text>
+<text x="218" y="509" font-size="18" font-weight="400" fill="#111111">두 편이 꼭 필요한 문제라는 보장은 없다. 논문 2편·생의학 한 분야만 다룬다. 채점 모델이</text>
+<text x="218" y="538" font-size="18" font-weight="400" fill="#111111">시험도 본다</text>
+<line x1="48" y1="568" x2="952" y2="568" stroke="#d9d9d9" stroke-width="1"/>
+<text x="48" y="610" font-size="18" font-weight="700" fill="#111111">엮어 읽기 시험지가 없었다 → 쉬운 문제를 이어 붙여 자동 출제 → AI는 논문 찾기에서 더 약했다 → 다만 2편·한</text>
+<text x="48" y="639" font-size="18" font-weight="700" fill="#111111">분야뿐</text>
 </svg>

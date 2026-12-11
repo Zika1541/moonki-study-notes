@@ -1,51 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 586" width="1200" height="586" role="img" aria-label="A new dwarf planet, hidden in public data 한눈에 보기">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-label="A new dwarf planet, hidden in public data 한눈에 보기">
 <title>A new dwarf planet, hidden in public data 한눈에 보기</title>
 <style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;}</style>
-<rect x="1" y="1" width="1198" height="584" rx="22" fill="#ffffff" stroke="#ddd6e4" stroke-width="2"/>
-<rect x="40" y="48" width="146" height="30" rx="15" fill="#b8552f"/>
-<text x="54" y="69" font-size="16" font-weight="700" fill="#fff">Anthropic 연구</text>
-<text x="200" y="69" font-size="16" fill="#5d5666">2026-12-10 · Anthropic 연구 포스트 · 천문학</text>
-<text x="40" y="122" font-size="36" font-weight="800" fill="#16121c">A new dwarf planet, hidden in public data</text>
-<rect x="40" y="144" width="4" height="51" rx="2" fill="#b8552f"/>
-<text x="60" y="170" font-size="20" font-weight="400" fill="#5d5666">“사진 수천 장을 &#x27;천체가 움직였을 만큼&#x27; 거꾸로 밀어서 겹치면, 한 장에선 안 보이던 어두운 점이 진하게 뜬다.”</text>
-<rect x="40" y="210" width="258" height="218" rx="16" fill="#f5f2f8"/>
-<circle cx="70" cy="240" r="14" fill="#16121c"/>
-<text x="70" y="246" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text>
-<text x="92" y="246" font-size="19" font-weight="800" fill="#16121c">질문</text>
-<text x="56" y="284" font-size="19" font-weight="400" fill="#16121c">공개된 망원경 사진 속에</text>
-<text x="56" y="312" font-size="19" font-weight="400" fill="#16121c">아직 못 찾은 큰 천체가</text>
-<text x="56" y="340" font-size="19" font-weight="400" fill="#16121c">숨어 있을까? 별이 빽빽한</text>
-<text x="56" y="368" font-size="19" font-weight="400" fill="#16121c">은하수 띠는 사각지대였다</text>
-<path d="M306 310 L318 319 L306 328" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="328" y="210" width="258" height="218" rx="16" fill="#f5f2f8"/>
-<circle cx="358" cy="240" r="14" fill="#16121c"/>
-<text x="358" y="246" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text>
-<text x="380" y="246" font-size="19" font-weight="800" fill="#16121c">한 일</text>
-<text x="344" y="284" font-size="19" font-weight="400" fill="#16121c">Claude가 밀어서</text>
-<text x="344" y="312" font-size="19" font-weight="400" fill="#16121c">겹치기(shift-and-stack)</text>
-<text x="344" y="340" font-size="19" font-weight="400" fill="#16121c">탐색 코드를 직접 짜서</text>
-<text x="344" y="368" font-size="19" font-weight="400" fill="#16121c">TESS 사진을 뒤졌다</text>
-<path d="M593 310 L606 319 L593 328" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="615" y="210" width="258" height="218" rx="16" fill="#e2f6ee"/>
-<circle cx="645" cy="240" r="14" fill="#0f8a5f"/>
-<text x="645" y="246" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text>
-<text x="667" y="246" font-size="19" font-weight="800" fill="#0f8a5f">알게 된 것</text>
-<text x="631" y="284" font-size="19" font-weight="400" fill="#16121c">해왕성 바깥 왜소행성</text>
-<text x="631" y="312" font-size="19" font-weight="400" fill="#16121c">후보를 찾았다. 다른 해</text>
-<text x="631" y="340" font-size="19" font-weight="400" fill="#16121c">사진에서도 다시 잡혔고,</text>
-<text x="631" y="368" font-size="19" font-weight="400" fill="#16121c">MIT 팀도 따로 같은</text>
-<text x="631" y="396" font-size="19" font-weight="400" fill="#16121c">천체를 찾았다</text>
-<path d="M880 310 L894 319 L880 328" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="902" y="210" width="258" height="218" rx="16" fill="#ffe6e2" stroke="#e2432f" stroke-width="2"/>
-<circle cx="932" cy="240" r="14" fill="#e2432f"/>
-<text x="932" y="246" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
-<text x="954" y="246" font-size="19" font-weight="800" fill="#e2432f">말할 수 없는 것</text>
-<text x="918" y="284" font-size="19" font-weight="400" fill="#16121c">아직 공식 확정 전</text>
-<text x="918" y="312" font-size="19" font-weight="400" fill="#16121c">&#x27;후보&#x27;다. Planet 9은 못</text>
-<text x="918" y="340" font-size="19" font-weight="400" fill="#16121c">찾았다. AI의 통찰보다</text>
-<text x="918" y="368" font-size="19" font-weight="400" fill="#16121c">탐색 폭(연산량)이</text>
-<text x="918" y="396" font-size="19" font-weight="400" fill="#16121c">결정적이었을 수 있다</text>
-<rect x="40" y="454" width="1120" height="92" rx="14" fill="#16121c"/>
-<text x="64" y="491" font-size="20" font-weight="700" fill="#ffffff">사각지대에 천체가 있을까 → 밀어서 겹치기로 뒤졌다 → 왜소행성 후보가 반복 검출 → 다만 아직 후보이고, 탐색량 덕일</text>
-<text x="64" y="522" font-size="20" font-weight="700" fill="#ffffff">수 있다</text>
+<rect x="0.5" y="0.5" width="999" height="619" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="48" y="62" font-size="15" fill="#6b6b6b">Anthropic 연구 · 2026-12-10 · Anthropic 연구 포스트 · 천문학</text>
+<text x="48" y="108" font-size="30" font-weight="700" fill="#111111">A new dwarf planet, hidden in public data</text>
+<text x="48" y="148" font-size="19" font-weight="400" fill="#111111">사진 수천 장을 &#x27;천체가 움직였을 만큼&#x27; 거꾸로 밀어서 겹치면, 한 장에선 안 보이던 어두운 점이 진하게</text>
+<text x="48" y="178" font-size="19" font-weight="400" fill="#111111">뜬다.</text>
+<line x1="48" y1="208" x2="952" y2="208" stroke="#d9d9d9" stroke-width="1"/>
+<text x="48" y="252" font-size="16" font-weight="700" fill="#6b6b6b">1. 질문</text>
+<text x="218" y="252" font-size="18" font-weight="400" fill="#111111">공개된 망원경 사진 속에 아직 못 찾은 큰 천체가 숨어 있을까? 별이 빽빽한 은하수 띠는</text>
+<text x="218" y="281" font-size="18" font-weight="400" fill="#111111">사각지대였다</text>
+<text x="48" y="325" font-size="16" font-weight="700" fill="#6b6b6b">2. 한 일</text>
+<text x="218" y="325" font-size="18" font-weight="400" fill="#111111">Claude가 밀어서 겹치기(shift-and-stack) 탐색 코드를 직접 짜서 TESS 사진을 뒤졌다</text>
+<text x="48" y="369" font-size="16" font-weight="700" fill="#6b6b6b">3. 알게 된 것</text>
+<text x="218" y="369" font-size="18" font-weight="400" fill="#111111">해왕성 바깥 왜소행성 후보를 찾았다. 다른 해 사진에서도 다시 잡혔고, MIT 팀도 따로 같은</text>
+<text x="218" y="398" font-size="18" font-weight="400" fill="#111111">천체를 찾았다</text>
+<text x="48" y="442" font-size="16" font-weight="700" fill="#6b6b6b">4. 말할 수 없는 것</text>
+<text x="218" y="442" font-size="18" font-weight="400" fill="#111111">아직 공식 확정 전 &#x27;후보&#x27;다. Planet 9은 못 찾았다. AI의 통찰보다 탐색 폭(연산량)이</text>
+<text x="218" y="471" font-size="18" font-weight="400" fill="#111111">결정적이었을 수 있다</text>
+<line x1="48" y1="501" x2="952" y2="501" stroke="#d9d9d9" stroke-width="1"/>
+<text x="48" y="543" font-size="18" font-weight="700" fill="#111111">사각지대에 천체가 있을까 → 밀어서 겹치기로 뒤졌다 → 왜소행성 후보가 반복 검출 → 다만 아직 후보이고,</text>
+<text x="48" y="572" font-size="18" font-weight="700" fill="#111111">탐색량 덕일 수 있다</text>
 </svg>

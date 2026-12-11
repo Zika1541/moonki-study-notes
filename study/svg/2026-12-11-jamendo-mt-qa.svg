@@ -1,51 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 589" width="1200" height="589" role="img" aria-label="Jamendo-MT-QA: Multi-Track Comparative Music QA 한눈에 보기">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="1000" height="650" role="img" aria-label="Jamendo-MT-QA: Multi-Track Comparative Music QA 한눈에 보기">
 <title>Jamendo-MT-QA: Multi-Track Comparative Music QA 한눈에 보기</title>
 <style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;}</style>
-<rect x="1" y="1" width="1198" height="587" rx="22" fill="#ffffff" stroke="#ddd6e4" stroke-width="2"/>
-<rect x="40" y="48" width="113" height="30" rx="15" fill="#2a4560"/>
-<text x="54" y="69" font-size="16" font-weight="700" fill="#fff">연구실 논문</text>
-<text x="167" y="69" font-size="16" fill="#5d5666">2026-12-11 · 연세대 송민 교수 연구실 · Findings of ACL 2026 · 2/5</text>
-<text x="40" y="122" font-size="36" font-weight="800" fill="#16121c">Jamendo-MT-QA: Multi-Track Comparative Music QA</text>
-<text x="40" y="162" font-size="17" font-weight="700" fill="#e2432f">⚠ 시험지(벤치마크)를 만든 논문 · 문제를 푸는 AI가 아님</text>
-<rect x="40" y="178" width="4" height="51" rx="2" fill="#2a4560"/>
-<text x="60" y="204" font-size="20" font-weight="400" fill="#5d5666">“짜장 vs 짬뽕: &#x27;어느 게 더 맛있어?&#x27;는 시험에 못 내고, &#x27;어느 게 더 매워?&#x27;는 낸다. 이 시험지는 &#x27;뭐가 다른지&#x27;를 묻는다.”</text>
-<rect x="40" y="244" width="258" height="218" rx="16" fill="#f5f2f8"/>
-<circle cx="70" cy="274" r="14" fill="#16121c"/>
-<text x="70" y="280" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text>
-<text x="92" y="280" font-size="19" font-weight="800" fill="#16121c">질문</text>
-<text x="56" y="318" font-size="19" font-weight="400" fill="#16121c">AI가 노래 두 곡을</text>
-<text x="56" y="346" font-size="19" font-weight="400" fill="#16121c">비교해서 이해할 수 있나?</text>
-<text x="56" y="374" font-size="19" font-weight="400" fill="#16121c">그런데 그걸 잴 시험지가</text>
-<text x="56" y="402" font-size="19" font-weight="400" fill="#16121c">없었다</text>
-<path d="M306 344 L318 353 L306 362" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="328" y="244" width="258" height="218" rx="16" fill="#f5f2f8"/>
-<circle cx="358" cy="274" r="14" fill="#16121c"/>
-<text x="358" y="280" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text>
-<text x="380" y="280" font-size="19" font-weight="800" fill="#16121c">한 일</text>
-<text x="344" y="318" font-size="19" font-weight="400" fill="#16121c">음악 AI가 곡마다 메모를</text>
-<text x="344" y="346" font-size="19" font-weight="400" fill="#16121c">쓰고, 노래를 듣지 않은</text>
-<text x="344" y="374" font-size="19" font-weight="400" fill="#16121c">출제자 AI가 메모 두</text>
-<text x="344" y="402" font-size="19" font-weight="400" fill="#16121c">장으로 비교 문제와 정답을</text>
-<text x="344" y="430" font-size="19" font-weight="400" fill="#16121c">만들고, 불량을 걸렀다</text>
-<path d="M593 344 L606 353 L593 362" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="615" y="244" width="258" height="218" rx="16" fill="#e2f6ee"/>
-<circle cx="645" cy="274" r="14" fill="#0f8a5f"/>
-<text x="645" y="280" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text>
-<text x="667" y="280" font-size="19" font-weight="800" fill="#0f8a5f">알게 된 것</text>
-<text x="631" y="318" font-size="19" font-weight="400" fill="#16121c">&#x27;어느 곡이 더 빨라?&#x27; 같은</text>
-<text x="631" y="346" font-size="19" font-weight="400" fill="#16121c">고르기는 잘하고, &#x27;어떻게</text>
-<text x="631" y="374" font-size="19" font-weight="400" fill="#16121c">다른지 한 문장으로&#x27; 같은</text>
-<text x="631" y="402" font-size="19" font-weight="400" fill="#16121c">설명하기는 약하다</text>
-<path d="M880 344 L894 353 L880 362" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="902" y="244" width="258" height="218" rx="16" fill="#ffe6e2" stroke="#e2432f" stroke-width="2"/>
-<circle cx="932" cy="274" r="14" fill="#e2432f"/>
-<text x="932" y="280" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
-<text x="954" y="280" font-size="19" font-weight="800" fill="#e2432f">말할 수 없는 것</text>
-<text x="918" y="318" font-size="19" font-weight="400" fill="#16121c">정답지가 메모에 기대서,</text>
-<text x="918" y="346" font-size="19" font-weight="400" fill="#16121c">메모가 틀리면 맞게 답한</text>
-<text x="918" y="374" font-size="19" font-weight="400" fill="#16121c">AI가 오답 처리된다. &#x27;어느</text>
-<text x="918" y="402" font-size="19" font-weight="400" fill="#16121c">곡이 더 좋은가&#x27;는 아예</text>
-<text x="918" y="430" font-size="19" font-weight="400" fill="#16121c">재지 않는다</text>
-<rect x="40" y="488" width="1120" height="61" rx="14" fill="#16121c"/>
-<text x="64" y="525" font-size="20" font-weight="700" fill="#ffffff">비교 시험지가 없었다 → 메모로 시험지를 만들었다 → 고르기는 잘하고 설명은 약했다 → 다만 정답지가 메모에 기댄다</text>
+<rect x="0.5" y="0.5" width="999" height="649" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="48" y="62" font-size="15" fill="#6b6b6b">연구실 논문 · 2026-12-11 · 연세대 송민 교수 연구실 · Findings of ACL 2026 · 2/5</text>
+<text x="48" y="108" font-size="30" font-weight="700" fill="#111111">Jamendo-MT-QA: Multi-Track Comparative Music QA</text>
+<text x="48" y="138" font-size="16" fill="#6b6b6b">시험지(벤치마크)를 만든 논문 · 문제를 푸는 AI가 아님</text>
+<text x="48" y="178" font-size="19" font-weight="400" fill="#111111">짜장 vs 짬뽕: &#x27;어느 게 더 맛있어?&#x27;는 시험에 못 내고, &#x27;어느 게 더 매워?&#x27;는 낸다. 이 시험지는 &#x27;뭐가</text>
+<text x="48" y="208" font-size="19" font-weight="400" fill="#111111">다른지&#x27;를 묻는다.</text>
+<line x1="48" y1="238" x2="952" y2="238" stroke="#d9d9d9" stroke-width="1"/>
+<text x="48" y="282" font-size="16" font-weight="700" fill="#6b6b6b">1. 질문</text>
+<text x="218" y="282" font-size="18" font-weight="400" fill="#111111">AI가 노래 두 곡을 비교해서 이해할 수 있나? 그런데 그걸 잴 시험지가 없었다</text>
+<text x="48" y="326" font-size="16" font-weight="700" fill="#6b6b6b">2. 한 일</text>
+<text x="218" y="326" font-size="18" font-weight="400" fill="#111111">음악 AI가 곡마다 메모를 쓰고, 노래를 듣지 않은 출제자 AI가 메모 두 장으로 비교 문제와</text>
+<text x="218" y="355" font-size="18" font-weight="400" fill="#111111">정답을 만들고, 불량을 걸렀다</text>
+<text x="48" y="399" font-size="16" font-weight="700" fill="#6b6b6b">3. 알게 된 것</text>
+<text x="218" y="399" font-size="18" font-weight="400" fill="#111111">&#x27;어느 곡이 더 빨라?&#x27; 같은 고르기는 잘하고, &#x27;어떻게 다른지 한 문장으로&#x27; 같은 설명하기는</text>
+<text x="218" y="428" font-size="18" font-weight="400" fill="#111111">약하다</text>
+<text x="48" y="472" font-size="16" font-weight="700" fill="#6b6b6b">4. 말할 수 없는 것</text>
+<text x="218" y="472" font-size="18" font-weight="400" fill="#111111">정답지가 메모에 기대서, 메모가 틀리면 맞게 답한 AI가 오답 처리된다. &#x27;어느 곡이 더</text>
+<text x="218" y="501" font-size="18" font-weight="400" fill="#111111">좋은가&#x27;는 아예 재지 않는다</text>
+<line x1="48" y1="531" x2="952" y2="531" stroke="#d9d9d9" stroke-width="1"/>
+<text x="48" y="573" font-size="18" font-weight="700" fill="#111111">비교 시험지가 없었다 → 메모로 시험지를 만들었다 → 고르기는 잘하고 설명은 약했다 → 다만 정답지가 메모에</text>
+<text x="48" y="602" font-size="18" font-weight="700" fill="#111111">기댄다</text>
 </svg>
