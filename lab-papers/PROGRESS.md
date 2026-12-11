@@ -17,7 +17,7 @@
 
 | # | 날짜 | 논문 | 학회/저널 | 링크 | 상태 |
 |---|---|---|---|---|---|
-| 1 | 2026-12-10 | Automatic Inter-document Multi-hop Scientific QA Generation (AIM-SciQA) | LREC 2026 | https://aclanthology.org/2026.lrec-1.409/ | 설명 중 |
+| 1 | 2026-12-10 | Automatic Inter-document Multi-hop Scientific QA Generation (AIM-SciQA) | LREC 2026 | https://aclanthology.org/2026.lrec-1.409/ | 완료 (12-11 설명 검증 통과, [노트](./yonsei-min-song/2026-12-10-aim-sciqa.md)) |
 | 2 | | A novel knowledge-entity-grounded scholarly retrieval framework in full-text academic documents | J. of Informetrics 20(3), 2026 | https://www.sciencedirect.com/author/35243608100/min-song | 대기 (원문 접근 확인 필요) |
 | 3 | | Impact of rhetorical devices on citation behavior: persuasion in scientific papers and its effect on reader response | 저널 (2026, 확인 필요) | https://www.sciencedirect.com/author/35243608100/min-song | 대기 |
 | 4 | | Exploring academic influence of algorithms by co-occurrence network based on full-text of academic papers | Aslib J. of Information Management 77(4) | https://www.emerald.com/ajim/article-abstract/77/4/651/1274716 | 대기 |
