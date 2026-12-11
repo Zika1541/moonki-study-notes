@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 583" width="1200" height="583" role="img" aria-label="Coding agents in the social sciences 한눈에 보기">
+<title>Coding agents in the social sciences 한눈에 보기</title>
+<style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;}</style>
+<rect x="1" y="1" width="1198" height="581" rx="22" fill="#ffffff" stroke="#ddd6e4" stroke-width="2"/>
+<rect x="40" y="48" width="146" height="30" rx="15" fill="#b8552f"/>
+<text x="54" y="69" font-size="16" font-weight="700" fill="#fff">Anthropic 연구</text>
+<text x="200" y="69" font-size="16" fill="#5d5666">2026-12-09 · Anthropic Institute 워킹페이퍼 · 무작위 실험(RCT)</text>
+<text x="40" y="122" font-size="36" font-weight="800" fill="#16121c">Coding agents in the social sciences</text>
+<rect x="40" y="144" width="4" height="51" rx="2" fill="#b8552f"/>
+<text x="60" y="170" font-size="20" font-weight="400" fill="#5d5666">“코딩 AI를 무작위로 나눠 주고 6개월 지켜봤더니, 시작은 늘었지만 끝낸 논문은 그대로였다.”</text>
+<rect x="40" y="210" width="258" height="246" rx="16" fill="#f5f2f8"/>
+<circle cx="70" cy="240" r="14" fill="#16121c"/>
+<text x="70" y="246" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="92" y="246" font-size="19" font-weight="800" fill="#16121c">질문</text>
+<text x="56" y="284" font-size="19" font-weight="400" fill="#16121c">코딩만 빨라지면 연구</text>
+<text x="56" y="312" font-size="19" font-weight="400" fill="#16121c">전체도 빨라질까? (기존</text>
+<text x="56" y="340" font-size="19" font-weight="400" fill="#16121c">근거는 관찰 연구라 인과로</text>
+<text x="56" y="368" font-size="19" font-weight="400" fill="#16121c">보기 어려웠다)</text>
+<path d="M306 324 L318 333 L306 342" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="328" y="210" width="258" height="246" rx="16" fill="#f5f2f8"/>
+<circle cx="358" cy="240" r="14" fill="#16121c"/>
+<text x="358" y="246" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="380" y="246" font-size="19" font-weight="800" fill="#16121c">한 일</text>
+<text x="344" y="284" font-size="19" font-weight="400" fill="#16121c">코딩 에이전트를 안 써 본</text>
+<text x="344" y="312" font-size="19" font-weight="400" fill="#16121c">사회과학자 960명 중</text>
+<text x="344" y="340" font-size="19" font-weight="400" fill="#16121c">400명에게 Claude를</text>
+<text x="344" y="368" font-size="19" font-weight="400" fill="#16121c">무작위로 주고 6개월</text>
+<text x="344" y="396" font-size="19" font-weight="400" fill="#16121c">추적했다</text>
+<path d="M593 324 L606 333 L593 342" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="615" y="210" width="258" height="246" rx="16" fill="#e2f6ee"/>
+<circle cx="645" cy="240" r="14" fill="#0f8a5f"/>
+<text x="645" y="246" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="667" y="246" font-size="19" font-weight="800" fill="#0f8a5f">알게 된 것</text>
+<text x="631" y="284" font-size="19" font-weight="400" fill="#16121c">프로젝트는 더 많이</text>
+<text x="631" y="312" font-size="19" font-weight="400" fill="#16121c">시작했지만, 끝낸 논문</text>
+<text x="631" y="340" font-size="19" font-weight="400" fill="#16121c">수와 품질·노력 점수는</text>
+<text x="631" y="368" font-size="19" font-weight="400" fill="#16121c">대조군과 같았다</text>
+<path d="M880 324 L894 333 L880 342" fill="none" stroke="#16121c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="902" y="210" width="258" height="246" rx="16" fill="#ffe6e2" stroke="#e2432f" stroke-width="2"/>
+<circle cx="932" cy="240" r="14" fill="#e2432f"/>
+<text x="932" y="246" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="954" y="246" font-size="19" font-weight="800" fill="#e2432f">말할 수 없는 것</text>
+<text x="918" y="284" font-size="19" font-weight="400" fill="#16121c">6개월은 짧고 자원자</text>
+<text x="918" y="312" font-size="19" font-weight="400" fill="#16121c">표본이다. 배정 때문에</text>
+<text x="918" y="340" font-size="19" font-weight="400" fill="#16121c">사용이 바뀐 사람은</text>
+<text x="918" y="368" font-size="19" font-weight="400" fill="#16121c">일부뿐. 품질은 LLM이</text>
+<text x="918" y="396" font-size="19" font-weight="400" fill="#16121c">채점. &#x27;병목이 코딩 밖&#x27;은</text>
+<text x="918" y="424" font-size="19" font-weight="400" fill="#16121c">저자 해석</text>
+<rect x="40" y="482" width="1120" height="61" rx="14" fill="#16121c"/>
+<text x="64" y="519" font-size="20" font-weight="700" fill="#ffffff">코딩 AI를 무작위로 줬다 → 시작한 프로젝트는 늘었다 → 끝낸 논문은 그대로 → 병목은 코딩 밖에 있었을 수 있다</text>
+</svg>

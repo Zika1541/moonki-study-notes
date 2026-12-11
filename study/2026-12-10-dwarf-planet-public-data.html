@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A new dwarf planet, hidden in public data · 한눈에</title>
+<meta name="description" content="사진 수천 장을 &#x27;천체가 움직였을 만큼&#x27; 거꾸로 밀어서 겹치면, 한 장에선 안 보이던 어두운 점이 진하게 뜬다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#16121c,#f3eff7);--mute:light-dark(#5d5666,#b3abbd);--card:light-dark(#f5f2f8,#1e1a25);--line:light-dark(#ddd6e4,#3a3344);--acc:#e2432f;--accs:light-dark(#ffe6e2,#3a1915);--ok:light-dark(#0f8a5f,#4fd39d);--oks:light-dark(#e2f6ee,#123026);--an:#b8552f;--lab:light-dark(#2a4560,#8fb0d4)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,.disp{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 14px}
+.pill{display:inline-block;color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.pill.anthropic{background:var(--an)}.pill.lab{background:var(--lab);color:var(--bg)}
+.meta{color:var(--mute);font-size:15px;margin-left:8px}
+.kind{color:var(--acc);font-weight:700;margin:10px 0 0}
+.line{border-left:4px solid var(--an);padding:4px 0 4px 16px;color:var(--mute);font-size:18px;margin:18px 0 0;max-width:52em}
+.lab .line{border-color:var(--lab)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+.card{background:var(--card);border-radius:16px;padding:16px 16px 18px;position:relative}
+.card h3{font-size:22px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card h3 i{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:14px;font-weight:700;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ink);color:var(--bg)}
+.card small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.card.c3{background:var(--oks)}.card.c3 h3{color:var(--ok)}.card.c3 h3 i{background:var(--ok)}
+.card.c4{background:var(--accs);outline:2px solid var(--acc)}.card.c4 h3{color:var(--acc)}.card.c4 h3 i{background:var(--acc);color:#fff}
+.card:not(:last-child)::after{content:"";position:absolute;top:50%;right:-21px;width:12px;height:12px;border-top:3px solid var(--ink);border-right:3px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+.flow{background:var(--ink);color:var(--bg)}
+.flow p{font-family:"Do Hyeon",sans-serif;font-size:clamp(21px,2.8vw,28px);line-height:1.4;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a{display:inline-block;border:2px solid var(--line);border-radius:12px;padding:8px 14px;text-decoration:none;font-weight:700}
+.links a.main{border-color:var(--ink)}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.item{display:block;text-decoration:none;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.item:hover{border-color:var(--ink)}
+.item img{display:block;width:100%;height:auto;background:#fff}
+.item div{padding:12px 14px}
+.item b{display:block;font-size:17px;line-height:1.35}
+.item span{color:var(--mute);font-size:14px}
+.sec{margin-top:34px}
+.sec h2 small{font-family:"Noto Sans KR",sans-serif;font-size:15px;color:var(--mute);margin-left:8px}
+.foot{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.card:nth-child(2)::after{display:none}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.card:not(:last-child)::after{display:block;top:auto;bottom:-22px;right:auto;left:28px;transform:rotate(135deg)}}
+</style>
+</head>
+<body class="anthropic">
+<section class="band">
+ <div class="wrap">
+  <a class="back" href="./">← 논문 스터디 한눈에 보기</a>
+  <p style="margin:14px 0 10px"><span class="pill anthropic">Anthropic 연구</span><span class="meta">2026-12-10 · Anthropic 연구 포스트 · 천문학</span></p>
+  <h1>A new dwarf planet, hidden in public data</h1>
+  
+  <p class="line">사진 수천 장을 &#x27;천체가 움직였을 만큼&#x27; 거꾸로 밀어서 겹치면, 한 장에선 안 보이던 어두운 점이 진하게 뜬다.</p>
+  <div class="cards">
+<div class="card c1"><h3><i>1</i>질문</h3><small>이 논문이 답하려는 질문</small>공개된 망원경 사진 속에 아직 못 찾은 큰 천체가 숨어 있을까? 별이 빽빽한 은하수 띠는 사각지대였다</div>
+<div class="card c2"><h3><i>2</i>한 일</h3><small>그래서 한 일</small>Claude가 밀어서 겹치기(shift-and-stack) 탐색 코드를 직접 짜서 TESS 사진을 뒤졌다</div>
+<div class="card c3"><h3><i>3</i>알게 된 것</h3><small>알게 된 것</small>해왕성 바깥 왜소행성 후보를 찾았다. 다른 해 사진에서도 다시 잡혔고, MIT 팀도 따로 같은 천체를 찾았다</div>
+<div class="card c4"><h3><i>4</i>말할 수 없는 것</h3><small>이 논문으로 말할 수 없는 것</small>아직 공식 확정 전 &#x27;후보&#x27;다. Planet 9은 못 찾았다. AI의 통찰보다 탐색 폭(연산량)이 결정적이었을 수 있다</div>
+  </div>
+ </div>
+</section>
+<section class="band flow">
+ <div class="wrap"><p>사각지대에 천체가 있을까 → 밀어서 겹치기로 뒤졌다 → 왜소행성 후보가 반복 검출 → 다만 아직 후보이고, 탐색량 덕일 수 있다</p></div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <h2>더 보기</h2>
+  <div class="links"><a class="main" href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-10-dwarf-planet-public-data.md">📒 정리 노트 (GitHub)</a><a href="../anthropic-papers/visuals/2026-12-10-shift-and-stack.html">🎨 밀어서 겹치기 인터랙티브</a><a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">📄 원문</a></div>
+  <p class="foot" style="margin-top:18px">공부한 날 2026-12-10. 숫자 세부는 정리 노트에 있어요.</p>
+ </div>
+</section>
+</body>
+</html>

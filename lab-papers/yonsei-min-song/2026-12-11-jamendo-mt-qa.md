@@ -1,5 +1,9 @@
 # Jamendo-MT-QA: A Benchmark for Multi-Track Comparative Music Question Answering
 
+![한눈에 보기](../../study/svg/2026-12-11-jamendo-mt-qa.svg)
+
+> 🔎 [시각 페이지로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-11-jamendo-mt-qa.html) · [시험지 공장 그림 페이지](https://zika1541.github.io/moonki-study-notes/study/visuals/2026-12-11-jamendo-mt-qa.html) · [전체 목록](https://zika1541.github.io/moonki-study-notes/study/)
+
 | 항목 | 내용 |
 |---|---|
 | 기관 | 연세대 문헌정보학과 송민 교수 (TSMM Lab), 2/5번째 논문 |

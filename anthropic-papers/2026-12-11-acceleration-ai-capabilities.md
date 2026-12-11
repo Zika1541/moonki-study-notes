@@ -1,5 +1,9 @@
 # Understanding the acceleration in AI capabilities
 
+![한눈에 보기](../study/svg/2026-12-11-acceleration-ai-capabilities.svg)
+
+> 🔎 [시각 페이지로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-11-acceleration-ai-capabilities.html) · [전체 목록](https://zika1541.github.io/moonki-study-notes/study/)
+
 | 항목 | 내용 |
 |---|---|
 | 제목 | Understanding the acceleration in AI capabilities (워킹페이퍼: Recursive Self-Improvement and the Pace of AI Progress) |

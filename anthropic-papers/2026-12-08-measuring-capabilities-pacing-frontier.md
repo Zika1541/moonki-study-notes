@@ -1,5 +1,9 @@
 # Measuring model capabilities for pacing the frontier
 
+![한눈에 보기](../study/svg/2026-12-08-measuring-capabilities-pacing-frontier.svg)
+
+> 🔎 [시각 페이지로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-08-measuring-capabilities-pacing-frontier.html) · [전체 목록](https://zika1541.github.io/moonki-study-notes/study/)
+
 | 항목 | 내용 |
 |---|---|
 | 저자 | Jared Kaplan (Anthropic 공동창업자, CSO) |

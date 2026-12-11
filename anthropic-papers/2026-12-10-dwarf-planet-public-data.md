@@ -1,5 +1,9 @@
 # A new dwarf planet, hidden in public data
 
+![한눈에 보기](../study/svg/2026-12-10-dwarf-planet-public-data.svg)
+
+> 🔎 [시각 페이지로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-10-dwarf-planet-public-data.html) · [밀어서 겹치기 인터랙티브](https://zika1541.github.io/moonki-study-notes/anthropic-papers/visuals/2026-12-10-shift-and-stack.html) · [전체 목록](https://zika1541.github.io/moonki-study-notes/study/)
+
 | 항목 | 내용 |
 |---|---|
 | 저자 | Nolan Koblischke (토론토대 천체물리 박사과정, Anthropic Science 팀 글) |

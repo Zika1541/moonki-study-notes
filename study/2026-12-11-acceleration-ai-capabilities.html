@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding the acceleration in AI capabilities · 한눈에</title>
+<meta name="description" content="금을 캐서 더 좋은 곡괭이를 만든다. 그런데 광산은 깊어질수록 캐기 어렵다. 곡괭이가 더 빨리 좋아지면 가속.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#16121c,#f3eff7);--mute:light-dark(#5d5666,#b3abbd);--card:light-dark(#f5f2f8,#1e1a25);--line:light-dark(#ddd6e4,#3a3344);--acc:#e2432f;--accs:light-dark(#ffe6e2,#3a1915);--ok:light-dark(#0f8a5f,#4fd39d);--oks:light-dark(#e2f6ee,#123026);--an:#b8552f;--lab:light-dark(#2a4560,#8fb0d4)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,.disp{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 14px}
+.pill{display:inline-block;color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.pill.anthropic{background:var(--an)}.pill.lab{background:var(--lab);color:var(--bg)}
+.meta{color:var(--mute);font-size:15px;margin-left:8px}
+.kind{color:var(--acc);font-weight:700;margin:10px 0 0}
+.line{border-left:4px solid var(--an);padding:4px 0 4px 16px;color:var(--mute);font-size:18px;margin:18px 0 0;max-width:52em}
+.lab .line{border-color:var(--lab)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+.card{background:var(--card);border-radius:16px;padding:16px 16px 18px;position:relative}
+.card h3{font-size:22px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card h3 i{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:14px;font-weight:700;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ink);color:var(--bg)}
+.card small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.card.c3{background:var(--oks)}.card.c3 h3{color:var(--ok)}.card.c3 h3 i{background:var(--ok)}
+.card.c4{background:var(--accs);outline:2px solid var(--acc)}.card.c4 h3{color:var(--acc)}.card.c4 h3 i{background:var(--acc);color:#fff}
+.card:not(:last-child)::after{content:"";position:absolute;top:50%;right:-21px;width:12px;height:12px;border-top:3px solid var(--ink);border-right:3px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+.flow{background:var(--ink);color:var(--bg)}
+.flow p{font-family:"Do Hyeon",sans-serif;font-size:clamp(21px,2.8vw,28px);line-height:1.4;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a{display:inline-block;border:2px solid var(--line);border-radius:12px;padding:8px 14px;text-decoration:none;font-weight:700}
+.links a.main{border-color:var(--ink)}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.item{display:block;text-decoration:none;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.item:hover{border-color:var(--ink)}
+.item img{display:block;width:100%;height:auto;background:#fff}
+.item div{padding:12px 14px}
+.item b{display:block;font-size:17px;line-height:1.35}
+.item span{color:var(--mute);font-size:14px}
+.sec{margin-top:34px}
+.sec h2 small{font-family:"Noto Sans KR",sans-serif;font-size:15px;color:var(--mute);margin-left:8px}
+.foot{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.card:nth-child(2)::after{display:none}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.card:not(:last-child)::after{display:block;top:auto;bottom:-22px;right:auto;left:28px;transform:rotate(135deg)}}
+</style>
+</head>
+<body class="anthropic">
+<section class="band">
+ <div class="wrap">
+  <a class="back" href="./">← 논문 스터디 한눈에 보기</a>
+  <p style="margin:14px 0 10px"><span class="pill anthropic">Anthropic 연구</span><span class="meta">2026-12-11 · Anthropic 경제팀 워킹페이퍼 · 경제 모델</span></p>
+  <h1>Understanding the acceleration in AI capabilities</h1>
+  
+  <p class="line">금을 캐서 더 좋은 곡괭이를 만든다. 그런데 광산은 깊어질수록 캐기 어렵다. 곡괭이가 더 빨리 좋아지면 가속.</p>
+  <div class="cards">
+<div class="card c1"><h3><i>1</i>질문</h3><small>이 논문이 답하려는 질문</small>AI가 AI 연구를 돕기 시작했다. 그럼 AI 발전은 계속 빨라질까? 빨라진다면 어디까지?</div>
+<div class="card c2"><h3><i>2</i>한 일</h3><small>그래서 한 일</small>&#x27;AI가 연구를 돕는 고리&#x27; 대 &#x27;아이디어 고갈&#x27;의 줄다리기를 경제 성장 모델로 세우고, 모르는 값을 바꿔 가며 시나리오를 많이 돌렸다</div>
+<div class="card c3"><h3><i>3</i>알게 된 것</h3><small>알게 된 것</small>고리가 고갈보다 세면 가속한다. 대부분의 시나리오에서 몇 년 안에 &#x27;GPT-2부터 지금까지 오른 만큼&#x27;이 한 번 더 오른다</div>
+<div class="card c4"><h3><i>4</i>말할 수 없는 것</h3><small>이 논문으로 말할 수 없는 것</small>그 &#x27;대부분&#x27;은 확률이 아니라 고른 시나리오 안의 비율이다. 능력이 오른다고 경제 성과가 바로 따라오진 않는다</div>
+  </div>
+ </div>
+</section>
+<section class="band flow">
+ <div class="wrap"><p>AI가 AI 연구를 돕는다 → 고리 대 고갈 줄다리기 모델 → 고리가 이기면 가속 → 단, 확률도 GDP도 아니다</p></div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <h2>더 보기</h2>
+  <div class="links"><a class="main" href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-11-acceleration-ai-capabilities.md">📒 정리 노트 (GitHub)</a><a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities">📄 원문</a><a href="https://github.com/Zika1541/moonki-study-notes/blob/main/learning/2026-12-11-anthropic-acceleration-ai-capabilities.md">🧠 학습 과정 분석</a></div>
+  <p class="foot" style="margin-top:18px">공부한 날 2026-12-11. 숫자 세부는 정리 노트에 있어요.</p>
+ </div>
+</section>
+</body>
+</html>

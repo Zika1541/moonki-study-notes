@@ -6,6 +6,8 @@
 
 **→ 검색 가능한 아카이브: https://Zika1541.github.io/moonki-study-notes/**
 
+**→ 논문 스터디 한눈에 보기 (그림): https://Zika1541.github.io/moonki-study-notes/study/**
+
 제목·핵심 질문·요약 어디든 검색되고, 각 줄을 펼치면 원본 손글씨 사진이 바로 나옵니다.
 주제별 / 시간순 / 전사 규칙 세 가지 보기를 제공합니다.
 
@@ -68,6 +70,8 @@ PCA를 라이브러리 한 줄로 쓰고 끝내지 않고, 공분산과 상관�
 ├── index.html                검색 가능한 아카이브 페이지 (GitHub Pages)
 ├── README.md                 이 문서 (전체 목차)
 ├── INDEX.md                  105장 전체 색인 (검색용)
+├── anthropic-papers/ · lab-papers/   데일리 논문 스터디 노트
+├── study/                    논문별 한눈에 그림(SVG) + Pages 시각 페이지 (build.py로 생성)
 ├── notes/
 │   ├── 01-PCA-주성분분석/      주제별 폴더 + 폴더별 README 목차
 │   ├── 02-선형대수-…/

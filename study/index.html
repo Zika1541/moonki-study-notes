@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논문 스터디 한눈에 보기</title>
+<meta name="description" content="매일 공부한 논문을 그림 한 장씩으로 모은 목록">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121016);--ink:light-dark(#16121c,#f3eff7);--mute:light-dark(#5d5666,#b3abbd);--card:light-dark(#f5f2f8,#1e1a25);--line:light-dark(#ddd6e4,#3a3344);--acc:#e2432f;--accs:light-dark(#ffe6e2,#3a1915);--ok:light-dark(#0f8a5f,#4fd39d);--oks:light-dark(#e2f6ee,#123026);--an:#b8552f;--lab:light-dark(#2a4560,#8fb0d4)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,.disp{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 14px}
+.pill{display:inline-block;color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.pill.anthropic{background:var(--an)}.pill.lab{background:var(--lab);color:var(--bg)}
+.meta{color:var(--mute);font-size:15px;margin-left:8px}
+.kind{color:var(--acc);font-weight:700;margin:10px 0 0}
+.line{border-left:4px solid var(--an);padding:4px 0 4px 16px;color:var(--mute);font-size:18px;margin:18px 0 0;max-width:52em}
+.lab .line{border-color:var(--lab)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+.card{background:var(--card);border-radius:16px;padding:16px 16px 18px;position:relative}
+.card h3{font-size:22px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card h3 i{font-style:normal;font-family:"Noto Sans KR",sans-serif;font-size:14px;font-weight:700;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ink);color:var(--bg)}
+.card small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.card.c3{background:var(--oks)}.card.c3 h3{color:var(--ok)}.card.c3 h3 i{background:var(--ok)}
+.card.c4{background:var(--accs);outline:2px solid var(--acc)}.card.c4 h3{color:var(--acc)}.card.c4 h3 i{background:var(--acc);color:#fff}
+.card:not(:last-child)::after{content:"";position:absolute;top:50%;right:-21px;width:12px;height:12px;border-top:3px solid var(--ink);border-right:3px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+.flow{background:var(--ink);color:var(--bg)}
+.flow p{font-family:"Do Hyeon",sans-serif;font-size:clamp(21px,2.8vw,28px);line-height:1.4;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a{display:inline-block;border:2px solid var(--line);border-radius:12px;padding:8px 14px;text-decoration:none;font-weight:700}
+.links a.main{border-color:var(--ink)}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.item{display:block;text-decoration:none;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.item:hover{border-color:var(--ink)}
+.item img{display:block;width:100%;height:auto;background:#fff}
+.item div{padding:12px 14px}
+.item b{display:block;font-size:17px;line-height:1.35}
+.item span{color:var(--mute);font-size:14px}
+.sec{margin-top:34px}
+.sec h2 small{font-family:"Noto Sans KR",sans-serif;font-size:15px;color:var(--mute);margin-left:8px}
+.foot{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.card:nth-child(2)::after{display:none}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.card:not(:last-child)::after{display:block;top:auto;bottom:-22px;right:auto;left:28px;transform:rotate(135deg)}}
+</style>
+</head>
+<body>
+<section class="band">
+ <div class="wrap">
+  <a class="back" href="../">← 손으로 쓴 공부 노트</a>
+  <h1 style="margin-top:12px">논문 스터디 한눈에 보기</h1>
+  <p class="line">매일 공부한 논문을 그림 한 장으로 남겨요. 질문 → 한 일 → 알게 된 것 → 말할 수 없는 것. 그림을 누르면 논문별 페이지가 열려요.</p>
+  <div class="sec"><h2>Anthropic 연구 <small>오전 · 4편</small></h2><div class="grid">
+<a class="item" href="2026-12-11-acceleration-ai-capabilities.html"><img src="svg/2026-12-11-acceleration-ai-capabilities.svg" alt="Understanding the acceleration in AI capabilities 한눈에 보기" loading="lazy"><div><span>2026-12-11 · Anthropic 경제팀 워킹페이퍼 · 경제 모델</span><b>Understanding the acceleration in AI capabilities</b></div></a>
+<a class="item" href="2026-12-10-dwarf-planet-public-data.html"><img src="svg/2026-12-10-dwarf-planet-public-data.svg" alt="A new dwarf planet, hidden in public data 한눈에 보기" loading="lazy"><div><span>2026-12-10 · Anthropic 연구 포스트 · 천문학</span><b>A new dwarf planet, hidden in public data</b></div></a>
+<a class="item" href="2026-12-09-coding-agents-social-sciences.html"><img src="svg/2026-12-09-coding-agents-social-sciences.svg" alt="Coding agents in the social sciences 한눈에 보기" loading="lazy"><div><span>2026-12-09 · Anthropic Institute 워킹페이퍼 · 무작위 실험(RCT)</span><b>Coding agents in the social sciences</b></div></a>
+<a class="item" href="2026-12-08-measuring-capabilities-pacing-frontier.html"><img src="svg/2026-12-08-measuring-capabilities-pacing-frontier.svg" alt="Measuring model capabilities for pacing the frontier 한눈에 보기" loading="lazy"><div><span>2026-12-08 · Anthropic · Jared Kaplan 에세이</span><b>Measuring model capabilities for pacing the frontier</b></div></a>
+  </div></div>
+  <div class="sec"><h2>연구실 논문 <small>오후 · 2편</small></h2><div class="grid">
+<a class="item" href="2026-12-11-jamendo-mt-qa.html"><img src="svg/2026-12-11-jamendo-mt-qa.svg" alt="Jamendo-MT-QA: Multi-Track Comparative Music QA 한눈에 보기" loading="lazy"><div><span>2026-12-11 · 연세대 송민 교수 연구실 · Findings of ACL 2026 · 2/5</span><b>Jamendo-MT-QA: Multi-Track Comparative Music QA</b></div></a>
+<a class="item" href="2026-12-10-aim-sciqa.html"><img src="svg/2026-12-10-aim-sciqa.svg" alt="AIM-SciQA: Automatic Inter-document Multi-hop Scientific QA Generation 한눈에 보기" loading="lazy"><div><span>2026-12-10 · 연세대 송민 교수 연구실 · LREC 2026 · 1/5</span><b>AIM-SciQA: Automatic Inter-document Multi-hop Scientific QA Generation</b></div></a>
+  </div></div>
+  <p class="foot" style="margin-top:28px">원본 노트: <a href="https://github.com/Zika1541/moonki-study-notes">GitHub 저장소</a></p>
+ </div>
+</section>
+</body>
+</html>
