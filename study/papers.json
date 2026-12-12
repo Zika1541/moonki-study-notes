@@ -132,5 +132,23 @@
       "정답 행동을 미리 알아 맞는 규칙을 써 줄 수 있었다. Claude끼리, 작은 규모. 규칙이 많을수록 나쁜지도 증명 안 됨"
     ],
     "flow": "각자 잘해도 모이면 망한다 → 5가지 실패를 재현해 처방 비교 → 콕 집은 규칙이 이기고 돈은 진다 → 단, 정답을 알던 작은 실험"
+  },
+  {
+    "id": "2026-12-12-algorithm-cooccurrence-network",
+    "track": "lab",
+    "date": "2026-12-12",
+    "title": "Exploring Academic Influence of Algorithms by Co-occurrence Network Based on Full-text of Academic Papers",
+    "where": "연세대 송민 교수 3/5 · Aslib JIM 2024",
+    "note": "lab-papers/yonsei-min-song/2026-12-12-algorithm-cooccurrence-network.md",
+    "source": "https://arxiv.org/abs/2606.24099",
+    "learning": "learning/2026-12-12-lab-algorithm-cooccurrence-network.md",
+    "line": "이름이 가장 많이 불리는 학생이 꼭 반의 중심은 아니다. 무리를 이어 주는 학생이 빠지면 반이 쪼개진다.",
+    "cards": [
+      "어떤 알고리즘이 정말 영향력 있나? 언급 횟수만 세면 누구와 연결됐는지를 못 본다",
+      "ACL 논문 40여 년 치에서 알고리즘 이름을 뽑아, 같은 논문에 나오면 선을 긋고 인기·다리·중심·균형을 쟀다",
+      "횟수 1등은 BERT, 관계도로는 SVM·LSTM 같은 고전이 핵심. 시대마다 1등이 바뀜. 평균 약 2단계면 연결",
+      "선은 '같이 나왔다'뿐, 왜(비교·결합)인지 모름. 어느 알고리즘이 더 좋은지도 모름. NLP 학회 하나만 봄"
+    ],
+    "flow": "횟수로는 부족하다 → 같은 논문에 나오면 선을 그어 관계도 → 고전이 핵심 자리, 시대마다 왕이 바뀜 → 단, 선의 뜻은 모름"
   }
 ]

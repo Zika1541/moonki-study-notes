@@ -19,11 +19,13 @@
 |---|---|---|---|---|---|
 | 1 | 2026-12-10 | Automatic Inter-document Multi-hop Scientific QA Generation (AIM-SciQA) | LREC 2026 | https://aclanthology.org/2026.lrec-1.409/ | 완료 (12-11 설명 검증 통과, [노트](./yonsei-min-song/2026-12-10-aim-sciqa.md)) |
 | 2 | 2026-12-11 | Jamendo-MT-QA: A Benchmark for Multi-Track Comparative Music Question Answering | Findings of ACL 2026 | https://aclanthology.org/2026.findings-acl.125/ | 완료 (설명 검증 통과, [노트](./yonsei-min-song/2026-12-11-jamendo-mt-qa.md)) |
-| 3 | | Impact of rhetorical devices on citation behavior: persuasion in scientific papers and its effect on reader response | 저널 (2026, 확인 필요) | https://www.sciencedirect.com/author/35243608100/min-song | 대기 |
-| 4 | | Exploring academic influence of algorithms by co-occurrence network based on full-text of academic papers | Aslib J. of Information Management 77(4) | https://www.emerald.com/ajim/article-abstract/77/4/651/1274716 | 대기 |
+| 3 | 2026-12-12 | Exploring academic influence of algorithms by co-occurrence network based on full-text of academic papers | Aslib J. of Information Management (2024, DOI 10.1108/AJIM-09-2023-0352) | https://arxiv.org/abs/2606.24099 | 완료 (설명 검증 통과, [노트](./yonsei-min-song/2026-12-12-algorithm-cooccurrence-network.md)) |
+| 4 | | Impact of rhetorical devices on citation behavior: persuasion in scientific papers and its effect on reader response | J. of Informetrics 19(4) 101729, 2025 (DOI 10.1016/j.joi.2025.101729) | https://doi.org/10.1016/j.joi.2025.101729 | 대기 (12-12 원문 접근 불가로 원래 3번에서 4번으로 미룸. 4번 차례에도 못 읽으면 다른 최신 논문으로 교체) |
 | 5 | | A novel knowledge-entity-grounded scholarly retrieval framework in full-text academic documents | J. of Informetrics 20(3), 2026 | https://www.sciencedirect.com/author/35243608100/min-song | 대기 (12-11 원문 접근 불가로 원래 2번에서 5번으로 미룸. 5번 차례에도 못 읽으면 다른 최신 논문으로 교체) |
 
 - 2026-12-11: 지식 엔티티 검색 논문(원래 2번)은 ScienceDirect 원문 접근 불가(robots 차단, 공개본 검색 실패) → Jamendo-MT-QA(원래 5번)와 순서 교체.
 - Jamendo-MT-QA 원문에서 송민 교수 소속이 Onoma AI로만 표기됨(AIM-SciQA는 연세대·OnomaAI 병기). 학생 지도 여부와 함께 확인 필요.
+
+- 2026-12-12: 수사 기법·인용 논문(원래 3번)은 Elsevier 유료, OpenAlex 기준 공개본 없음 → 알고리즘 공출현 네트워크(원래 4번, arXiv 공개본 있음)와 순서 교체. 이 논문 교신저자는 Chengzhi Zhang, 송민 교수는 공동 저자.
 
 원문을 못 읽는 논문은 같은 교수의 다른 최신 논문으로 교체하고 이유를 남긴다.
