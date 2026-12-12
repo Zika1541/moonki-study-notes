@@ -6,7 +6,7 @@
 
 | 날짜 | 제목 | 링크 | 노트 파일 | 학습 분석 |
 |---|---|---|---|---|
-| 2026-12-12 | The political economy of multi-agent governance | [원문](https://www.anthropic.com/research/multi-agent-governance) | [노트](./2026-12-12-multi-agent-governance.md) | [분석](../learning/2026-12-12-anthropic-multi-agent-governance.md) |
+| 2026-12-12 | The political economy of multi-agent governance | [원문](https://www.anthropic.com/research/multi-agent-governance) | [노트](./2026-12-12-multi-agent-governance.md) · [깨달음](./2026-12-12-multi-agent-governance-insights.md) | [분석](../learning/2026-12-12-anthropic-multi-agent-governance.md) |
 | 2026-12-11 | Understanding the acceleration in AI capabilities | [원문](https://www.anthropic.com/research/acceleration-in-ai-capabilities) | [노트](./2026-12-11-acceleration-ai-capabilities.md) | [분석](../learning/2026-12-11-anthropic-acceleration-ai-capabilities.md) |
 | 2026-12-10 | A new dwarf planet, hidden in public data | [원문](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) | [노트](./2026-12-10-dwarf-planet-public-data.md) · [시각 자료](./visuals/2026-12-10-shift-and-stack.html) | |
 | 2026-12-09 | Coding agents in the social sciences | [원문](https://www.anthropic.com/research/working-papers/2026-03) | [노트](./2026-12-09-coding-agents-social-sciences.md) | |

@@ -13,6 +13,7 @@
 | 공부한 날 | 2026-12-12 |
 | 분야 유형 | 에이전트 집단 행동 실험 (새 유형) |
 | 학습 분석 | [learning/2026-12-12-anthropic-multi-agent-governance.md](../learning/2026-12-12-anthropic-multi-agent-governance.md) |
+| 공부 후 깨달음 | [내가 알아낸 것·써먹을 방법](./2026-12-12-multi-agent-governance-insights.md) |
 
 ---
 
