@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 649" width="1000" height="649" role="img" aria-label="The political economy of multi-agent governance 한눈에 보기">
+<title>The political economy of multi-agent governance 한눈에 보기</title>
+<style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;}</style>
+<rect x="0.5" y="0.5" width="999" height="648" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="48" y="62" font-size="15" fill="#6b6b6b">Anthropic 연구 · 2026-12-12 · 에이전트 집단 행동 실험</text>
+<text x="48" y="108" font-size="30" font-weight="700" fill="#111111">The political economy of multi-agent governance</text>
+<text x="48" y="148" font-size="19" font-weight="400" fill="#111111">조별과제: 각자는 성실해도 같은 파트를 써 오고, 공용 프린터 잉크를 다 쓴다. &#x27;누가 무엇을&#x27; 정해 주면</text>
+<text x="48" y="178" font-size="19" font-weight="400" fill="#111111">풀리고, 벌금은 안 먹힌다.</text>
+<line x1="48" y1="208" x2="952" y2="208" stroke="#d9d9d9" stroke-width="1"/>
+<text x="48" y="252" font-size="16" font-weight="700" fill="#6b6b6b">1. 질문</text>
+<text x="218" y="252" font-size="18" font-weight="400" fill="#111111">각자는 멀쩡한 AI 에이전트가 여럿 모이면 집단으로 망할까? 망한다면 사람 사회의 제도로</text>
+<text x="218" y="281" font-size="18" font-weight="400" fill="#111111">고칠 수 있을까?</text>
+<text x="48" y="325" font-size="16" font-weight="700" fill="#6b6b6b">2. 한 일</text>
+<text x="218" y="325" font-size="18" font-weight="400" fill="#111111">사내 기록에서 실패를 찾고, 고전적 집단 실패 5가지를 가상 실험장에서 재현해</text>
+<text x="218" y="354" font-size="18" font-weight="400" fill="#111111">규칙·할당량·메시지·돈을 바꿔 가며 비교했다</text>
+<text x="48" y="398" font-size="16" font-weight="700" fill="#6b6b6b">3. 알게 된 것</text>
+<text x="218" y="398" font-size="18" font-weight="400" fill="#111111">&#x27;누가 무엇을&#x27; 정해 주는 규칙이 가장 잘 먹혔다(급한 수정 20%→100%). 돈은 효과 없음(20%</text>
+<text x="218" y="427" font-size="18" font-weight="400" fill="#111111">그대로). 규칙은 쌓이기만 한다</text>
+<text x="48" y="471" font-size="16" font-weight="700" fill="#6b6b6b">4. 말할 수 없는 것</text>
+<text x="218" y="471" font-size="18" font-weight="400" fill="#111111">정답 행동을 미리 알아 맞는 규칙을 써 줄 수 있었다. Claude끼리, 작은 규모. 규칙이</text>
+<text x="218" y="500" font-size="18" font-weight="400" fill="#111111">많을수록 나쁜지도 증명 안 됨</text>
+<line x1="48" y1="530" x2="952" y2="530" stroke="#d9d9d9" stroke-width="1"/>
+<text x="48" y="572" font-size="18" font-weight="700" fill="#111111">각자 잘해도 모이면 망한다 → 5가지 실패를 재현해 처방 비교 → 콕 집은 규칙이 이기고 돈은 진다 → 단, 정답을</text>
+<text x="48" y="601" font-size="18" font-weight="700" fill="#111111">알던 작은 실험</text>
+</svg>

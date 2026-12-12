@@ -41,7 +41,10 @@
     "where": "Anthropic 연구 포스트 · 천문학",
     "note": "anthropic-papers/2026-12-10-dwarf-planet-public-data.md",
     "source": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
-    "extra": {"label": "밀어서 겹치기 애니메이션", "href": "../anthropic-papers/visuals/2026-12-10-shift-and-stack.html"},
+    "extra": {
+      "label": "밀어서 겹치기 애니메이션",
+      "href": "../anthropic-papers/visuals/2026-12-10-shift-and-stack.html"
+    },
     "line": "사진 수천 장을 '천체가 움직였을 만큼' 거꾸로 밀어서 겹치면, 한 장에선 안 보이던 어두운 점이 진하게 뜬다.",
     "cards": [
       "공개된 망원경 사진 속에 아직 못 찾은 큰 천체가 숨어 있을까? 별이 빽빽한 은하수 띠는 사각지대였다",
@@ -97,7 +100,10 @@
     "note": "lab-papers/yonsei-min-song/2026-12-11-jamendo-mt-qa.md",
     "source": "https://aclanthology.org/2026.findings-acl.125/",
     "learning": "learning/2026-12-11-lab-jamendo-mt-qa.md",
-    "extra": {"label": "시험지 공장 그림", "href": "visuals/2026-12-11-jamendo-mt-qa.html"},
+    "extra": {
+      "label": "시험지 공장 그림",
+      "href": "visuals/2026-12-11-jamendo-mt-qa.html"
+    },
     "kind": "시험지(벤치마크)를 만든 논문 · 문제를 푸는 AI가 아님",
     "line": "짜장 vs 짬뽕: '어느 게 더 맛있어?'는 시험에 못 내고, '어느 게 더 매워?'는 낸다. 이 시험지는 '뭐가 다른지'를 묻는다.",
     "cards": [
@@ -108,5 +114,23 @@
     ],
     "weak_highlight": "약한 고리: 메모",
     "flow": "비교 시험지가 없었다 → 메모로 시험지를 만들었다 → 고르기는 잘하고 설명은 약했다 → 다만 정답지가 메모에 기댄다"
+  },
+  {
+    "id": "2026-12-12-multi-agent-governance",
+    "track": "anthropic",
+    "date": "2026-12-12",
+    "title": "The political economy of multi-agent governance",
+    "where": "에이전트 집단 행동 실험",
+    "note": "anthropic-papers/2026-12-12-multi-agent-governance.md",
+    "source": "https://www.anthropic.com/research/multi-agent-governance",
+    "learning": "learning/2026-12-12-anthropic-multi-agent-governance.md",
+    "line": "조별과제: 각자는 성실해도 같은 파트를 써 오고, 공용 프린터 잉크를 다 쓴다. '누가 무엇을' 정해 주면 풀리고, 벌금은 안 먹힌다.",
+    "cards": [
+      "각자는 멀쩡한 AI 에이전트가 여럿 모이면 집단으로 망할까? 망한다면 사람 사회의 제도로 고칠 수 있을까?",
+      "사내 기록에서 실패를 찾고, 고전적 집단 실패 5가지를 가상 실험장에서 재현해 규칙·할당량·메시지·돈을 바꿔 가며 비교했다",
+      "'누가 무엇을' 정해 주는 규칙이 가장 잘 먹혔다(급한 수정 20%→100%). 돈은 효과 없음(20% 그대로). 규칙은 쌓이기만 한다",
+      "정답 행동을 미리 알아 맞는 규칙을 써 줄 수 있었다. Claude끼리, 작은 규모. 규칙이 많을수록 나쁜지도 증명 안 됨"
+    ],
+    "flow": "각자 잘해도 모이면 망한다 → 5가지 실패를 재현해 처방 비교 → 콕 집은 규칙이 이기고 돈은 진다 → 단, 정답을 알던 작은 실험"
   }
 ]
