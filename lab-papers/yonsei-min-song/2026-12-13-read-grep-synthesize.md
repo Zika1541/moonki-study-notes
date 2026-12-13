@@ -13,6 +13,7 @@
 | 공부한 날 | 2026-12-13 |
 | 분야 유형 | LLM 파이프라인 진단 실험 (새 유형) |
 | 학습 분석 | [learning/2026-12-13-lab-read-grep-synthesize.md](../../learning/2026-12-13-lab-read-grep-synthesize.md) |
+| 공부 후 깨달음 | [2026-12-13-read-grep-synthesize-insights.md](./2026-12-13-read-grep-synthesize-insights.md) |
 
 > 원래 4번이던 "Impact of rhetorical devices on citation behavior"(J. of Informetrics 2025)는 다시 찾아봤지만 공개본이 없어(OpenAlex closed, ResearchGate 원문 없음, ScienceDirect 접근 차단) 송민 교수 교신의 공개 최신 논문으로 바꿨다.
 
