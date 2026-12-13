@@ -4,17 +4,14 @@
 study/papers.json 에 논문 한 편을 추가한 뒤 저장소 루트에서
     python3 study/build.py
 를 실행하면 아래가 만들어진다(덮어씀).
-  - study/svg/<id>.svg   : GitHub 노트 맨 위에 넣는 "한눈에 보기" 그림
-  - study/<id>.html      : GitHub Pages 용 논문별 시각 페이지
+  - study/<id>.html      : GitHub Pages 용 논문별 한 장 페이지(목록에서 들어감)
   - study/index.html     : 모든 논문 목록 페이지
-노트 맨 위(제목 바로 아래)에는 다음 두 줄을 넣는다(경로 깊이에 맞게 ../ 조정).
-  ![한눈에 보기](../study/svg/<id>.svg)
-  > 🔎 [시각 페이지로 보기](https://zika1541.github.io/moonki-study-notes/study/<id>.html)
+노트(.md)에는 아무것도 넣지 않는다. 노트 맨 위 요약 그림(SVG)은 본문과 중복이라
+사용자 요청(2026-12-13)으로 폐지했다. 시각 자료·깨달음 규칙은 스터디 공통 지침 H절.
 """
 import html
 import json
 import os
-import unicodedata
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO_URL = "https://github.com/Zika1541/moonki-study-notes/blob/main/"
@@ -25,101 +22,10 @@ TRACK = {"anthropic": "Anthropic 연구", "lab": "연구실 논문"}
 FONT = "'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif"
 
 # 디자인 원칙: 색 없이 검정·회색만, 위계는 글자 크기와 굵기로만. 박스·아이콘·이모지 없음.
-INK, MUTE, RULE = "#111111", "#6b6b6b", "#d9d9d9"
 
 
 def esc(s):
     return html.escape(s, quote=True)
-
-
-def char_w(c):
-    if c == " ":
-        return 0.3
-    if unicodedata.east_asian_width(c) in ("W", "F") or c == "→":
-        return 1.0
-    if c.isupper():
-        return 0.66
-    if c.isdigit():
-        return 0.58
-    if c in ".,'’\"·:;()!?-/|":
-        return 0.34
-    return 0.55
-
-
-def text_w(s, fs):
-    return sum(char_w(c) for c in s) * fs
-
-
-def wrap(s, width, fs):
-    lines, cur = [], ""
-    for word in s.split(" "):
-        cand = word if not cur else cur + " " + word
-        if text_w(cand, fs) <= width:
-            cur = cand
-            continue
-        if cur:
-            lines.append(cur)
-            cur = ""
-        while text_w(word, fs) > width:
-            i = 1
-            while text_w(word[: i + 1], fs) <= width:
-                i += 1
-            lines.append(word[:i])
-            word = word[i:]
-        cur = word
-    if cur:
-        lines.append(cur)
-    return lines
-
-
-def tspans(lines, x, y, lh, fs, fill, weight=400):
-    return "\n".join(
-        f'<text x="{x}" y="{y + i * lh:.0f}" font-size="{fs}" font-weight="{weight}" fill="{fill}">{esc(ln)}</text>'
-        for i, ln in enumerate(lines)
-    )
-
-
-def make_svg(p):
-    W, PAD = 1000, 48
-    inner = W - 2 * PAD
-    out = []
-    y = PAD + 14
-    meta = f'{TRACK[p["track"]]} · {p["date"]} · {p["where"]}'
-    out.append(f'<text x="{PAD}" y="{y}" font-size="15" fill="{MUTE}">{esc(meta)}</text>')
-    y += 46
-    tl = wrap(p["title"], inner, 30)
-    out.append(tspans(tl, PAD, y, 38, 30, INK, 700))
-    y += 38 * (len(tl) - 1)
-    if p.get("kind"):
-        y += 30
-        out.append(f'<text x="{PAD}" y="{y}" font-size="16" fill="{MUTE}">{esc(p["kind"])}</text>')
-    y += 40
-    ll = wrap(p["line"], inner, 19)
-    out.append(tspans(ll, PAD, y, 30, 19, INK))
-    y += 30 * (len(ll) - 1) + 30
-    out.append(f'<line x1="{PAD}" y1="{y}" x2="{W - PAD}" y2="{y}" stroke="{RULE}" stroke-width="1"/>')
-    y += 44
-    lab_w = 170
-    tw = inner - lab_w
-    for i, t in enumerate(p["cards"]):
-        out.append(f'<text x="{PAD}" y="{y}" font-size="16" font-weight="700" fill="{MUTE}">{i + 1}. {esc(LABELS[i])}</text>')
-        tl2 = wrap(t, tw, 18)
-        out.append(tspans(tl2, PAD + lab_w, y, 29, 18, INK))
-        y += 29 * (len(tl2) - 1) + 44
-    y -= 14
-    out.append(f'<line x1="{PAD}" y1="{y}" x2="{W - PAD}" y2="{y}" stroke="{RULE}" stroke-width="1"/>')
-    y += 42
-    fl = wrap(p["flow"], inner, 18)
-    out.append(tspans(fl, PAD, y, 29, 18, INK, 700))
-    y += 29 * (len(fl) - 1) + PAD
-    H = int(y)
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
-        f'aria-label="{esc(p["title"])} 한눈에 보기">\n<title>{esc(p["title"])} 한눈에 보기</title>\n'
-        f'<style>text{{font-family:{FONT};}}</style>\n'
-        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="#ffffff" stroke="{RULE}"/>\n'
-        + "\n".join(out) + "\n</svg>\n"
-    )
 
 
 CSS = """
@@ -238,11 +144,8 @@ def make_index(papers):
 
 def main():
     papers = json.load(open(os.path.join(ROOT, "papers.json"), encoding="utf-8"))
-    os.makedirs(os.path.join(ROOT, "svg"), exist_ok=True)
     for p in papers:
         assert len(p["cards"]) == 4, p["id"]
-        with open(os.path.join(ROOT, "svg", p["id"] + ".svg"), "w", encoding="utf-8") as f:
-            f.write(make_svg(p))
         with open(os.path.join(ROOT, p["id"] + ".html"), "w", encoding="utf-8") as f:
             f.write(make_page(p))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:

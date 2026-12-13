@@ -1,9 +1,5 @@
 # Read, Grep, and Synthesize: Diagnosing Cross-Domain Seed Exposure for LLM Research Ideation
 
-![한눈에 보기](../../study/svg/2026-12-13-read-grep-synthesize.svg)
-
-> 🔎 [시각 페이지로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-13-read-grep-synthesize.html) · [전체 목록](https://zika1541.github.io/moonki-study-notes/study/)
-
 | 항목 | 내용 |
 |---|---|
 | 기관 | 연세대 문헌정보학과 송민 교수 (TSMM Lab), 4/5번째 논문 |
@@ -13,7 +9,6 @@
 | 공부한 날 | 2026-12-13 |
 | 분야 유형 | LLM 파이프라인 진단 실험 (새 유형) |
 | 학습 분석 | [learning/2026-12-13-lab-read-grep-synthesize.md](../../learning/2026-12-13-lab-read-grep-synthesize.md) |
-| 공부 후 깨달음 | [2026-12-13-read-grep-synthesize-insights.md](./2026-12-13-read-grep-synthesize-insights.md) |
 
 > 원래 4번이던 "Impact of rhetorical devices on citation behavior"(J. of Informetrics 2025)는 다시 찾아봤지만 공개본이 없어(OpenAlex closed, ResearchGate 원문 없음, ScienceDirect 접근 차단) 송민 교수 교신의 공개 최신 논문으로 바꿨다.
 
@@ -145,3 +140,9 @@ flowchart LR
 
 - Choi, Y., & Song, M. (2026). Read, Grep, and Synthesize: Diagnosing Cross-Domain Seed Exposure for LLM Research Ideation. arXiv:2605.11532. https://arxiv.org/abs/2605.11532
 - 원문 HTML(arxiv.org/html/2605.11532)을 직접 읽고 정리. 30개 문제의 출처는 원문에 적혀 있지 않음(확실하지 않음).
+
+---
+
+## 시각 자료 · 공부 후 깨달음
+
+- 공부 후 깨달음: [공부 후 질문과 깨달음](../visuals/2026-12-13-read-grep-synthesize-insights.md)

@@ -102,7 +102,7 @@
     "learning": "learning/2026-12-11-lab-jamendo-mt-qa.md",
     "extra": {
       "label": "시험지 공장 그림",
-      "href": "visuals/2026-12-11-jamendo-mt-qa.html"
+      "href": "../lab-papers/visuals/2026-12-11-jamendo-mt-qa.html"
     },
     "kind": "시험지(벤치마크)를 만든 논문 · 문제를 푸는 AI가 아님",
     "line": "짜장 vs 짬뽕: '어느 게 더 맛있어?'는 시험에 못 내고, '어느 게 더 매워?'는 낸다. 이 시험지는 '뭐가 다른지'를 묻는다.",

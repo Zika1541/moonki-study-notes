@@ -1,9 +1,5 @@
 # Pretraining Data Can Play a Large Role in Misalignment
 
-![한눈에 보기](../study/svg/2026-12-13-pretraining-misalignment.svg)
-
-> 🔎 [시각 페이지로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-13-pretraining-misalignment.html) · [전체 목록](https://zika1541.github.io/moonki-study-notes/study/)
-
 | 항목 | 내용 |
 |---|---|
 | 제목 | Pretraining Data Can Play a Large Role in Misalignment |
@@ -13,7 +9,6 @@
 | 공부한 날 | 2026-12-13 |
 | 분야 유형 | 정렬·안전: 학습 데이터 원인 추적 (새 유형) |
 | 학습 분석 | [learning/2026-12-13-anthropic-pretraining-misalignment.md](../learning/2026-12-13-anthropic-pretraining-misalignment.md) |
-| 공부 후 깨달음 | [나쁜 행동은 왜 하나 · 사람과의 차이](./2026-12-13-pretraining-misalignment-insights.md) |
 
 ---
 
@@ -137,3 +132,9 @@ flowchart LR
 ## 출처
 
 - https://alignment.anthropic.com/2026/pretraining-misalignment/
+
+---
+
+## 시각 자료 · 공부 후 깨달음
+
+- 공부 후 깨달음: [나쁜 행동은 왜 하나 · 사람과의 차이](./visuals/2026-12-13-pretraining-misalignment-insights.md)

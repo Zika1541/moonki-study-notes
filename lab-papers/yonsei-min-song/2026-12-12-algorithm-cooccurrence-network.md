@@ -1,9 +1,5 @@
 # Exploring Academic Influence of Algorithms by Co-occurrence Network Based on Full-text of Academic Papers
 
-![한눈에 보기](../../study/svg/2026-12-12-algorithm-cooccurrence-network.svg)
-
-> 🔎 [시각 페이지로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-12-algorithm-cooccurrence-network.html) · [전체 목록](https://zika1541.github.io/moonki-study-notes/study/)
-
 | 항목 | 내용 |
 |---|---|
 | 기관 | 연세대 문헌정보학과 송민 교수 (TSMM Lab), 3/5번째 논문 |

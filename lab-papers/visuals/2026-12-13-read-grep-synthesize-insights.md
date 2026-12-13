@@ -1,6 +1,6 @@
 # 공부 후 깨달음: Read, Grep, and Synthesize
 
-- 논문 노트: [2026-12-13-read-grep-synthesize.md](./2026-12-13-read-grep-synthesize.md)
+- 논문 노트: [2026-12-13-read-grep-synthesize.md](../yonsei-min-song/2026-12-13-read-grep-synthesize.md)
 - 날짜: 2026-12-13 (공부 완료 뒤 대화)
 - 근거 표시: `[원문]` 논문에 있음 · `[일반]` 분야 일반 지식 · `[추측]` 확인 안 된 생각
 

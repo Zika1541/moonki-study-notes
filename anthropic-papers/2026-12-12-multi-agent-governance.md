@@ -1,9 +1,5 @@
 # The political economy of multi-agent governance
 
-![한눈에 보기](../study/svg/2026-12-12-multi-agent-governance.svg)
-
-> 🔎 [시각 페이지로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-12-multi-agent-governance.html) · [전체 목록](https://zika1541.github.io/moonki-study-notes/study/)
-
 | 항목 | 내용 |
 |---|---|
 | 제목 | The political economy of multi-agent governance |
@@ -13,7 +9,6 @@
 | 공부한 날 | 2026-12-12 |
 | 분야 유형 | 에이전트 집단 행동 실험 (새 유형) |
 | 학습 분석 | [learning/2026-12-12-anthropic-multi-agent-governance.md](../learning/2026-12-12-anthropic-multi-agent-governance.md) |
-| 공부 후 깨달음 | [내가 알아낸 것·써먹을 방법](./2026-12-12-multi-agent-governance-insights.md) |
 
 ---
 
@@ -136,3 +131,9 @@ flowchart LR
 - https://www.anthropic.com/research/multi-agent-governance
 - https://assets.claude.com/370ca1b8e459f5a9ad719f95eaca28eddcc0edfd.pdf (부록, 직접 읽지는 않음)
 - https://github.com/anthropics/multi-agent-political-economy
+
+---
+
+## 시각 자료 · 공부 후 깨달음
+
+- 공부 후 깨달음: [내가 알아낸 것·써먹을 방법](./visuals/2026-12-12-multi-agent-governance-insights.md)

@@ -1,6 +1,6 @@
 # 공부 후 대화: 내가 알아낸 것·깨달은 것 (2026-12-12)
 
-- 공부한 논문: [The political economy of multi-agent governance](./2026-12-12-multi-agent-governance.md)
+- 공부한 논문: [The political economy of multi-agent governance](../2026-12-12-multi-agent-governance.md)
 - 이 파일은 논문 정리가 아니라, 공부를 끝낸 뒤 내가 던진 질문과 대화에서 얻은 깨달음, 내 작업에 써먹을 방법을 따로 모은 것이다.
 - 표시: (논문) 원문 근거 · (다른 노트) 이전 스터디 근거 · (해석) Claude와 대화에서 나온 판단이며 증명된 것은 아님
 

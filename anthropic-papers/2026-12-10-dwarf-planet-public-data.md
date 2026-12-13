@@ -1,9 +1,5 @@
 # A new dwarf planet, hidden in public data
 
-![한눈에 보기](../study/svg/2026-12-10-dwarf-planet-public-data.svg)
-
-> 🔎 [시각 페이지로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-10-dwarf-planet-public-data.html) · [밀어서 겹치기 인터랙티브](https://zika1541.github.io/moonki-study-notes/anthropic-papers/visuals/2026-12-10-shift-and-stack.html) · [전체 목록](https://zika1541.github.io/moonki-study-notes/study/)
-
 | 항목 | 내용 |
 |---|---|
 | 저자 | Nolan Koblischke (토론토대 천체물리 박사과정, Anthropic Science 팀 글) |
@@ -11,7 +7,6 @@
 | 원문 | https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data |
 | 형식 | 연구 포스트 (동료심사 논문 아님). 같은 천체를 다룬 MIT 팀 논문: Han et al., 2026b (arXiv:2611.18452) |
 | 공부한 날 | 2026-12-10 |
-| 시각 자료 | [밀어서 겹치기 인터랙티브 설명](./visuals/2026-12-10-shift-and-stack.html) (GitHub에서는 소스만 보이고, 브라우저로 열어야 애니메이션이 동작함) |
 
 ---
 
@@ -103,3 +98,9 @@ flowchart LR
 
 - Anthropic, "A new dwarf planet, hidden in public data" (2026-12-08): https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data
 - 시각 자료는 원리를 보여 주려고 만든 가짜 데이터다. 실제 TESS 이미지가 아니다.
+
+---
+
+## 시각 자료 · 공부 후 깨달음
+
+- 시각 자료: [밀어서 겹치기(shift-and-stack) 실험을 움직여 보는 인터랙티브 그림](https://zika1541.github.io/moonki-study-notes/anthropic-papers/visuals/2026-12-10-shift-and-stack.html) (GitHub에서 열면 소스만 보여서 이 주소로 열어야 함 · [파일](./visuals/2026-12-10-shift-and-stack.html))
