@@ -13,6 +13,7 @@
 | 공부한 날 | 2026-12-13 |
 | 분야 유형 | 정렬·안전: 학습 데이터 원인 추적 (새 유형) |
 | 학습 분석 | [learning/2026-12-13-anthropic-pretraining-misalignment.md](../learning/2026-12-13-anthropic-pretraining-misalignment.md) |
+| 공부 후 깨달음 | [나쁜 행동은 왜 하나 · 사람과의 차이](./2026-12-13-pretraining-misalignment-insights.md) |
 
 ---
 
