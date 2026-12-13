@@ -1,6 +1,6 @@
 # 대학원·기업 연구실 논문 스터디 색인
 
-> 🔎 **그림으로 한눈에 보기:** https://zika1541.github.io/moonki-study-notes/study/
+> 🔎 **논문 목록 (한 줄 흐름):** https://zika1541.github.io/moonki-study-notes/study/
 
 | 날짜 | 기관 | 제목 | 링크 | 노트 |
 |---|---|---|---|---|

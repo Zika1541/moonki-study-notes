@@ -1,6 +1,6 @@
 # Anthropic 연구 스터디 색인
 
-> 🔎 **그림으로 한눈에 보기:** https://zika1541.github.io/moonki-study-notes/study/
+> 🔎 **논문 목록 (한 줄 흐름):** https://zika1541.github.io/moonki-study-notes/study/
 
 하루 1편, Anthropic 연구 논문·포스트를 읽고 정리한 노트입니다.
 

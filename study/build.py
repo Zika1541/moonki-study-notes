@@ -4,8 +4,8 @@
 study/papers.json 에 논문 한 편을 추가한 뒤 저장소 루트에서
     python3 study/build.py
 를 실행하면 아래가 만들어진다(덮어씀).
-  - study/<id>.html      : GitHub Pages 용 논문별 한 장 페이지(목록에서 들어감)
-  - study/index.html     : 모든 논문 목록 페이지
+  - study/index.html     : 모든 논문 목록 페이지(제목을 누르면 GitHub 정리 노트로 감)
+논문별 한 장 페이지(study/<id>.html)는 노트 본문과 같은 내용이라 2026-12-13 사용자 요청으로 폐지했다.
 노트(.md)에는 아무것도 넣지 않는다. 노트 맨 위 요약 그림(SVG)은 본문과 중복이라
 사용자 요청(2026-12-13)으로 폐지했다. 시각 자료·깨달음 규칙은 스터디 공통 지침 H절.
 """
@@ -73,46 +73,15 @@ HEAD = """<!DOCTYPE html>
 """
 
 
-def make_page(p):
-    items = "\n".join(f"<dt>{i + 1}. {esc(LABELS[i])}</dt><dd>{esc(t)}</dd>" for i, t in enumerate(p["cards"]))
-    links = [f'<a href="{REPO_URL}{esc(p["note"])}">정리 노트</a>']
-    if p.get("extra"):
-        links.append(f'<a href="{esc(p["extra"]["href"])}">{esc(p["extra"]["label"])}</a>')
-    links.append(f'<a href="{esc(p["source"])}">원문</a>')
-    if p.get("learning"):
-        links.append(f'<a href="{REPO_URL}{esc(p["learning"])}">학습 과정 분석</a>')
-    kind = f'<p class="kind">{esc(p["kind"])}</p>' if p.get("kind") else ""
-    return (
-        HEAD.format(title=esc(p["title"]), desc=esc(p["line"]), css=CSS)
-        + f"""<body>
-<main>
-<a class="back" href="./">← 목록</a>
-<p class="meta" style="margin-top:28px">{esc(TRACK[p['track']])} · {esc(p['date'])} · {esc(p['where'])}</p>
-<h1>{esc(p['title'])}</h1>
-{kind}
-<p class="line">{esc(p['line'])}</p>
-<hr>
-<dl>
-{items}
-</dl>
-<hr>
-<p class="flow">{esc(p['flow'])}</p>
-<hr>
-<p class="links">{''.join(links)}</p>
-</main>
-</body>
-</html>
-"""
-    )
-
-
 def make_index(papers):
     def items(track):
         ps = sorted([p for p in papers if p["track"] == track], key=lambda p: p["date"], reverse=True)
         out = [
             f'<li><p class="meta">{esc(p["date"])} · {esc(p["where"])}</p>'
-            f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>'
-            f'<p>{esc(p["flow"])}</p></li>'
+            f'<a href="{REPO_URL}{esc(p["note"])}">{esc(p["title"])}</a>'
+            f'<p>{esc(p["flow"])}</p>'
+            + (f'<p class="meta"><a href="{esc(p["extra"]["href"])}">{esc(p["extra"]["label"])}</a></p>' if p.get("extra") else "")
+            + '</li>'
             for p in ps
         ]
         return "\n".join(out), len(ps)
@@ -146,8 +115,6 @@ def main():
     papers = json.load(open(os.path.join(ROOT, "papers.json"), encoding="utf-8"))
     for p in papers:
         assert len(p["cards"]) == 4, p["id"]
-        with open(os.path.join(ROOT, p["id"] + ".html"), "w", encoding="utf-8") as f:
-            f.write(make_page(p))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(make_index(papers))
     print(f"{len(papers)}편 생성 완료")
