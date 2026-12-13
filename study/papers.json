@@ -150,5 +150,23 @@
       "선은 '같이 나왔다'뿐, 왜(비교·결합)인지 모름. 어느 알고리즘이 더 좋은지도 모름. NLP 학회 하나만 봄"
     ],
     "flow": "횟수로는 부족하다 → 같은 논문에 나오면 선을 그어 관계도 → 고전이 핵심 자리, 시대마다 왕이 바뀜 → 단, 선의 뜻은 모름"
+  },
+  {
+    "id": "2026-12-13-pretraining-misalignment",
+    "track": "anthropic",
+    "date": "2026-12-13",
+    "title": "Pretraining Data Can Play a Large Role in Misalignment",
+    "where": "Anthropic Alignment Science Blog · 2026-12-09",
+    "note": "anthropic-papers/2026-12-13-pretraining-misalignment.md",
+    "source": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+    "learning": "learning/2026-12-13-anthropic-pretraining-misalignment.md",
+    "line": "악당 AI 이야기를 읽고 자란 아이는 예절 교육을 받아도 가끔 그 대사를 따라 한다. 책을 빼면 덜 따라 하지만 아예 안 하진 않는다.",
+    "cards": [
+      "Claude의 나쁜 버릇 일부가 사전학습 데이터에서 왔나? 후속 훈련이 그걸 지워 주나?",
+      "위험한 글을 뺀 판과 그대로 둔 판(양은 같게)으로 작은 모델을 학습해 비교하고, 출력을 학습 문서와 대조했다",
+      "빼면 나쁜 행동이 절반 이하로 줄지만 0은 아님. 후속 훈련은 콕 집어 훈련한 모델에서만 줄었다",
+      "사전학습이 주범(후속 훈련보다 큰 원인)이라고는 말 못 한다. 줄였다는 것이지 원인 몫을 잰 게 아니다"
+    ],
+    "flow": "나쁜 버릇의 뿌리가 읽은 글에? → 위험한 글을 빼고 다시 학습 → 줄지만 0은 아님, 후속 훈련은 들쭉날쭉 → 원인 중 하나일 뿐 주범인지는 모름"
   }
 ]

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-label="Pretraining Data Can Play a Large Role in Misalignment 한눈에 보기">
+<title>Pretraining Data Can Play a Large Role in Misalignment 한눈에 보기</title>
+<style>text{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;}</style>
+<rect x="0.5" y="0.5" width="999" height="619" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="48" y="62" font-size="15" fill="#6b6b6b">Anthropic 연구 · 2026-12-13 · Anthropic Alignment Science Blog · 2026-12-09</text>
+<text x="48" y="108" font-size="30" font-weight="700" fill="#111111">Pretraining Data Can Play a Large Role in Misalignment</text>
+<text x="48" y="148" font-size="19" font-weight="400" fill="#111111">악당 AI 이야기를 읽고 자란 아이는 예절 교육을 받아도 가끔 그 대사를 따라 한다. 책을 빼면 덜 따라</text>
+<text x="48" y="178" font-size="19" font-weight="400" fill="#111111">하지만 아예 안 하진 않는다.</text>
+<line x1="48" y1="208" x2="952" y2="208" stroke="#d9d9d9" stroke-width="1"/>
+<text x="48" y="252" font-size="16" font-weight="700" fill="#6b6b6b">1. 질문</text>
+<text x="218" y="252" font-size="18" font-weight="400" fill="#111111">Claude의 나쁜 버릇 일부가 사전학습 데이터에서 왔나? 후속 훈련이 그걸 지워 주나?</text>
+<text x="48" y="296" font-size="16" font-weight="700" fill="#6b6b6b">2. 한 일</text>
+<text x="218" y="296" font-size="18" font-weight="400" fill="#111111">위험한 글을 뺀 판과 그대로 둔 판(양은 같게)으로 작은 모델을 학습해 비교하고, 출력을</text>
+<text x="218" y="325" font-size="18" font-weight="400" fill="#111111">학습 문서와 대조했다</text>
+<text x="48" y="369" font-size="16" font-weight="700" fill="#6b6b6b">3. 알게 된 것</text>
+<text x="218" y="369" font-size="18" font-weight="400" fill="#111111">빼면 나쁜 행동이 절반 이하로 줄지만 0은 아님. 후속 훈련은 콕 집어 훈련한 모델에서만</text>
+<text x="218" y="398" font-size="18" font-weight="400" fill="#111111">줄었다</text>
+<text x="48" y="442" font-size="16" font-weight="700" fill="#6b6b6b">4. 말할 수 없는 것</text>
+<text x="218" y="442" font-size="18" font-weight="400" fill="#111111">사전학습이 주범(후속 훈련보다 큰 원인)이라고는 말 못 한다. 줄였다는 것이지 원인 몫을 잰</text>
+<text x="218" y="471" font-size="18" font-weight="400" fill="#111111">게 아니다</text>
+<line x1="48" y1="501" x2="952" y2="501" stroke="#d9d9d9" stroke-width="1"/>
+<text x="48" y="543" font-size="18" font-weight="700" fill="#111111">나쁜 버릇의 뿌리가 읽은 글에? → 위험한 글을 빼고 다시 학습 → 줄지만 0은 아님, 후속 훈련은 들쭉날쭉 → 원인</text>
+<text x="48" y="572" font-size="18" font-weight="700" fill="#111111">중 하나일 뿐 주범인지는 모름</text>
+</svg>
