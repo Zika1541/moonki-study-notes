@@ -259,7 +259,14 @@
       ],
       "hangye": "다만 읽은 글이 주범이라고는 말하지 못한다."
     },
-    "insights": "anthropic-papers/visuals/2026-12-13-pretraining-misalignment-insights.md"
+    "insights": "anthropic-papers/visuals/2026-12-13-pretraining-misalignment-insights.md",
+    "keywords": [
+      "사전학습 데이터",
+      "나쁜 행동",
+      "필터링",
+      "후속 훈련"
+    ],
+    "fig_caption": "개념도. 칸 수는 실제 비율이 아니다. 막대 값은 연구용 작은 모델에서 넓은 필터(3%)를 쓴 결과."
   },
   {
     "id": "2026-12-13-read-grep-synthesize",

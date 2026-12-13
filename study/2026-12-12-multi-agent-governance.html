@@ -28,12 +28,20 @@ dd{margin:2px 0 0}
 .links{font-size:15px;color:var(--mute)}
 .links a{margin-right:16px}
 .back{font-size:14px;color:var(--mute);text-decoration:none}
+.top{display:grid;grid-template-columns:1fr auto;gap:8px 28px;align-items:start;margin-top:10px}
+.top h1{font-size:22px;line-height:1.4;margin:0}
+.kw{list-style:none;padding:0;margin:3px 0 0;font-size:13px;color:var(--mute);line-height:1.7;text-align:right}
+figure{margin:32px 0 0}
+figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+ol.list li.has-th{display:grid;grid-template-columns:1fr 168px;gap:0 24px;align-items:center}
+.th{display:block;color:var(--ink);opacity:.9}
 .seomun{margin:36px 0 0}
 .seomun p{display:grid;grid-template-columns:4.2em 1fr;gap:0 12px;margin:0 0 10px;font-size:19px;line-height:1.75}
 .seomun p span{font-size:13px;color:var(--mute);padding-top:5px}
 .seomun p.last{margin-top:26px}
 ul.more{list-style:none;padding:0;margin:0}
 ul.more li{margin:0 0 8px}
+@media (max-width:560px){.top{grid-template-columns:1fr}.kw{text-align:left}.kw li{display:inline;margin-right:10px}ol.list li.has-th{grid-template-columns:1fr 92px;gap:0 14px}}
 @media (max-width:480px){.seomun p{grid-template-columns:1fr}.seomun p span{padding-top:0}}
 ol.list{list-style:none;padding:0;margin:0}
 ol.list li{padding:22px 0;border-top:1px solid var(--rule)}
@@ -49,7 +57,8 @@ h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
 <main>
 <a class="back" href="./">← 논문 스터디</a>
 <p class="meta" style="margin-top:28px">2026-12-12 · 에이전트 집단 행동 실험</p>
-<h1>The political economy of multi-agent governance</h1>
+<div class="top"><h1>The political economy of multi-agent governance</h1><ul class="kw"></ul></div>
+
 
 <div class="seomun">
 <p><span>현실</span>AI 에이전트가 이제 수십, 수천이 팀으로 일하는데,</p>

@@ -51,12 +51,20 @@ dd{margin:2px 0 0}
 .links{font-size:15px;color:var(--mute)}
 .links a{margin-right:16px}
 .back{font-size:14px;color:var(--mute);text-decoration:none}
+.top{display:grid;grid-template-columns:1fr auto;gap:8px 28px;align-items:start;margin-top:10px}
+.top h1{font-size:22px;line-height:1.4;margin:0}
+.kw{list-style:none;padding:0;margin:3px 0 0;font-size:13px;color:var(--mute);line-height:1.7;text-align:right}
+figure{margin:32px 0 0}
+figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+ol.list li.has-th{display:grid;grid-template-columns:1fr 168px;gap:0 24px;align-items:center}
+.th{display:block;color:var(--ink);opacity:.9}
 .seomun{margin:36px 0 0}
 .seomun p{display:grid;grid-template-columns:4.2em 1fr;gap:0 12px;margin:0 0 10px;font-size:19px;line-height:1.75}
 .seomun p span{font-size:13px;color:var(--mute);padding-top:5px}
 .seomun p.last{margin-top:26px}
 ul.more{list-style:none;padding:0;margin:0}
 ul.more li{margin:0 0 8px}
+@media (max-width:560px){.top{grid-template-columns:1fr}.kw{text-align:left}.kw li{display:inline;margin-right:10px}ol.list li.has-th{grid-template-columns:1fr 92px;gap:0 14px}}
 @media (max-width:480px){.seomun p{grid-template-columns:1fr}.seomun p span{padding-top:0}}
 ol.list{list-style:none;padding:0;margin:0}
 ol.list li{padding:22px 0;border-top:1px solid var(--rule)}
@@ -86,13 +94,16 @@ HEAD = """<!DOCTYPE html>
 def make_index(papers):
     def items(track):
         ps = sorted([p for p in papers if p["track"] == track], key=lambda p: p["date"], reverse=True)
-        out = [
-            f'<li><p class="meta">{esc(p["date"])} · {esc(p["where"])}</p>'
-            f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>'
-            f'<p>{esc(p["flow"])}</p>'
-            '</li>'
-            for p in ps
-        ]
+        out = []
+        for p in ps:
+            th = fig(p["id"] + "-thumb")
+            body = (f'<p class="meta">{esc(p["date"])} · {esc(p["where"])}</p>'
+                    f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>'
+                    f'<p>{esc(p["flow"])}</p>')
+            if th:
+                out.append(f'<li class="has-th"><div>{body}</div><a class="th" href="{esc(p["id"])}.html" aria-label="{esc(p["title"])}">{th}</a></li>')
+            else:
+                out.append(f'<li>{body}</li>')
         return "\n".join(out), len(ps)
 
     an, n_an = items("anthropic")
@@ -123,6 +134,12 @@ def make_index(papers):
 MADI = ["현실", "문제", "까닭", "한 일", "결과"]
 
 
+def fig(name):
+    """study/fig/<name>.svg 를 그대로 끼워 넣는다(currentColor·--mute로 밝은/어두운 화면 모두 대응)."""
+    path = os.path.join(ROOT, "fig", name + ".svg")
+    return open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+
+
 def make_page(p):
     s = p["seomun"]
     lines = "\n".join(f'<p><span>{MADI[i]}</span>{esc(t)}</p>' for i, t in enumerate(s["madi"]))
@@ -136,14 +153,18 @@ def make_page(p):
     more.append(("원문", p["source"]))
     more_html = "\n".join(f'<li><a href="{esc(h)}">{esc(l)}</a></li>' for l, h in more)
     kind = f'<p class="kind">{esc(p["kind"])}</p>' if p.get("kind") else ""
+    kw = "".join(f"<li>{esc(k)}</li>" for k in p.get("keywords", []))
+    f = fig(p["id"])
+    figure = (f'<figure>{f}' + (f'<figcaption>{esc(p["fig_caption"])}</figcaption>' if p.get("fig_caption") else "") + '</figure>') if f else ""
     return (
         HEAD.format(title=esc(p["title"]), desc=esc(s["madi"][0]), css=CSS)
         + f"""<body>
 <main>
 <a class="back" href="./">← 논문 스터디</a>
 <p class="meta" style="margin-top:28px">{esc(p["date"])} · {esc(p["where"])}</p>
-<h1>{esc(p["title"])}</h1>
+<div class="top"><h1>{esc(p["title"])}</h1><ul class="kw">{kw}</ul></div>
 {kind}
+{figure}
 <div class="seomun">
 {lines}
 <p class="last"><span>한계</span>{esc(s["hangye"])}</p>
