@@ -55,6 +55,14 @@ dd{margin:2px 0 0}
 .top h1{font-size:22px;line-height:1.4;margin:0}
 .kw{list-style:none;padding:0;margin:3px 0 0;font-size:13px;color:var(--mute);line-height:1.7;text-align:right}
 figure{margin:32px 0 0}
+.poster{display:grid;grid-template-columns:auto 1fr;gap:0 22px;margin-top:30px}
+.vt{writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);font-size:60px;line-height:1.05;font-weight:700;letter-spacing:-.03em;margin:0;white-space:nowrap}
+.pinfo{font-size:13px;line-height:1.6;align-self:start;padding-top:2px}
+.pinfo b{display:block;font-size:14px;margin-bottom:14px}
+.pinfo p{margin:0 0 14px}
+.pinfo .m{color:var(--mute)}
+.pimg{grid-column:1/-1;margin-top:26px}
+.pimg img{display:block;width:100%;height:auto;filter:grayscale(1)}
 figcaption{font-size:12px;color:var(--mute);margin-top:8px}
 ol.list li.has-th{display:grid;grid-template-columns:1fr 168px;gap:0 24px;align-items:center}
 .th{display:block;color:var(--ink);opacity:.9}
@@ -155,16 +163,27 @@ def make_page(p):
     kind = f'<p class="kind">{esc(p["kind"])}</p>' if p.get("kind") else ""
     kw = "".join(f"<li>{esc(k)}</li>" for k in p.get("keywords", []))
     f = fig(p["id"])
+    img = os.path.join(ROOT, "img", p["id"] + ".jpg")
+    if p.get("poster_title"):
+        pic = f'<img src="img/{esc(p["id"])}.jpg" alt="">' if os.path.exists(img) else f
+        kwp = "<br>".join(esc(k) for k in p.get("keywords", []))
+        cap = f'<figcaption>{esc(p["fig_caption"])}</figcaption>' if p.get("fig_caption") and not os.path.exists(img) else ""
+        poster = (f'<section class="poster"><h1 class="vt">{esc(p["poster_title"])}</h1>'
+                  f'<div class="pinfo"><b>{esc(p["title"])}</b><p>{kwp}</p>'
+                  f'<p class="m">{esc(p["date"])} 공부<br>{esc(p["where"])}</p></div>'
+                  f'<figure class="pimg">{pic}{cap}</figure></section>')
+    else:
+        poster = ""
     figure = (f'<figure>{f}' + (f'<figcaption>{esc(p["fig_caption"])}</figcaption>' if p.get("fig_caption") else "") + '</figure>') if f else ""
     return (
         HEAD.format(title=esc(p["title"]), desc=esc(s["madi"][0]), css=CSS)
         + f"""<body>
 <main>
 <a class="back" href="./">← 논문 스터디</a>
-<p class="meta" style="margin-top:28px">{esc(p["date"])} · {esc(p["where"])}</p>
-<div class="top"><h1>{esc(p["title"])}</h1><ul class="kw">{kw}</ul></div>
+{poster or f'''<p class="meta" style="margin-top:28px">{esc(p["date"])} · {esc(p["where"])}</p>
+<div class="top"><h1>{esc(p["title"])}</h1><ul class="kw">{kw}</ul></div>'''}
 {kind}
-{figure}
+{"" if poster else figure}
 <div class="seomun">
 {lines}
 <p class="last"><span>한계</span>{esc(s["hangye"])}</p>
