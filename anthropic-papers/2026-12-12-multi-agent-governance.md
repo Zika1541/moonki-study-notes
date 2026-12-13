@@ -136,4 +136,5 @@ flowchart LR
 
 ## 시각 자료 · 공부 후 깨달음
 
+- 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-12-multi-agent-governance.html) (훈민정음 서문 짜임으로 줄인 한 장)
 - 공부 후 깨달음: [내가 알아낸 것·써먹을 방법](./visuals/2026-12-12-multi-agent-governance-insights.md)

@@ -137,4 +137,5 @@ flowchart LR
 
 ## 시각 자료 · 공부 후 깨달음
 
+- 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-13-pretraining-misalignment.html) (훈민정음 서문 짜임으로 줄인 한 장)
 - 공부 후 깨달음: [나쁜 행동은 왜 하나 · 사람과의 차이](./visuals/2026-12-13-pretraining-misalignment-insights.md)

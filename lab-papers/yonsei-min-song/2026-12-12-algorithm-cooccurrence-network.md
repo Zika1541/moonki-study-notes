@@ -127,3 +127,9 @@ flowchart LR
 
 - 원문: Wang, Zhang, Song, Kim, Ko, Lee, *Exploring Academic Influence of Algorithms by Co-occurrence Network Based on Full-text of Academic Papers*, Aslib Journal of Information Management, 2024. https://doi.org/10.1108/AJIM-09-2023-0352 · arXiv 2606.24099
 - 이전 노트: [AIM-SciQA](./2026-12-10-aim-sciqa.md) · [Jamendo-MT-QA](./2026-12-11-jamendo-mt-qa.md)
+
+---
+
+## 시각 자료 · 공부 후 깨달음
+
+- 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-12-algorithm-cooccurrence-network.html) (훈민정음 서문 짜임으로 줄인 한 장)

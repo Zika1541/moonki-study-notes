@@ -4,8 +4,11 @@
 study/papers.json 에 논문 한 편을 추가한 뒤 저장소 루트에서
     python3 study/build.py
 를 실행하면 아래가 만들어진다(덮어씀).
-  - study/index.html     : 모든 논문 목록 페이지(제목을 누르면 GitHub 정리 노트로 감)
-논문별 한 장 페이지(study/<id>.html)는 노트 본문과 같은 내용이라 2026-12-13 사용자 요청으로 폐지했다.
+  - study/index.html     : 모든 논문 목록 페이지(제목을 누르면 그 논문의 서문 판으로 감)
+  - study/<id>.html      : 서문 판. 훈민정음 세종 서문 짜임(현실·문제·까닭·한 일·결과 + 한계)으로
+                           논문을 다섯 마디로 줄인 한 장. 아래에 GitHub 노트·깨달음·원문 링크.
+논문별 페이지는 노트를 되풀이하던 옛 한 장 페이지를 12-13에 폐지했고, 같은 날 사용자 요청으로
+서문 판만 논문별 페이지로 허용했다. 짜임 규칙은 study/SEOMUN.md.
 노트(.md)에는 아무것도 넣지 않는다. 노트 맨 위 요약 그림(SVG)은 본문과 중복이라
 사용자 요청(2026-12-13)으로 폐지했다. 시각 자료·깨달음 규칙은 스터디 공통 지침 H절.
 """
@@ -48,6 +51,13 @@ dd{margin:2px 0 0}
 .links{font-size:15px;color:var(--mute)}
 .links a{margin-right:16px}
 .back{font-size:14px;color:var(--mute);text-decoration:none}
+.seomun{margin:36px 0 0}
+.seomun p{display:grid;grid-template-columns:4.2em 1fr;gap:0 12px;margin:0 0 10px;font-size:19px;line-height:1.75}
+.seomun p span{font-size:13px;color:var(--mute);padding-top:5px}
+.seomun p.last{margin-top:26px}
+ul.more{list-style:none;padding:0;margin:0}
+ul.more li{margin:0 0 8px}
+@media (max-width:480px){.seomun p{grid-template-columns:1fr}.seomun p span{padding-top:0}}
 ol.list{list-style:none;padding:0;margin:0}
 ol.list li{padding:22px 0;border-top:1px solid var(--rule)}
 ol.list li:last-child{border-bottom:1px solid var(--rule)}
@@ -78,10 +88,9 @@ def make_index(papers):
         ps = sorted([p for p in papers if p["track"] == track], key=lambda p: p["date"], reverse=True)
         out = [
             f'<li><p class="meta">{esc(p["date"])} · {esc(p["where"])}</p>'
-            f'<a href="{REPO_URL}{esc(p["note"])}">{esc(p["title"])}</a>'
+            f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>'
             f'<p>{esc(p["flow"])}</p>'
-            + (f'<p class="meta"><a href="{esc(p["extra"]["href"])}">{esc(p["extra"]["label"])}</a></p>' if p.get("extra") else "")
-            + '</li>'
+            '</li>'
             for p in ps
         ]
         return "\n".join(out), len(ps)
@@ -94,7 +103,7 @@ def make_index(papers):
 <main>
 <a class="back" href="../">← 손으로 쓴 공부 노트</a>
 <h1 style="margin-top:28px">논문 스터디</h1>
-<p class="meta" style="margin-top:8px">질문 → 한 일 → 알게 된 것 → 말할 수 없는 것</p>
+<p class="meta" style="margin-top:8px">제목을 누르면 훈민정음 서문 짜임으로 줄인 다섯 마디가 열리고, 그 아래에서 노트로 넘어갈 수 있다.</p>
 <h2>Anthropic 연구 <small>{n_an}편</small></h2>
 <ol class="list">
 {an}
@@ -111,12 +120,57 @@ def make_index(papers):
     )
 
 
+MADI = ["현실", "문제", "까닭", "한 일", "결과"]
+
+
+def make_page(p):
+    s = p["seomun"]
+    lines = "\n".join(f'<p><span>{MADI[i]}</span>{esc(t)}</p>' for i, t in enumerate(s["madi"]))
+    more = [("정리 노트", REPO_URL + p["note"])]
+    if p.get("insights"):
+        more.append(("공부 후 깨달음", REPO_URL + p["insights"]))
+    if p.get("extra"):
+        more.append((p["extra"]["label"], p["extra"]["href"]))
+    if p.get("learning"):
+        more.append(("학습 과정 분석", REPO_URL + p["learning"]))
+    more.append(("원문", p["source"]))
+    more_html = "\n".join(f'<li><a href="{esc(h)}">{esc(l)}</a></li>' for l, h in more)
+    kind = f'<p class="kind">{esc(p["kind"])}</p>' if p.get("kind") else ""
+    return (
+        HEAD.format(title=esc(p["title"]), desc=esc(s["madi"][0]), css=CSS)
+        + f"""<body>
+<main>
+<a class="back" href="./">← 논문 스터디</a>
+<p class="meta" style="margin-top:28px">{esc(p["date"])} · {esc(p["where"])}</p>
+<h1>{esc(p["title"])}</h1>
+{kind}
+<div class="seomun">
+{lines}
+<p class="last"><span>한계</span>{esc(s["hangye"])}</p>
+</div>
+<hr>
+<p class="meta" style="margin-bottom:10px">더 보기</p>
+<ul class="more">
+{more_html}
+</ul>
+<p class="meta" style="margin-top:40px">짜임: <a href="{REPO_URL}study/SEOMUN.md">훈민정음 세종 서문 54자</a></p>
+</main>
+</body>
+</html>
+"""
+    )
+
+
 def main():
     papers = json.load(open(os.path.join(ROOT, "papers.json"), encoding="utf-8"))
     for p in papers:
         assert len(p["cards"]) == 4, p["id"]
+        assert len(p["seomun"]["madi"]) == 5 and p["seomun"]["hangye"], p["id"]
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(make_index(papers))
+    for p in papers:
+        with open(os.path.join(ROOT, p["id"] + ".html"), "w", encoding="utf-8") as f:
+            f.write(make_page(p))
     print(f"{len(papers)}편 생성 완료")
 
 

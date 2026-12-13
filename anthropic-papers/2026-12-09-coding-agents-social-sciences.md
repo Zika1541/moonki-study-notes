@@ -122,3 +122,9 @@ flowchart LR
 ## 7. 출처
 - 워킹페이퍼 PDF: *Coding agents in the social sciences*, Anthropic Institute Working Paper No. 2026-03 (본문, Methods, Supplementary Text, Tables S2–S4·S9·S12)
 - 블로그: [Can coding agents accelerate social science?](https://www.anthropic.com/research/social-science-rct)
+
+---
+
+## 시각 자료 · 공부 후 깨달음
+
+- 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-09-coding-agents-social-sciences.html) (훈민정음 서문 짜임으로 줄인 한 장)

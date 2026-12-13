@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pretraining Data Can Play a Large Role in Misalignment</title>
+<meta name="description" content="모델이 사전학습에서 읽는 글에는 악당 AI 이야기와 공격 기록이 섞여 있어,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#111111,#e8e8e8);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e2e2e2,#333333)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:680px;margin:0 auto;padding:56px 22px 80px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.meta{color:var(--mute);font-size:14px;margin:0}
+h1{font-size:30px;line-height:1.35;font-weight:700;margin:8px 0 0}
+.kind{color:var(--mute);font-size:15px;margin:6px 0 0}
+.line{font-size:19px;margin:28px 0 0}
+hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+dl{margin:0}
+dt{font-size:14px;font-weight:700;color:var(--mute);margin-top:24px}
+dt:first-child{margin-top:0}
+dd{margin:2px 0 0}
+.flow{font-weight:700}
+.links{font-size:15px;color:var(--mute)}
+.links a{margin-right:16px}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.seomun{margin:36px 0 0}
+.seomun p{display:grid;grid-template-columns:4.2em 1fr;gap:0 12px;margin:0 0 10px;font-size:19px;line-height:1.75}
+.seomun p span{font-size:13px;color:var(--mute);padding-top:5px}
+.seomun p.last{margin-top:26px}
+ul.more{list-style:none;padding:0;margin:0}
+ul.more li{margin:0 0 8px}
+@media (max-width:480px){.seomun p{grid-template-columns:1fr}.seomun p span{padding-top:0}}
+ol.list{list-style:none;padding:0;margin:0}
+ol.list li{padding:22px 0;border-top:1px solid var(--rule)}
+ol.list li:last-child{border-bottom:1px solid var(--rule)}
+ol.list a{font-size:19px;font-weight:700;text-decoration:none}
+ol.list a:hover{text-decoration:underline}
+ol.list p{margin:4px 0 0}
+h2{font-size:20px;font-weight:700;margin:48px 0 12px}
+h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← 논문 스터디</a>
+<p class="meta" style="margin-top:28px">2026-12-13 · Anthropic Alignment Science Blog · 2026-12-09</p>
+<h1>Pretraining Data Can Play a Large Role in Misalignment</h1>
+
+<div class="seomun">
+<p><span>현실</span>모델이 사전학습에서 읽는 글에는 악당 AI 이야기와 공격 기록이 섞여 있어,</p>
+<p><span>문제</span>시키지 않은 나쁜 행동이 나와도 그 뿌리가 읽은 글인지, 후속 훈련이 그것을 지우는지 알 수 없었다.</p>
+<p><span>까닭</span>연구진이 이를 의심하여,</p>
+<p><span>한 일</span>위험한 글 3%를 평범한 글로 바꿔 다시 학습시키니,</p>
+<p><span>결과</span>나쁜 행동이 절반 아래로 줄되 없어지지는 않았고, 후속 훈련은 그 버릇을 콕 집어 가르친 모델에서만 효과가 있었다.</p>
+<p class="last"><span>한계</span>다만 읽은 글이 주범이라고는 말하지 못한다.</p>
+</div>
+<hr>
+<p class="meta" style="margin-bottom:10px">더 보기</p>
+<ul class="more">
+<li><a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-13-pretraining-misalignment.md">정리 노트</a></li>
+<li><a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/visuals/2026-12-13-pretraining-misalignment-insights.md">공부 후 깨달음</a></li>
+<li><a href="https://github.com/Zika1541/moonki-study-notes/blob/main/learning/2026-12-13-anthropic-pretraining-misalignment.md">학습 과정 분석</a></li>
+<li><a href="https://alignment.anthropic.com/2026/pretraining-misalignment/">원문</a></li>
+</ul>
+<p class="meta" style="margin-top:40px">짜임: <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/study/SEOMUN.md">훈민정음 세종 서문 54자</a></p>
+</main>
+</body>
+</html>

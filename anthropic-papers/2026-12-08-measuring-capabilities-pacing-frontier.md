@@ -122,3 +122,9 @@ flowchart LR
 
 - [Measuring model capabilities for pacing the frontier — Anthropic](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)
 - [Research — Anthropic](https://www.anthropic.com/research)
+
+---
+
+## 시각 자료 · 공부 후 깨달음
+
+- 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-08-measuring-capabilities-pacing-frontier.html) (훈민정음 서문 짜임으로 줄인 한 장)

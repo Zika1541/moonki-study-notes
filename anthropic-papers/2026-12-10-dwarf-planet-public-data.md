@@ -103,4 +103,5 @@ flowchart LR
 
 ## 시각 자료 · 공부 후 깨달음
 
+- 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-10-dwarf-planet-public-data.html) (훈민정음 서문 짜임으로 줄인 한 장)
 - 시각 자료: [밀어서 겹치기(shift-and-stack) 실험을 움직여 보는 인터랙티브 그림](https://zika1541.github.io/moonki-study-notes/anthropic-papers/visuals/2026-12-10-shift-and-stack.html) (GitHub에서 열면 소스만 보여서 이 주소로 열어야 함 · [파일](./visuals/2026-12-10-shift-and-stack.html))

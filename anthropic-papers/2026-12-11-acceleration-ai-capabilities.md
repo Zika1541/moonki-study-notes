@@ -129,3 +129,9 @@ flowchart LR
 - https://www.anthropic.com/research/acceleration-in-ai-capabilities
 - https://www.anthropic.com/research/working-papers/2026-04
 - https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf
+
+---
+
+## 시각 자료 · 공부 후 깨달음
+
+- 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-11-acceleration-ai-capabilities.html) (훈민정음 서문 짜임으로 줄인 한 장)

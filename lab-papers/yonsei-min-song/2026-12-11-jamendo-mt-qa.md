@@ -141,4 +141,5 @@ flowchart LR
 
 ## 시각 자료 · 공부 후 깨달음
 
+- 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-11-jamendo-mt-qa.html) (훈민정음 서문 짜임으로 줄인 한 장)
 - 시각 자료: [시험지 공장 그림 페이지(문제가 어떻게 만들어지는지)](https://zika1541.github.io/moonki-study-notes/lab-papers/visuals/2026-12-11-jamendo-mt-qa.html) (GitHub에서 열면 소스만 보여서 이 주소로 열어야 함 · [파일](../visuals/2026-12-11-jamendo-mt-qa.html))
