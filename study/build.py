@@ -104,7 +104,8 @@ def make_index(papers):
         ps = sorted([p for p in papers if p["track"] == track], key=lambda p: p["date"], reverse=True)
         out = []
         for p in ps:
-            th = fig(p["id"] + "-thumb")
+            th = (f'<img src="img/{esc(p["id"])}.jpg" alt="" style="display:block;width:100%;height:auto">'
+                  if os.path.exists(os.path.join(ROOT, "img", p["id"] + ".jpg")) else fig(p["id"] + "-thumb"))
             body = (f'<p class="meta">{esc(p["date"])} · {esc(p["where"])}</p>'
                     f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>'
                     f'<p>{esc(p["flow"])}</p>')
@@ -174,6 +175,9 @@ def make_page(p):
                   f'<figure class="pimg">{pic}{cap}</figure></section>')
     else:
         poster = ""
+    if os.path.exists(img):
+        f = f'<img src="img/{esc(p["id"])}.jpg" alt="{esc(p.get("img_alt", ""))}" style="display:block;width:100%;height:auto">'
+        p = dict(p, fig_caption=p.get("img_caption", "AI로 만든 이미지"))
     figure = (f'<figure>{f}' + (f'<figcaption>{esc(p["fig_caption"])}</figcaption>' if p.get("fig_caption") else "") + '</figure>') if f else ""
     return (
         HEAD.format(title=esc(p["title"]), desc=esc(s["madi"][0]), css=CSS)
