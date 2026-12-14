@@ -7,6 +7,8 @@ study/papers.json 에 논문 한 편을 추가한 뒤 저장소 루트에서
   - study/index.html     : 모든 논문 목록 페이지(제목을 누르면 그 논문의 서문 판으로 감)
   - study/<id>.html      : 서문 판. 훈민정음 세종 서문 짜임(현실·문제·까닭·한 일·결과 + 한계)으로
                            논문을 다섯 마디로 줄인 한 장. 아래에 GitHub 노트·깨달음·원문 링크.
+  study/img/<id>.jpg 가 있으면(사용자 요청 12-13~14: 결과를 한눈에 보여 주는 흑백 AI 사진)
+  목록 오른쪽 썸네일(papers.json 의 hannun '한눈 문구'를 얹음)과 서문 판 제목 아래에 넣는다.
 논문별 페이지는 노트를 되풀이하던 옛 한 장 페이지를 12-13에 폐지했고, 같은 날 사용자 요청으로
 서문 판만 논문별 페이지로 허용했다. 짜임 규칙은 study/SEOMUN.md.
 노트(.md)에는 아무것도 넣지 않는다. 노트 맨 위 요약 그림(SVG)은 본문과 중복이라
@@ -51,6 +53,14 @@ dd{margin:2px 0 0}
 .links{font-size:15px;color:var(--mute)}
 .links a{margin-right:16px}
 .back{font-size:14px;color:var(--mute);text-decoration:none}
+ol.list li.has-ph{display:grid;grid-template-columns:1fr 200px;gap:0 24px;align-items:center}
+.ph{position:relative;display:block;text-decoration:none;color:#fff}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 7px;font-size:13px;line-height:1.35;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+figure.photo{margin:30px 0 0}
+figure.photo img{display:block;width:100%;height:auto;filter:grayscale(1)}
+figure.photo figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+@media (max-width:560px){ol.list li.has-ph{grid-template-columns:1fr 120px;gap:0 14px}.ph span{font-size:11px;padding:16px 6px 5px}}
 .seomun{margin:36px 0 0}
 .seomun p{display:grid;grid-template-columns:4.2em 1fr;gap:0 12px;margin:0 0 10px;font-size:19px;line-height:1.75}
 .seomun p span{font-size:13px;color:var(--mute);padding-top:5px}
@@ -86,13 +96,18 @@ HEAD = """<!DOCTYPE html>
 def make_index(papers):
     def items(track):
         ps = sorted([p for p in papers if p["track"] == track], key=lambda p: p["date"], reverse=True)
-        out = [
-            f'<li><p class="meta">{esc(p["date"])} · {esc(p["where"])}</p>'
-            f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>'
-            f'<p>{esc(p["flow"])}</p>'
-            '</li>'
-            for p in ps
-        ]
+        out = []
+        for p in ps:
+            body = (f'<p class="meta">{esc(p["date"])} · {esc(p["where"])}</p>'
+                    f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>'
+                    f'<p>{esc(p["flow"])}</p>')
+            if has_photo(p):
+                cap = f'<span>{esc(p["hannun"])}</span>' if p.get("hannun") else ""
+                out.append(f'<li class="has-ph"><div>{body}</div>'
+                           f'<a class="ph" href="{esc(p["id"])}.html" aria-label="{esc(p["title"])}">'
+                           f'<img src="img/{esc(p["id"])}.jpg" alt="" loading="lazy">{cap}</a></li>')
+            else:
+                out.append(f'<li>{body}</li>')
         return "\n".join(out), len(ps)
 
     an, n_an = items("anthropic")
@@ -120,6 +135,11 @@ def make_index(papers):
     )
 
 
+def has_photo(p):
+    """study/img/<id>.jpg(AI로 만든 흑백 사진)가 있으면 목록 썸네일과 서문 판에 넣는다."""
+    return os.path.exists(os.path.join(ROOT, "img", p["id"] + ".jpg"))
+
+
 MADI = ["현실", "문제", "까닭", "한 일", "결과"]
 
 
@@ -136,6 +156,8 @@ def make_page(p):
     more.append(("원문", p["source"]))
     more_html = "\n".join(f'<li><a href="{esc(h)}">{esc(l)}</a></li>' for l, h in more)
     kind = f'<p class="kind">{esc(p["kind"])}</p>' if p.get("kind") else ""
+    photo = (f'<figure class="photo"><img src="img/{esc(p["id"])}.jpg" alt="{esc(p.get("hannun", ""))}">'
+             f'<figcaption>AI로 만든 이미지 · {esc(p.get("hannun", ""))}</figcaption></figure>') if has_photo(p) else ""
     return (
         HEAD.format(title=esc(p["title"]), desc=esc(s["madi"][0]), css=CSS)
         + f"""<body>
@@ -144,6 +166,7 @@ def make_page(p):
 <p class="meta" style="margin-top:28px">{esc(p["date"])} · {esc(p["where"])}</p>
 <h1>{esc(p["title"])}</h1>
 {kind}
+{photo}
 <div class="seomun">
 {lines}
 <p class="last"><span>한계</span>{esc(s["hangye"])}</p>

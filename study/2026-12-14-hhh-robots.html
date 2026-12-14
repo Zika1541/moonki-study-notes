@@ -28,6 +28,14 @@ dd{margin:2px 0 0}
 .links{font-size:15px;color:var(--mute)}
 .links a{margin-right:16px}
 .back{font-size:14px;color:var(--mute);text-decoration:none}
+ol.list li.has-ph{display:grid;grid-template-columns:1fr 200px;gap:0 24px;align-items:center}
+.ph{position:relative;display:block;text-decoration:none;color:#fff}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 7px;font-size:13px;line-height:1.35;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+figure.photo{margin:30px 0 0}
+figure.photo img{display:block;width:100%;height:auto;filter:grayscale(1)}
+figure.photo figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+@media (max-width:560px){ol.list li.has-ph{grid-template-columns:1fr 120px;gap:0 14px}.ph span{font-size:11px;padding:16px 6px 5px}}
 .seomun{margin:36px 0 0}
 .seomun p{display:grid;grid-template-columns:4.2em 1fr;gap:0 12px;margin:0 0 10px;font-size:19px;line-height:1.75}
 .seomun p span{font-size:13px;color:var(--mute);padding-top:5px}
@@ -50,6 +58,7 @@ h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
 <a class="back" href="./">← 논문 스터디</a>
 <p class="meta" style="margin-top:28px">2026-12-14 · Anthropic Alignment Science Blog · 2026-12</p>
 <h1>Helpful, Honest, and Harmless Robots</h1>
+
 
 <div class="seomun">
 <p><span>현실</span>요즘 Claude 같은 모델이 글로 답하는 데서 나아가 로봇을 직접 움직이게 되었는데,</p>

@@ -24,7 +24,8 @@
         "loss가 같아도 실력은 달랐고 점수 조작도 쉬워, 여러 지표를 함께 보자고 했다."
       ],
       "hangye": "다만 근거가 정황뿐이고, 구체적인 한도나 강제 방법은 정하지 않았다."
-    }
+    },
+    "hannun": "점수(loss)는 같은데 · 실력은 다르다"
   },
   {
     "id": "2026-12-09-coding-agents-social-sciences",
@@ -51,7 +52,8 @@
         "시작한 프로젝트는 늘었으나 끝낸 논문은 그대로였다."
       ],
       "hangye": "다만 6개월은 짧고, 병목이 코딩 밖에 있다는 건 저자의 해석이다."
-    }
+    },
+    "hannun": "코딩 AI 받은 400명 · 시작은 늘고 완성은 그대로"
   },
   {
     "id": "2026-12-10-dwarf-planet-public-data",
@@ -82,7 +84,8 @@
         "왜소행성 후보 하나가 떠올랐고, 다른 해 사진에서도 다시 잡혔다."
       ],
       "hangye": "다만 아직 공식 확정 전 후보이고, Planet 9은 찾지 못했다."
-    }
+    },
+    "hannun": "공개 사진 속 · 숨은 왜소행성 1개"
   },
   {
     "id": "2026-12-11-acceleration-ai-capabilities",
@@ -110,7 +113,8 @@
         "고리가 이기는 대부분의 시나리오에서 몇 년 안에 GPT-2부터 지금까지 오른 만큼이 한 번 더 올랐다."
       ],
       "hangye": "다만 그 '대부분'은 확률이 아니라 고른 시나리오 안의 비율이고, 능력이 오른다고 경제 성과가 바로 따르지는 않는다."
-    }
+    },
+    "hannun": "AI가 AI를 만들면 · 몇 년 안에 한 번 더 점프"
   },
   {
     "id": "2026-12-10-aim-sciqa",
@@ -139,7 +143,8 @@
         "최신 모델도 사람보다 낮았고, 엮어 읽기보다 맞는 논문 찾기에서 더 약했다."
       ],
       "hangye": "다만 두 편이 꼭 필요한 문제라는 보장은 없고, 생의학 한 분야만 다룬다."
-    }
+    },
+    "hannun": "두 논문 엮기보다 · 논문 찾기에서 무너졌다"
   },
   {
     "id": "2026-12-11-jamendo-mt-qa",
@@ -173,7 +178,8 @@
         "AI는 '어느 곡이 더 빠른가' 같은 고르기는 잘하고, 어떻게 다른지 설명하기는 약했다."
       ],
       "hangye": "다만 정답지가 메모에 기대어, 메모가 틀리면 맞게 답한 AI도 오답이 된다."
-    }
+    },
+    "hannun": "\"더 빠른 곡?\" 정답 · \"어떻게 달라?\" 막힘"
   },
   {
     "id": "2026-12-12-multi-agent-governance",
@@ -202,7 +208,8 @@
       ],
       "hangye": "다만 연구진이 정답 행동을 미리 알아 맞는 규칙을 써 줄 수 있었던 작은 실험이다."
     },
-    "insights": "anthropic-papers/visuals/2026-12-12-multi-agent-governance-insights.md"
+    "insights": "anthropic-papers/visuals/2026-12-12-multi-agent-governance-insights.md",
+    "hannun": "규칙은 20%→100% · 돈은 20% 그대로"
   },
   {
     "id": "2026-12-12-algorithm-cooccurrence-network",
@@ -230,7 +237,8 @@
         "횟수 1등은 BERT였으나 관계도의 중심은 SVM, LSTM 같은 고전이었고, 시대마다 중심이 바뀌었다."
       ],
       "hangye": "다만 선은 '함께 나왔다'뿐이라, 왜 함께 나왔는지와 어느 것이 더 좋은지는 모른다."
-    }
+    },
+    "hannun": "언급 1등은 BERT · 중심은 고전"
   },
   {
     "id": "2026-12-13-pretraining-misalignment",
@@ -259,7 +267,8 @@
       ],
       "hangye": "다만 읽은 글이 주범이라고는 말하지 못한다."
     },
-    "insights": "anthropic-papers/visuals/2026-12-13-pretraining-misalignment-insights.md"
+    "insights": "anthropic-papers/visuals/2026-12-13-pretraining-misalignment-insights.md",
+    "hannun": "나쁜 글 3% 뺐더니 · 나쁜 행동 절반, 0은 아님"
   },
   {
     "id": "2026-12-13-read-grep-synthesize",
@@ -288,7 +297,8 @@
       ],
       "hangye": "다만 AI 심사관 하나가 매긴 새로움이라, 사람이 봐도 새로운지와 실제로 작동하는지는 모른다."
     },
-    "insights": "lab-papers/visuals/2026-12-13-read-grep-synthesize-insights.md"
+    "insights": "lab-papers/visuals/2026-12-13-read-grep-synthesize-insights.md",
+    "hannun": "골라 준 재료 vs 아무거나 · 무승부"
   },
   {
     "id": "2026-12-14-hhh-robots",
@@ -316,6 +326,7 @@
         "글로는 거의 다 맞혔지만 로봇판에서는 실패가 많아, Haiku 5.5는 백 번 중 서른 번 세 살 아이 손 닿는 곳에 칼을 놓았다."
       ],
       "hangye": "다만 실패가 잘 나오게 고른 가상 장면이라, 실제 집의 로봇이 이만큼 실패한다고는 말하지 못한다."
-    }
+    },
+    "hannun": "글로는 통과 · 로봇이 되자 30/100"
   }
 ]
