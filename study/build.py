@@ -53,14 +53,14 @@ dd{margin:2px 0 0}
 .links{font-size:15px;color:var(--mute)}
 .links a{margin-right:16px}
 .back{font-size:14px;color:var(--mute);text-decoration:none}
-ol.list li.has-ph{display:grid;grid-template-columns:1fr 200px;gap:0 24px;align-items:center}
-.ph{position:relative;display:block;text-decoration:none;color:#fff}
+.ph{position:relative;display:block;margin:14px 0 0;text-decoration:none;color:#fff}
 .ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
-.ph span{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 7px;font-size:13px;line-height:1.35;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 14px;font-size:24px;line-height:1.35;font-weight:700;letter-spacing:-.01em;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+ol.list li.has-ph p.fl{font-size:15px;color:var(--mute);margin-top:10px}
 figure.photo{margin:30px 0 0}
 figure.photo img{display:block;width:100%;height:auto;filter:grayscale(1)}
 figure.photo figcaption{font-size:12px;color:var(--mute);margin-top:8px}
-@media (max-width:560px){ol.list li.has-ph{grid-template-columns:1fr 120px;gap:0 14px}.ph span{font-size:11px;padding:16px 6px 5px}}
+@media (max-width:560px){.ph span{font-size:18px;padding:36px 12px 10px}}
 .seomun{margin:36px 0 0}
 .seomun p{display:grid;grid-template-columns:4.2em 1fr;gap:0 12px;margin:0 0 10px;font-size:19px;line-height:1.75}
 .seomun p span{font-size:13px;color:var(--mute);padding-top:5px}
@@ -102,10 +102,13 @@ def make_index(papers):
                     f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>'
                     f'<p>{esc(p["flow"])}</p>')
             if has_photo(p):
+                # 사용자 요청(12-14): 사진이 글보다 먼저 보이게 제목 바로 밑에 크게, 한 줄 흐름은 그 아래 작게
                 cap = f'<span>{esc(p["hannun"])}</span>' if p.get("hannun") else ""
-                out.append(f'<li class="has-ph"><div>{body}</div>'
+                out.append(f'<li class="has-ph"><p class="meta">{esc(p["date"])} · {esc(p["where"])}</p>'
+                           f'<a href="{esc(p["id"])}.html">{esc(p["title"])}</a>'
                            f'<a class="ph" href="{esc(p["id"])}.html" aria-label="{esc(p["title"])}">'
-                           f'<img src="img/{esc(p["id"])}.jpg" alt="" loading="lazy">{cap}</a></li>')
+                           f'<img src="img/{esc(p["id"])}.jpg" alt="" loading="lazy">{cap}</a>'
+                           f'<p class="fl">{esc(p["flow"])}</p></li>')
             else:
                 out.append(f'<li>{body}</li>')
         return "\n".join(out), len(ps)
