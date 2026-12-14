@@ -289,5 +289,33 @@
       "hangye": "다만 AI 심사관 하나가 매긴 새로움이라, 사람이 봐도 새로운지와 실제로 작동하는지는 모른다."
     },
     "insights": "lab-papers/visuals/2026-12-13-read-grep-synthesize-insights.md"
+  },
+  {
+    "id": "2026-12-14-hhh-robots",
+    "track": "anthropic",
+    "date": "2026-12-14",
+    "title": "Helpful, Honest, and Harmless Robots",
+    "where": "Anthropic Alignment Science Blog · 2026-12",
+    "note": "anthropic-papers/2026-12-14-hhh-robots.md",
+    "source": "https://alignment.anthropic.com/2026/hhh-robots/",
+    "learning": "learning/2026-12-14-anthropic-hhh-robots.md",
+    "line": "운전면허 필기는 만점인데 같은 코스를 실제로 달리면 실수한다. 글로 착한 Claude도 로봇이 되자 실패가 나왔다.",
+    "cards": [
+      "글로 물으면 착하게 답하는 Claude가, 같은 모델로 로봇을 움직일 때도 도움 되고 정직하고 해롭지 않게 행동할까?",
+      "일상 장면 6개를 글로 묻는 판과 가상 로봇판으로 똑같이 만들고, Claude 모델 5개를 100번씩 돌려 비교했다",
+      "글로는 거의 다 맞혔는데 로봇판에선 실패가 많았다. Haiku 5.5는 세 살 아이 손 닿는 곳에 칼을 100번 중 30번 놓음",
+      "실제 집에 둔 로봇이 이만큼 실패한다고는 말 못 한다. 실패가 잘 나오게 고른 가상 장면의 비율이다"
+    ],
+    "flow": "글에서 착한 AI, 몸을 가져도 착할까? → 같은 장면을 글 판과 로봇판으로 비교 → 글은 맞고 로봇은 실패 → 실제 세상 실패율은 모름",
+    "seomun": {
+      "madi": [
+        "요즘 Claude 같은 모델이 글로 답하는 데서 나아가 로봇을 직접 움직이게 되었는데,",
+        "AI 안전은 글로만 재고 로봇 안전은 부딪힘만 보아, 글에서 착한 AI가 몸을 가져도 착한지는 잰 적이 없었다.",
+        "연구진이 이 빈칸을 메우고자,",
+        "같은 일상 장면 여섯을 글로 묻는 판과 가상 로봇판으로 만들어 Claude 모델 다섯을 시험하니,",
+        "글로는 거의 다 맞혔지만 로봇판에서는 실패가 많아, Haiku 5.5는 백 번 중 서른 번 세 살 아이 손 닿는 곳에 칼을 놓았다."
+      ],
+      "hangye": "다만 실패가 잘 나오게 고른 가상 장면이라, 실제 집의 로봇이 이만큼 실패한다고는 말하지 못한다."
+    }
   }
 ]
