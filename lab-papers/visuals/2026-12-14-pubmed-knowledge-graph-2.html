@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PKG 2.0 선이 그어지는 과정</title>
+<meta name="claude:search" content="논문·특허·임상시험 세 장부가 하나의 지식 그래프로 이어지는 과정을 단계 버튼으로 보여 주는 설명 그림. 같은 사람 잇기, 같은 것 잇기, 문서끼리 잇기 순서로 선이 하나씩 그어진다. 흑백 글 중심 디자인.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#777,#999);--line:light-dark(#ddd,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 20px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+svg{display:block;width:100%;max-width:460px;margin:0 auto;height:auto}
+svg text{fill:var(--ink);font-size:12px}
+svg .t{font-weight:700;font-size:13px}
+svg .m{fill:var(--mute);font-size:11px}
+svg .hd{fill:var(--mute);font-size:11px}
+svg rect,svg circle{fill:var(--bg);stroke:var(--ink);stroke-width:1}
+svg circle.ghost{stroke:var(--line)}
+svg line{stroke:var(--line);stroke-width:1.5}
+svg line.on{stroke:var(--ink);stroke-width:2.2}
+svg line.dash{stroke-dasharray:5 4}
+svg .lab{font-size:11px;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.cap h2{font-size:18px;margin:0 0 6px}
+.cap p{margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+th{color:var(--mute);font-weight:400}
+.note{color:var(--mute);font-size:13px;margin-top:26px}
+section{margin-top:30px}
+section h2{font-size:18px;margin:0 0 6px}
+</style></head><body><main>
+<h1>세 장부가 한 지도로 이어지는 과정</h1>
+<p class="sub">PubMed Knowledge Graph 2.0 · 버튼을 눌러 선이 하나씩 그어지는 순서를 보세요. 그림 속 논문·사람·약은 지어낸 예시입니다.</p>
+<nav id="nav"></nav>
+<svg id="g" viewBox="0 0 360 330" role="img" aria-label="논문, 특허, 임상시험과 사람, 약 노드가 선으로 이어지는 그림"></svg>
+<div class="cap" id="cap"></div>
+
+<section>
+<h2>선은 세 종류, 모두 "흔적"이 있을 때만</h2>
+<table><thead><tr><th>선</th><th>무엇을 보고 긋나</th><th>믿을 만한가</th></tr></thead><tbody>
+<tr><td>같은 사람</td><td>이름 + 소속·공저자 등으로 같은 사람인지 판정</td><td>저자끼리는 높음, 저자=발명자·책임자는 추정(점선)</td></tr>
+<tr><td>같은 것</td><td>제목·초록 속 약·유전자·질병 이름을 같은 번호로</td><td>기존 모델 성능을 따름</td></tr>
+<tr><td>문서끼리</td><td>인용, 논문에 적힌 임상시험 등록번호</td><td>확신 높은 것만 쓰면 거의 다 맞음</td></tr>
+</tbody></table>
+<p style="margin-top:10px">내용이 <b>비슷해서</b> 긋는 선은 없습니다. 임베딩 유사도 지도가 아니라 장부 대조 지도입니다.</p>
+</section>
+
+<section>
+<h2>실제 예 (논문 속 사례)</h2>
+<p>코로나 백신 하나를 임상시험 시작(2020년 4월) → 결과 논문(2020년 8월) → 특허 출원(2021년 4월)까지 이 지도 위에서 한 줄로 따라갔습니다.</p>
+</section>
+<p class="note">출처: Xu, Yu, Xu, Ding, Torvik, Kang, Sung, Song (2025). PubMed knowledge graph 2.0. Scientific Data. arXiv:2410.07969</p>
+</main>
+<script>
+{
+const N={
+ P1:{x:10,y:40,w:160,h:66,l:["논문 A","약 X가 종양을 줄였다","저자 J. Kim · NCT-0001 적힘"]},
+ P2:{x:190,y:40,w:160,h:66,l:["논문 B","식물 유전자 연구","저자 J. Kim"]},
+ T1:{x:10,y:240,w:160,h:66,l:["특허 C","약 X 만드는 법","발명자 Jiwoo Kim · 논문 A 인용"]},
+ C1:{x:190,y:240,w:160,h:66,l:["임상시험 D","NCT-0001 약 X 환자 시험","책임자 J. W. Kim"]},
+ K1:{cx:62,cy:172,r:30,l:["김지우"]},
+ E:{cx:180,cy:172,r:30,l:["약 X"]},
+ K2:{cx:298,cy:172,r:30,l:["김지훈"]}
+};
+const c=k=>{const n=N[k];return n.r?[n.cx,n.cy]:[n.x+n.w/2,n.y+n.h/2]};
+const E=[
+ {a:"P1",b:"K1",s:1},{a:"T1",b:"K1",s:1,d:1},{a:"C1",b:"K1",s:1,d:1},{a:"P2",b:"K2",s:1},
+ {a:"P1",b:"E",s:2},{a:"T1",b:"E",s:2},{a:"C1",b:"E",s:2},
+ {a:"T1",b:"P1",s:3,lab:"인용",ox:-72},{a:"P1",b:"C1",s:3,lab:"등록번호"}
+];
+const S=[
+ {n:"0 따로",h:"처음: 세 장부가 따로 있다",p:["도서관(논문), 특허청(특허), 병원(임상시험)이 각자 장부를 갖고 있고 서로 모릅니다. 논문 A와 논문 B에는 똑같이 \"J. Kim\"이라고 적혀 있습니다."]},
+ {n:"1 같은 사람",h:"1단계: 같은 사람 잇기",p:["이름이 같다고 같은 사람이 아닙니다. 논문 A의 J. Kim은 김지우, 논문 B의 J. Kim은 김지훈으로 갈라집니다.","논문 저자 김지우를 특허 발명자 Jiwoo Kim, 임상시험 책임자 J. W. Kim과도 이어 줍니다. 이 두 선은 추정이라 점선입니다. 그래서 사람 한 명을 단정하는 데 쓰지 말고 집단 분석에 쓰라고 합니다.","오늘 꼭 기억할 숫자가 여기서 나옵니다: 같은 사람을 놓치지 않고 찾은 비율이 기존 명단 68% → 합친 방식 94%."]},
+ {n:"2 같은 것",h:"2단계: 같은 것 잇기",p:["세 문서의 글에서 약·유전자·질병 이름을 찾아 같은 번호로 묶습니다. \"약 X\"가 논문·특허·임상시험에 모두 나오니 세 문서가 약 X를 통해 이어집니다."]},
+ {n:"3 문서끼리",h:"3단계: 문서끼리 잇기",p:["특허 C가 논문 A를 인용했다는 기록, 논문 A 안에 임상시험 등록번호 NCT-0001이 적혀 있다는 기록으로 문서끼리 직접 선을 긋습니다."]},
+ {n:"4 완성",h:"완성: 흐름을 따라갈 수 있다",p:["이제 임상시험 D → 논문 A → 특허 C처럼 \"환자 시험 → 연구 결과 → 발명\" 흐름을 한 지도에서 따라갈 수 있습니다. 회색이 아니라 모든 선이 진하게 보이는 상태가 PKG 2.0입니다.","모든 선은 장부에 남은 흔적에서 나왔습니다. 내용이 비슷하다는 이유로 그은 선은 하나도 없습니다."]}
+];
+const g=document.getElementById('g'),cap=document.getElementById('cap'),nav=document.getElementById('nav');
+nav.innerHTML=S.map((s,i)=>`<button id="b${i}" data-i="${i}">${s.n}</button>`).join('');
+function draw(st){
+ let o=`<text class="hd" x="10" y="28">논문 장부</text><text class="hd" x="10" y="228">특허 장부</text><text class="hd" x="272" y="230">임상시험 장부</text><text class="hd" x="36" y="134">사람</text><text class="hd" x="160" y="132">약·질병·유전자</text>`;
+ for(const e of E){if(e.s>st)continue;const[a1,a2]=c(e.a),[b1,b2]=c(e.b);const ox=e.ox||0;
+  const on=st===4||e.s===st;
+  if(ox){o+=`<polyline points="${a1+ox},${a2} ${a1+ox},${b2}" fill="none" class="${on?'on':''}" style="stroke:${on?'var(--ink)':'var(--line)'};stroke-width:${on?2.2:1.5}"/>`;}
+  else o+=`<line x1="${a1}" y1="${a2}" x2="${b1}" y2="${b2}" class="${on?'on':''} ${e.d?'dash':''}"/>`;
+ }
+ for(const[k,n]of Object.entries(N)){
+  const show=n.r?(k==='E'?st>=2:st>=1):true;
+  if(n.r){o+=`<circle cx="${n.cx}" cy="${n.cy}" r="${n.r}" class="${show?'':'ghost'}"/>`;if(show)o+=`<text class="t" x="${n.cx}" y="${n.cy+4}" text-anchor="middle">${n.l[0]}</text>`;}
+  else{o+=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="3"/>`;n.l.forEach((t,i)=>o+=`<text class="${i?'m':'t'}" x="${n.x+8}" y="${n.y+19+i*18}">${t}</text>`);}
+ }
+ for(const e of E){if(e.s>st||!e.lab)continue;const[a1,a2]=c(e.a),[b1,b2]=c(e.b);const ox=e.ox||0;
+  const x=ox?0:a1+(b1-a1)*0.68+6,y=ox?0:a2+(b2-a2)*0.68;
+  o+=`<text class="lab" x="${ox?24:x}" y="${ox?212:y}">${e.lab}</text>`;}
+ if(st===4){o+=`<text class="lab" x="200" y="322">① D</text><text class="lab" x="128" y="36">② A</text><text class="lab" x="128" y="322">③ C</text>`}
+ g.innerHTML=o;
+ cap.innerHTML=`<h2>${S[st].h}</h2>`+S[st].p.map(t=>`<p>${t}</p>`).join('');
+ S.forEach((s,i)=>document.getElementById('b'+i).setAttribute('aria-pressed',i===st));
+}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(+b.dataset.i)});
+document.addEventListener('keydown',e=>{const cur=+(nav.querySelector('[aria-pressed=true]')?.dataset.i||0);if(e.key==='ArrowRight')draw(Math.min(4,cur+1));if(e.key==='ArrowLeft')draw(Math.max(0,cur-1))});
+draw(0);
+}
+</script></body></html>

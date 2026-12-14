@@ -3,8 +3,8 @@
 규칙: 한 기관의 최신 논문 5편을 5일 연속, 하루 1편. 5편이 끝나면 다음 기관.
 
 ## 기관 순서
-1. **연세대 문헌정보학과 송민 교수 (TSMM Lab)** ← 진행 중
-2. 서울대 컴퓨터공학부 서진욱 교수 (HCI Lab)
+1. 연세대 문헌정보학과 송민 교수 (TSMM Lab) ✓ 완료 (12-14, [SUMMARY](./yonsei-min-song/SUMMARY.md))
+2. **서울대 컴퓨터공학부 서진욱 교수 (HCI Lab)** ← 다음 (12-15 스터디가 최신 논문 5편을 선정해 아래에 적는다)
 3. 서울대 데이터사이언스대학원 강민석 교수
 4. 중앙대 곽일엽 교수 연구실
 5. 연세대 문헌정보학과 주영준 교수 (DataLab)
@@ -12,7 +12,10 @@
 7. 이화여대 문헌정보학과 정은경 교수
 8. 성균관대 조재민 교수
 
-## 현재 기관: 연세대 송민 교수 (slug: yonsei-min-song)
+## 현재 기관: 서울대 서진욱 교수 (HCI Lab)
+- 다음 스터디(2026-12-15)가 교수 소속 확인과 최신 논문 5편 선정부터 시작.
+
+## 완료 기관: 연세대 송민 교수 (slug: yonsei-min-song) · 5/5 · [SUMMARY](./yonsei-min-song/SUMMARY.md)
 - 소속 확인 (2026-12-10): ScienceDirect 저자 정보·Yonsei Pure 모두 연세대 문헌정보학과로 표시. 학과 전임교수 목록 미표시 문제는 이전 조사에서 발견됨 → 학생 지도 가능 여부는 메일로 확인 필요 (확실하지 않음)
 
 | # | 날짜 | 논문 | 학회/저널 | 링크 | 상태 |
@@ -21,7 +24,7 @@
 | 2 | 2026-12-11 | Jamendo-MT-QA: A Benchmark for Multi-Track Comparative Music Question Answering | Findings of ACL 2026 | https://aclanthology.org/2026.findings-acl.125/ | 완료 (설명 검증 통과, [노트](./yonsei-min-song/2026-12-11-jamendo-mt-qa.md)) |
 | 3 | 2026-12-12 | Exploring academic influence of algorithms by co-occurrence network based on full-text of academic papers | Aslib J. of Information Management (2024, DOI 10.1108/AJIM-09-2023-0352) | https://arxiv.org/abs/2606.24099 | 완료 (설명 검증 통과, [노트](./yonsei-min-song/2026-12-12-algorithm-cooccurrence-network.md)) |
 | 4 | 2026-12-13 | Read, Grep, and Synthesize: Diagnosing Cross-Domain Seed Exposure for LLM Research Ideation | arXiv 프리프린트 2026-05 | https://arxiv.org/abs/2605.11532 | 완료 (설명 검증 통과, [노트](./yonsei-min-song/2026-12-13-read-grep-synthesize.md)) |
-| 5 | | A novel knowledge-entity-grounded scholarly retrieval framework in full-text academic documents | J. of Informetrics 20(3), 2026 | https://www.sciencedirect.com/author/35243608100/min-song | 대기 (12-11 원문 접근 불가로 원래 2번에서 5번으로 미룸. 5번 차례에도 못 읽으면 다른 최신 논문으로 교체) |
+| 5 | 2026-12-14 | PubMed knowledge graph 2.0: Connecting papers, patents, and clinical trials in biomedical science | Scientific Data 2025 | https://arxiv.org/abs/2410.07969 | 완료 (설명 검증 통과, [노트](./yonsei-min-song/2026-12-14-pubmed-knowledge-graph-2.md)) |
 
 - 2026-12-11: 지식 엔티티 검색 논문(원래 2번)은 ScienceDirect 원문 접근 불가(robots 차단, 공개본 검색 실패) → Jamendo-MT-QA(원래 5번)와 순서 교체.
 - Jamendo-MT-QA 원문에서 송민 교수 소속이 Onoma AI로만 표기됨(AIM-SciQA는 연세대·OnomaAI 병기). 학생 지도 여부와 함께 확인 필요.
@@ -29,5 +32,7 @@
 - 2026-12-12: 수사 기법·인용 논문(원래 3번)은 Elsevier 유료, OpenAlex 기준 공개본 없음 → 알고리즘 공출현 네트워크(원래 4번, arXiv 공개본 있음)와 순서 교체. 이 논문 교신저자는 Chengzhi Zhang, 송민 교수는 공동 저자.
 
 - 2026-12-13: 수사 기법·인용 논문(Meng, Koh, Zheng, Ba, Song, J. of Informetrics 2025)은 다시 찾았지만 공개본 없음(OpenAlex closed, ResearchGate 원문 없음, ScienceDirect robots 차단) → 송민 교수 교신 arXiv 공개 논문 Read, Grep, and Synthesize(2026-05)로 교체. 저자 표기 Yunju Choi(연세대), Min Song(OnomaAI, 교신 이메일 yonsei.ac.kr).
+
+- 2026-12-14: 지식 엔티티 검색 논문(J. of Informetrics 2026, DOI 10.1016/j.joi.2026.101846)은 OpenAlex 기준 비공개(초록도 없음) → 송민 교수 공동 저자 공개 논문 PubMed Knowledge Graph 2.0(교신 Jian Xu, 중산대)으로 교체.
 
 원문을 못 읽는 논문은 같은 교수의 다른 최신 논문으로 교체하고 이유를 남긴다.
