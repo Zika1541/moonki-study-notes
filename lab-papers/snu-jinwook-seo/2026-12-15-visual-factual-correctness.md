@@ -156,3 +156,4 @@ quadrantChart
 ## 시각 자료 · 공부 후 깨달음
 
 - 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-15-visual-factual-correctness.html) (훈민정음 서문 짜임으로 줄인 한 장)
+- 공부 후 깨달음: [회사가 아니라 모델 · 학습 방식을 바꿔 보는 실험](../visuals/2026-12-15-visual-factual-correctness-insights.md)
