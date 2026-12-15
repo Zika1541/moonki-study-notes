@@ -4,7 +4,7 @@
 
 ## 기관 순서
 1. 연세대 문헌정보학과 송민 교수 (TSMM Lab) ✓ 완료 (12-14, [SUMMARY](./yonsei-min-song/SUMMARY.md))
-2. **서울대 컴퓨터공학부 서진욱 교수 (HCI Lab)** ← 다음 (12-15 스터디가 최신 논문 5편을 선정해 아래에 적는다)
+2. **서울대 컴퓨터공학부 서진욱 교수 (HCI Lab)** ← 진행 중 (1/5, slug: snu-jinwook-seo)
 3. 서울대 데이터사이언스대학원 강민석 교수
 4. 중앙대 곽일엽 교수 연구실
 5. 연세대 문헌정보학과 주영준 교수 (DataLab)
@@ -12,8 +12,18 @@
 7. 이화여대 문헌정보학과 정은경 교수
 8. 성균관대 조재민 교수
 
-## 현재 기관: 서울대 서진욱 교수 (HCI Lab)
-- 다음 스터디(2026-12-15)가 교수 소속 확인과 최신 논문 5편 선정부터 시작.
+## 현재 기관: 서울대 서진욱 교수 (HCI Lab) (slug: snu-jinwook-seo) · 1/5
+- 소속 확인 (2026-12-15): 1번 논문(arXiv 2026-06) 저자 정보에 Seoul National University, jseo@snu.ac.kr 교신. OpenAlex 최근 소속도 서울대. 이동 정보는 찾지 못함.
+- 선정 방법: 이 세션에서 DBLP는 봇 확인 페이지, 연구실 홈페이지(hcil.snu.ac.kr)는 연결이 끊겨 OpenAlex 저자 목록(2025-06 이후 23편)에서 골랐다. 원문을 공개로 읽을 수 있는 것(arXiv)과 내 관심사(해석가능성·임베딩 시각화·LLM)에 가까운 것을 우선했다.
+- 제외: CrossLit(CHI 2026, 문헌 리뷰 시각화, 관심사와 가장 가깝지만 arXiv 공개본 없음, ACM 사이트는 이 세션에서 열리지 않음), OncoClaim·UIST 2026(공개본 접근 불가), GhostUI·UI 생성(관심사와 멂).
+
+| # | 날짜 | 논문 | 학회/저널 | 링크 | 상태 |
+|---|---|---|---|---|---|
+| 1 | 2026-12-15 | Disentangling Visual and Factual Correctness in LVLMs' Visualization Literacy | IEEE TVCG 2026 | https://arxiv.org/abs/2606.03142 | 완료 (설명 검증 통과, [노트](./snu-jinwook-seo/2026-12-15-visual-factual-correctness.md)) |
+| 2 | 2026-12-16 | Revisiting Channel Effectiveness: A Multi-Dimensional Evaluation with Primitive Visual Stimuli | arXiv 2026-08 | https://arxiv.org/abs/2608.04435 | 예정 |
+| 3 | 2026-12-17 | TailVis: Expressive Chart Refinement Preserving Data-Binding Integrity | arXiv 2026-07 | https://arxiv.org/abs/2607.25386 | 예정 |
+| 4 | 2026-12-18 | InFerActive: Interactive Tree-Based Exploration of LLM Sampling for Safety Evaluation | arXiv 2025-12 | https://arxiv.org/abs/2512.10234 | 예정 |
+| 5 | 2026-12-19 | Stop Misusing t-SNE and UMAP for Visual Analytics | arXiv 2025-06 | https://arxiv.org/abs/2506.08725 | 예정 |
 
 ## 완료 기관: 연세대 송민 교수 (slug: yonsei-min-song) · 5/5 · [SUMMARY](./yonsei-min-song/SUMMARY.md)
 - 소속 확인 (2026-12-10): ScienceDirect 저자 정보·Yonsei Pure 모두 연세대 문헌정보학과로 표시. 학과 전임교수 목록 미표시 문제는 이전 조사에서 발견됨 → 학생 지도 가능 여부는 메일로 확인 필요 (확실하지 않음)
