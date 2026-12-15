@@ -122,6 +122,19 @@ flowchart LR
 
 ---
 
+## 연결
+
+- 태그: `시험지-만들기` · `채점-믿을-수-있나` · `조건이-바뀌면` · `@송민-연구실` ([전체 개념 지도](../../learning/CONCEPTS.md))
+- [AIM-SciQA](2026-12-10-aim-sciqa.md) · 시험지-만들기 · 채점-믿을-수-있나 · @송민-연구실
+  - 닮은 점: 같은 연구실의 시험지 만들기.
+  - 다른 점: 여기는 노래 두 곡, AIM-SciQA는 논문 두 편.
+- [HHH Robots](../../anthropic-papers/2026-12-14-hhh-robots.md) · 조건이-바뀌면
+  - 닮은 점: 같은 능력도 묻는 방식에 따라 성적이 갈린다.
+  - 다른 점: 여기는 고르기 vs 설명하기, HHH Robots는 글로 묻기 vs 행동하기.
+- [Pacing the frontier](../../anthropic-papers/2026-12-08-measuring-capabilities-pacing-frontier.md) · 채점-믿을-수-있나
+  - 닮은 점: 점수가 진짜 실력을 재나.
+  - 다른 점: 여기는 메모에 기댄 정답지, Pacing the frontier는 loss 하나로 재기.
+
 ## 연구실 흐름에서의 위치
 
 - 1번 AIM-SciQA(LREC 2026)와 **같은 틀**: LLM으로 QA를 대량 자동 생성 → 품질 필터 → 벤치마크로 모델 평가. 대상만 과학 논문 두 편 → 음악 두 곡으로 바뀌었다. 두 논문 모두 **"여러 개를 엮어야 풀리는 문제"**를 만든다.

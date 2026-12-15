@@ -119,6 +119,13 @@ flowchart LR
 
 ---
 
+## 연결
+
+- 태그: `조건이-바뀌면` · `AI-정렬·안전` · `AI와-사회` ([전체 개념 지도](../learning/CONCEPTS.md))
+- [HHH Robots](2026-12-14-hhh-robots.md) · 조건이-바뀌면
+  - 닮은 점: 한 조건에서 멀쩡한 것이 다른 조건으로 안 옮겨 간다.
+  - 다른 점: 여기는 혼자 → 여럿이 모이면 실패, HHH Robots는 글 → 로봇으로 옮기면 실패.
+
 ## 관련 논문
 
 - [Understanding the acceleration in AI capabilities](./2026-12-11-acceleration-ai-capabilities.md) (12-11 노트): 에이전트가 연구를 대신하면 생기는 일, 이 논문은 그 에이전트들이 "팀"일 때의 문제

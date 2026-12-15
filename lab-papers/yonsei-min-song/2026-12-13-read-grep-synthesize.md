@@ -126,6 +126,16 @@ flowchart LR
 
 </details>
 
+## 연결
+
+- 태그: `인과-상관` · `채점-믿을-수-있나` · `지식-잇기` · `AI가-연구를-돕나` · `@송민-연구실` ([전체 개념 지도](../../learning/CONCEPTS.md))
+- [Coding agents in the social sciences](../../anthropic-papers/2026-12-09-coding-agents-social-sciences.md) · 인과-상관
+  - 닮은 점: 둘 다 무작위와 비교해 "덕분인지"를 가른다.
+  - 다른 점: 여기는 골라 준 재료 vs 무작위 재료, Coding agents는 사람을 무작위로 나눔.
+- [AIM-SciQA](2026-12-10-aim-sciqa.md) · 채점-믿을-수-있나 · @송민-연구실
+  - 닮은 점: 같은 연구실, AI가 만들고 AI가 채점한다.
+  - 다른 점: 여기는 AI 심사관 하나가 새로움을 채점, AIM-SciQA는 채점 모델이 시험도 봄.
+
 ## 연구실 흐름에서의 위치
 
 - 12-10 AIM-SciQA: 논문 여러 편을 엮어 질문을 만듦 / 12-12 알고리즘 관계도: 논문 속 알고리즘을 점으로 쪼개 연결 / 오늘: 논문을 씨앗(문제 + 기법)으로 쪼개 다른 분야끼리 이어 붙임.

@@ -117,6 +117,16 @@ flowchart LR
 
 ---
 
+## 연결
+
+- 태그: `추정·후보` · `AI가-연구를-돕나` · `AI와-사회` ([전체 개념 지도](../learning/CONCEPTS.md))
+- [Dwarf planet](2026-12-10-dwarf-planet-public-data.md) · 추정·후보
+  - 닮은 점: 결과를 확정처럼 읽으면 안 된다.
+  - 다른 점: 여기는 "대부분"이 확률이 아니라 고른 시나리오 안의 비율, Dwarf planet은 확정 전 후보.
+- [Coding agents in the social sciences](2026-12-09-coding-agents-social-sciences.md) · AI가-연구를-돕나 (주제만 같음 · 직접 연결 없음)
+  - 닮은 점: 둘 다 "AI 도움 → 연구가 빨라지나".
+  - 다른 점: 여기는 수학 모델로 전망했고, Coding agents는 실제로 끝낸 논문 수가 안 늘었다는 실험. 두 논문이 서로를 다뤘는지는 확인하지 않음.
+
 ## 관련 논문
 
 - [Measuring model capabilities for pacing the frontier](./2026-12-08-measuring-capabilities-pacing-frontier.md) (12-08 노트): 속도 조절을 위한 능력 측정

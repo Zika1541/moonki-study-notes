@@ -110,6 +110,16 @@ flowchart LR
 
 ---
 
+## 연결
+
+- 태그: `채점-믿을-수-있나` · `AI-정렬·안전` ([전체 개념 지도](../learning/CONCEPTS.md))
+- [Jamendo-MT-QA](../lab-papers/yonsei-min-song/2026-12-11-jamendo-mt-qa.md) · 채점-믿을-수-있나
+  - 닮은 점: 둘 다 "점수가 진짜 실력을 재나"를 묻는다.
+  - 다른 점: loss는 학습 뒤 RL로 는 실력을 못 보고, Jamendo 정답지는 메모가 틀리면 맞는 답을 오답 처리한다.
+- [AIM-SciQA](../lab-papers/yonsei-min-song/2026-12-10-aim-sciqa.md) · 채점-믿을-수-있나
+  - 닮은 점: 재는 도구 자체를 의심한다.
+  - 다른 점: 여기선 연구소끼리 쓸 한도 지표, AIM-SciQA는 채점 모델이 시험도 보는 구조.
+
 ## 6. 관련 자료
 
 - Jakub Pachocki (OpenAI), "Perplexity and intelligence": https://openai.com/index/perplexity-and-intelligence/ (이 글이 답하는 원 제안)

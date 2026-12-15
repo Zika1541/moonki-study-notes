@@ -1,10 +1,10 @@
 # 누적 학습 프로필 (김문기)
 
 오전 Anthropic 스터디와 오후 연구실 스터디가 함께 쓰는 "나에 대한 결론" 파일. 근거는 날짜별 학습 분석에 있다.
-같이 보는 파일: [분야별 플레이북](./FIELDS.md) · [학습법 실험](./METHODS.md) · [노트 형식](./NOTE-FORMAT.md)
+같이 보는 파일: [개념 태그 지도](./CONCEPTS.md) · [분야별 플레이북](./FIELDS.md) · [학습법 실험](./METHODS.md) · [노트 형식](./NOTE-FORMAT.md)
 
 > 근거 등급: `[관찰]` 한 스터디 · `[경향]` 2개 이상 · `[확인]` 3개 이상, 반례 없음 · `[요청]` 내가 직접 말함.
-> 쓰기 전 pull, 다른 스터디가 쓴 줄은 지우지 않고 합친다. 각 절 5줄 안팎, 파일 4 KB 이하.
+> 쓰기 전 pull, 다른 스터디가 쓴 줄은 지우지 않고 합친다. 각 절 5줄 안팎, 파일 8 KB 이하(12-15 조정: 4 KB로는 근거 날짜를 남길 수 없었음). 논문 목록·분야별 규칙은 여기 두지 않는다(INDEX·FIELDS와 중복).
 
 ## 목표
 - 어려운 논문도 전부 깊게 알 필요는 없다. **핵심 흐름 카드 4칸**(질문 · 한 일 · 알게 된 것 · 말할 수 없는 것)은 반드시 내 말로 설명할 수 있게. `[요청 12-11]`
@@ -48,18 +48,7 @@
 6. "왜" 질문은 **검증 전엔 하지 않는다**(공부 끝난 뒤에만). 검증 직전엔 새 숫자·새 분류를 주지 않는다. 검증 재시도는 빈칸 대신 고르기 2~3문항. `[관찰 12-12 오후, 12-14]`
 7. 새 학습법 실험은 하루 1개([METHODS.md](./METHODS.md)의 "다음 실험 후보" 순서).
 8. 교정은 눈금 세 칸(전부 X / 없음 X / 일부 O)으로. 결과·한계 확인 질문 1개는 ④ "보인 것 / 안 보인 것" 고르기로. `[관찰 12-13]`
-9. 티키타카: 첫 메시지는 몸풀기 질문(복습·찍어 보기)만, 답 받고 본론. 어제 복습은 **맨 처음 따로**, 오늘 논문 질문과 섞지 않기("논문 2개 한번에 생각하면 실수함" `[요청 12-13 오후]`). 내가 꺼낸 생각엔 먼저 답하고 다음 내용은 "어떻게 됐을 것 같아?"로 넘기기. 깊은 질문엔 내 생각부터 묻고 한 단계씩. `[요청 12-13]`
-10. 관찰·설문 논문: 방법 끝에 "실험 vs 관찰" 비유 + 세 이야기(→ / ← / 제3의 것), 결과 숫자는 이름표 표로. 내가 세운 결론도 같은 잣대로 점검. `[관찰 12-15]`
+9. 티키타카와 복습: 메시지 하나에 답할 질문 하나. 복습은 **맨 처음, 한 문제씩 따로**(어제 논문 → 1주 전 논문), 오늘 논문 질문과 섞지 않기("논문 2개 한번에 생각하면 실수함" `[요청 12-13 오후]`). 내가 꺼낸 생각엔 먼저 답하고 다음 내용은 "어떻게 됐을 것 같아?"로 넘기기. 깊은 질문엔 내 생각부터 묻고 한 단계씩. `[요청 12-13]` 분야별 설명 순서는 [FIELDS.md](./FIELDS.md)에.
+10. 논문끼리의 연결은 검증 통과 뒤에만: 먼저 "어느 논문과 닮았을까?"를 묻고 답을 받은 뒤 2~3편 지도. 약하면 "직접 연결 없음". `[요청 12-15]`
 
-## 최근 기록
-| 날짜 | 스터디 | 논문 | 분야 유형 | 분석 |
-|---|---|---|---|---|
-| 2026-12-11 | Anthropic | Understanding the acceleration in AI capabilities | 경제 모델·전망 | [분석](./2026-12-11-anthropic-acceleration-ai-capabilities.md) |
-| 2026-12-11 | 연구실 | Jamendo-MT-QA | 벤치마크·데이터셋 | [분석](./2026-12-11-lab-jamendo-mt-qa.md) |
-| 2026-12-12 | Anthropic | The political economy of multi-agent governance | 에이전트 집단 행동 실험 | [분석](./2026-12-12-anthropic-multi-agent-governance.md) |
-| 2026-12-12 | 연구실 | 알고리즘 공출현 네트워크 (Aslib JIM) | 과학계량학·네트워크 분석 | [분석](./2026-12-12-lab-algorithm-cooccurrence-network.md) |
-| 2026-12-13 | Anthropic | Pretraining Data Can Play a Large Role in Misalignment | 정렬·안전: 학습 데이터 원인 추적 | [분석](./2026-12-13-anthropic-pretraining-misalignment.md) |
-| 2026-12-13 | 연구실 | Read, Grep, and Synthesize | LLM 파이프라인 진단 실험 | [분석](./2026-12-13-lab-read-grep-synthesize.md) |
-| 2026-12-14 | Anthropic | Helpful, Honest, and Harmless Robots | 정렬·안전 평가: 모델 행동 실험 | [분석](./2026-12-14-anthropic-hhh-robots.md) |
-| 2026-12-14 | 연구실 | PubMed Knowledge Graph 2.0 | 지식 그래프·데이터 자원 구축 | [분석](./2026-12-14-lab-pubmed-knowledge-graph-2.md) |
-| 2026-12-15 | Anthropic | Wellbeing and AI use | 사회 영향 연구: 사용자 설문·관찰 | [분석](./2026-12-15-anthropic-wellbeing-ai-use.md) |
+최근 학습 분석 목록은 [anthropic INDEX](../anthropic-papers/INDEX.md)·[연구실 INDEX](../lab-papers/INDEX.md)의 학습 분석 칸, 논문끼리의 연결은 [CONCEPTS.md](./CONCEPTS.md).

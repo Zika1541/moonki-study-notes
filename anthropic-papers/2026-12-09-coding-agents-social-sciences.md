@@ -112,6 +112,16 @@ flowchart LR
 ### 최종 요약 (내 말로)
 > 코딩 에이전트가 연구 생산성을 **인과적으로** 높이는지 무작위 실험으로 검증한 연구다. 처치군은 프로젝트를 14% 더 시작했지만 끝낸 논문 수와 품질은 대조군과 같았다. 저자들은 그 이유로 AI가 코딩 단계에만 쓰였고 아낀 시간이 비코딩 병목으로 옮겨지지 않았다는 점을 든다. 기존 사용자는 성과가 더 좋았지만 무작위 집단이 아니고 사용 방식도 달라서 인과로 볼 수 없다.
 
+## 연결
+
+- 태그: `인과-상관` · `AI가-연구를-돕나` · `AI와-사회` ([전체 개념 지도](../learning/CONCEPTS.md))
+- [Wellbeing and AI use](2026-12-15-wellbeing-ai-use.md) · 인과-상관
+  - 닮은 점: 같은 질문: "AI를 쓰면 무엇이 달라지나, 원인이라고 말할 수 있나".
+  - 다른 점: 여기는 무작위 배정 실험이라 원인을 말할 수 있고, Wellbeing은 관찰이라 못 한다.
+- [Read, Grep, and Synthesize](../lab-papers/yonsei-min-song/2026-12-13-read-grep-synthesize.md) · 인과-상관
+  - 닮은 점: 둘 다 무작위와 비교해 "덕분인지"를 가른다.
+  - 다른 점: 여기는 사람을 무작위로 나눴고, Read-Grep-Synthesize는 골라 준 재료를 무작위 재료와 비교했다.
+
 ## 6. 관련 연구
 - Lyttelton, Massenkoff, Wilmers (2026). *Coding Agents in the Social Sciences*: 이 연구의 기준 시점 보고서 — https://www.anthropic.com/research/coding-agents-social-sciences
 - Hermle et al. (2026). *AI for Scientific Discovery: How Researchers Use Claude* — https://www.anthropic.com/research/how-researchers-use-claude

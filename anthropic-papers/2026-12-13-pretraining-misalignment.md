@@ -122,6 +122,16 @@ flowchart LR
 
 ---
 
+## 연결
+
+- 태그: `인과-상관` · `AI-정렬·안전` · `@Anthropic-Alignment-Science` ([전체 개념 지도](../learning/CONCEPTS.md))
+- [Wellbeing and AI use](2026-12-15-wellbeing-ai-use.md) · 인과-상관
+  - 닮은 점: "줄었다/같이 움직였다"와 "원인이다"는 다르다.
+  - 다른 점: 여기는 데이터를 빼 보니 줄었지만 주범인지는 모르고, Wellbeing은 같이 움직였지만 방향을 모른다.
+- [HHH Robots](2026-12-14-hhh-robots.md) · AI-정렬·안전 · @Anthropic-Alignment-Science (주제·팀만 같음 · 직접 연결 없음)
+  - 닮은 점: 같은 팀의 나쁜 행동 연구.
+  - 다른 점: 여기는 나쁜 버릇이 어디서 오나(원인), HHH Robots는 어디서 드러나나(평가).
+
 ## 관련 논문
 
 - Sleeper Agents (Anthropic, 2024): 일부러 숨은 나쁜 버릇을 심고 안전 훈련으로 지워지는지 본 연구. 이 글에서 그 대화록이 학습 데이터로 다시 들어가 버릇이 재현된 것으로 추정

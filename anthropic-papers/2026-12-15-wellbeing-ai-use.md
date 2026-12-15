@@ -119,9 +119,18 @@ flowchart LR
 
 ---
 
+## 연결
+
+- 태그: `인과-상관` · `AI와-사회` ([전체 개념 지도](../learning/CONCEPTS.md))
+- [Coding agents in the social sciences](2026-12-09-coding-agents-social-sciences.md) · 인과-상관
+  - 닮은 점: 같은 질문: "AI를 쓰면 무엇이 달라지나, 원인이라고 말할 수 있나".
+  - 다른 점: 여기는 관찰이라 방향을 모르고, Coding agents는 무작위 배정이라 원인을 말할 수 있다.
+- [공출현 네트워크](../lab-papers/yonsei-min-song/2026-12-12-algorithm-cooccurrence-network.md) · 인과-상관
+  - 닮은 점: "같이 나왔다"는 왜인지 말해 주지 않는다.
+  - 다른 점: 여기는 의도성과 웰빙의 상관, 공출현 네트워크는 두 알고리즘이 한 논문에 같이 나온 선.
+
 ## 관련 논문
 
-- [Coding agents in the social sciences](./2026-12-09-coding-agents-social-sciences.md) (12-09 노트): 같은 Anthropic 사회 연구지만 이쪽은 **무작위 배정 실험**(RCT). 오늘 논문과 "원인을 말할 수 있나"를 비교하기 좋은 짝
 - 저자가 든 다음 단계: AI를 쓰든 안 쓰든 젊은 성인 연구, 상호작용 선호를 기억하는 기능 시험, 외부 연구자 사용 데이터 접근 프로그램
 
 ## 출처

@@ -87,6 +87,16 @@ flowchart LR
 
 ---
 
+## 연결
+
+- 태그: `추정·후보` · `AI가-연구를-돕나` ([전체 개념 지도](../learning/CONCEPTS.md))
+- [PubMed KG 2.0](../lab-papers/yonsei-min-song/2026-12-14-pubmed-knowledge-graph-2.md) · 추정·후보
+  - 닮은 점: 둘 다 "찾았다"가 확정이 아니다.
+  - 다른 점: 여기는 공식 확정 전 후보 천체, PubMed KG는 저자 = 발명자 연결이 추정.
+- [Coding agents in the social sciences](2026-12-09-coding-agents-social-sciences.md) · AI가-연구를-돕나 (주제만 같음 · 직접 연결 없음)
+  - 닮은 점: 둘 다 AI가 연구를 돕는 이야기.
+  - 다른 점: 여기는 성공 사례 하나, Coding agents는 여러 연구자에게 무작위로 줘 본 평균이라 결론의 무게가 다르다.
+
 ## 6. 관련 논문
 
 - Han et al., 2026a (arXiv:2610.40106): MIT 팀의 TESS shift-and-stack 탐색. 이 작업의 계기가 됐다.

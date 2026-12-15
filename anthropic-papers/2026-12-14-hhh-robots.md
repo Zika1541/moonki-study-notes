@@ -117,6 +117,16 @@ flowchart LR
 
 ---
 
+## 연결
+
+- 태그: `시험지-만들기` · `조건이-바뀌면` · `AI-정렬·안전` · `@Anthropic-Alignment-Science` ([전체 개념 지도](../learning/CONCEPTS.md))
+- [Multi-agent governance](2026-12-12-multi-agent-governance.md) · 조건이-바뀌면
+  - 닮은 점: 한 조건에서 멀쩡한 것이 다른 조건으로 안 옮겨 간다.
+  - 다른 점: 여기는 글 → 로봇, Multi-agent governance는 혼자 → 집단.
+- [Jamendo-MT-QA](../lab-papers/yonsei-min-song/2026-12-11-jamendo-mt-qa.md) · 시험지-만들기 · 조건이-바뀌면
+  - 닮은 점: 같은 능력도 묻는 방식에 따라 성적이 갈린다.
+  - 다른 점: 여기는 글로 묻기 vs 행동하기, Jamendo는 고르기 vs 설명하기.
+
 ## 관련 논문
 
 - [Pretraining Data Can Play a Large Role in Misalignment](./2026-12-13-pretraining-misalignment.md) (12-13 노트): 같은 블로그, 나쁜 행동의 원인을 데이터에서 찾음. 오늘은 원인이 아니라 "어디서 드러나나"
