@@ -1,34 +1,49 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>차트 vs 지식 (CVLAT) 흐름 그림</title>
-<meta name="claude:search" content="AI가 차트를 읽고 답했는지 원래 알던 지식으로 답했는지 가르는 CVLAT 논문의 왜→방법→결과를 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<title>차트 사실 정확성 흐름 그림</title>
+<meta name="claude:search" content="CVLAT 논문(차트를 읽었나, 알고 있었나)의 실제 예시 그림 1(화성·목성 크기를 맞바꾼 버블 차트)을 끝까지 들고 가는 복습용 흐름 그림.">
 <link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
-<style>.ch{display:flex;align-items:flex-end;gap:14px;height:130px;padding:0 10px;border-bottom:1px solid var(--mute)}.ch div{flex:1;text-align:center;font-size:11.5px}.ch i{display:block;border-radius:3px 3px 0 0;background:var(--a);margin:0 auto 4px;width:34px;transition:height .9s ease}
-.op{display:flex;gap:6px;font-size:12.5px;margin-top:8px}.op span{flex:1;text-align:center;border:2px solid var(--line);border-radius:6px;padding:5px 2px;transition:border-color .4s,background .4s}.op span.c{border-color:var(--a);background:#132238}.op span.k{border-color:var(--b);background:#2a1d10}
-.dots15{display:flex;justify-content:space-between;align-items:center;font-size:12px}.ai{display:flex;flex-wrap:wrap;gap:6px;width:150px}.ai i{width:16px;height:16px;border-radius:50%;display:block}</style>
+<style>.bub{aspect-ratio:1/1;border-radius:50%;opacity:.85}.bj{background:#ffb15c}.bm{background:#ff6b5c}.be{background:#5fa8ff}.bv{background:#e8d27a}.bme{background:#a9b2c3}
+.pl{font-size:11px;color:var(--ink);white-space:nowrap;font-weight:700}
+.ai{width:14px;height:14px;border-radius:50%;background:var(--d);transition:left 1s ease,top 1s ease,opacity .4s}
+.opt{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:3px 8px;margin:4px 4px 0 0;font-size:12.5px}
+.ppl{display:flex;flex-wrap:wrap;gap:2px;width:96px}.ppl i{width:8px;height:8px;border-radius:50%;background:var(--b);display:block}</style>
 </head><body><script>
-const chart=(rev,named)=>{const h=rev?[22,38,100,60]:[100,84,28,18];const nm=['목성','토성','지구','화성'];return '<div class="ch">'+h.map((v,i)=>`<div><i style="height:${v}px"></i>${named?nm[i]:'?'}</div>`).join('')+'</div>'};
-const ops=(sel)=>`<div class="op"><span class="${sel==='c'?'c':''}">지구 (차트대로)</span><span class="${sel==='k'?'k':''}">목성 (사실대로)</span><span>모름</span></div>`;
-const ai=(n,col)=>'<div class="ai">'+`<i style="background:${col}"></i>`.repeat(n)+'</div>';
+// 논문 그림 1 위치: x=태양에서 거리(AU), y=공전 주기(로그). 원 넓이 ∝ 지름
+const P={me:[61,241,12],v:[79,198,19],e:[94,176,20],ma:[123,146,14],j:[323,61,56]};
+const at=(k,d)=>{const [x,y]=P[k];return [x-d/2,y-d/2]};
+const lab=(k,dx,dy)=>{const [x,y]=P[k];return [x+dx,y+dy]};
+const els={
+  ax:{svg:'<text x="180" y="22" font-size="12" fill="#8d97ab" text-anchor="middle">태양계 행성: 원 크기 = 지름 (논문 그림 1)</text><line x1="40" y1="262" x2="345" y2="262" stroke="#2a3142"/><line x1="40" y1="40" x2="40" y2="262" stroke="#2a3142"/><text x="345" y="277" font-size="10" fill="#8d97ab" text-anchor="end">태양에서 거리 →</text><text x="44" y="50" font-size="10" fill="#8d97ab">공전 주기 ↑</text>'},
+  bme:{cls:'bub bme',w:12},bv:{cls:'bub bv',w:19},be:{cls:'bub be',w:20},bma:{cls:'bub bm',w:14},bj:{cls:'bub bj',w:56},
+  lme:{cls:'pl',html:'수성'},lv:{cls:'pl',html:'금성'},le:{cls:'pl',html:'지구'},lma:{cls:'pl',html:'화성'},lj:{cls:'pl',html:'목성'},
+  q:{cls:'box',w:340,html:'<b>Q. 어느 행성의 지름이 더 큰가?</b>'},
+  a0:{cls:'box c',w:340,html:'AI: <b>목성</b> ✓ &nbsp;&nbsp; <span id="r1" class="hl">차트를 읽었나?</span> &nbsp;<span id="r2" class="hl">원래 알았나?</span>'},
+  opts:{cls:'box',w:340,html:'<b>Q. 어느 행성의 지름이 더 큰가?</b><br><span class="opt" id="o1">화성 <span style="color:var(--mute)">← 차트대로</span></span><span class="opt" id="o2">목성 <span style="color:var(--mute)">← 아는 대로</span></span><span class="opt">모름</span>'},
+  c1:{cls:'box a',w:340,html:'<h4>따로 ① 이름을 지운 같은 차트</h4>"가장 큰 원은?" → 읽기 실력만 잰다'},
+  c2:{cls:'box b',w:340,html:'<h4>따로 ② 차트 없이 질문만</h4>"화성과 목성 중 어느 게 더 커?" → 아는지만 잰다'},
+  kL:{cls:'box d',w:166,h:122,html:'<h4>차트 쪽</h4>'},kR:{cls:'box b',w:166,h:122,html:'<h4>아는 쪽</h4>'},
+  nL:{cls:'pl',html:'AI 9개'},nR:{cls:'pl',html:'AI 6개'},
+  hum:{cls:'box g',w:340,html:'사람 30명은? <b style="color:var(--ink)">모두 차트 쪽</b>'},
+  aha:{cls:'box p big',w:340,html:'사실과 같은 차트에서 "목성 ✓"는<br>읽은 건지 아는 건지 모른다.<br>일부러 부딪혀 봐야 보인다'}
+};
+for(let i=0;i<15;i++)els['ai'+i]={cls:'ai'};
+const real={bme:at('me',12),bv:at('v',19),be:at('e',20),bma:at('ma',14),bj:at('j',56),lme:lab('me',-8,8),lv:lab('v',-10,12),le:lab('e',8,-6),lma:lab('ma',10,-4),lj:lab('j',-26,30),ax:[0,0]};
+const swapW={bma:56,bj:14},swapPos={bma:at('ma',56),bj:at('j',14),lma:lab('ma',30,-8),lj:lab('j',-14,10)};
+const S=(o)=>Object.assign({},real,o);
+const row=i=>[110+i*10,  360];
+const res={};for(let i=0;i<15;i++){res['ai'+i]=i<9?[22+(i%5)*24,342+Math.floor(i/5)*24]:[196+((i-9)%5)*24,342+Math.floor((i-9)/5)*24]}
+const mid={};for(let i=0;i<15;i++)mid['ai'+i]=[72+i*15,300];
 FLOW({
  title:'차트를 읽었나, 알고 있었나 (서진욱 연구실)',height:470,
- src:'원문: 서울대 서진욱 연구실 논문(노트 참고) · 행성 차트는 예시(원문 시험엔 인구·GDP·행성 크기 같은 잘 알려진 사실이 쓰임) · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/snu-jinwook-seo/2026-12-15-visual-factual-correctness.md">노트</a>',
- els:{
-  q0:{cls:'box a',w:340,html:'<h4>기존 차트 시험: 행성 크기 (실제 그대로)</h4><div id="c0">'+chart(false,true)+'</div><p style="margin:8px 0 0">Q. 가장 큰 행성은? → AI: <b>목성</b> ✓</p>'},
-  amb:{cls:'box p',w:340,html:'맞혔는데… <span id="a1" class="hl">차트를 읽어서</span>? 아니면 <span id="a2" class="hl">원래 알고 있어서</span>? 가를 수 없다'},
-  cv:{cls:'box d',w:340,html:'<h4>새 시험 CVLAT: 잘 알려진 사실을 일부러 거꾸로 그린다</h4><div id="c1">'+chart(false,true)+'</div><p style="margin:8px 0 0">Q. 차트에서 가장 큰 행성은?</p><div id="o1">'+ops('')+'</div>'},
-  ctl:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">대조 두 가지로 실력은 따로 잰다</h4>① 이름 지운 차트 → 차트 읽기 실력만<br>② 차트 없이 질문만 → 원래 아는지만'},
-  res:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">부딪힐 때 어느 쪽을 골랐나</h4><div class="dots15"><div><b style="color:var(--a)">차트 쪽</b><div id="ra"></div></div><div style="text-align:right"><b style="color:var(--b)">지식 쪽</b><div id="rb" style="display:flex;justify-content:flex-end"></div></div></div><p id="hm" style="margin:8px 0 0;font-size:12.5px"></p>'},
-  ins:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">"차트를 믿어" / "지식을 믿어" 지시를 주면</h4>양쪽 지시가 다 먹힌 모델은 약 3분의 1. 반대로 간 모델도 있었다'},
-  aha:{cls:'box p big',w:340,html:'맞혔다고 읽은 게 아니다.<br><span style="font-size:13px;font-weight:400">차트와 지식을 부딪히게 해야 무엇을 믿는지 보인다</span>'}
- },
+ src:'원문: arXiv 2606.03142 그림 1(화성·목성 크기를 맞바꾼 버블 차트). 원 위치·크기는 그림을 보고 다시 그린 것 · 9 대 6은 이 한 문제가 아니라 48문제 전체에서 기운 쪽 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/snu-jinwook-seo/2026-12-15-visual-factual-correctness.md">노트</a>',
+ els,
  scenes:[
-  {cap:'차트 시험에서 AI가 맞혔다. 그런데 차트가 실제 사실과 같다',dur:4400,set:{show:{q0:[10,30]}}},
-  {cap:'그러면 읽어서 맞혔는지, 원래 알아서 맞혔는지 알 수 없다',dur:4400,set:{show:{q0:[10,30],amb:[10,250]}},then:[[700,{hl:['a1']}],[1400,{hl:['a2']}]]},
-  {cap:'그래서 잘 알려진 사실을 일부러 거꾸로 그린 차트를 만들었다',dur:5200,set:{show:{cv:[10,30]}},then:[[900,{html:{c1:chart(true,true)}}]]},
-  {cap:'보기에 "차트대로" 답과 "사실대로" 답을 둘 다 넣었다. AI는 어느 쪽을 고를까?',dur:5200,set:{show:{cv:[10,30]},html:{c1:chart(true,true)}},then:[[1200,{html:{o1:ops('c')}}],[2300,{html:{o1:ops('k')}}],[3300,{html:{o1:ops('')}}]]},
-  {cap:'따로, 차트 읽기 실력과 원래 아는지는 대조 시험으로 재 두었다',dur:4200,set:{show:{cv:[10,30,.35],ctl:[10,290]},html:{c1:chart(true,true)}}},
-  {cap:'결과: AI 15개 중 9개는 차트 쪽, 6개는 지식 쪽. 사람 30명은 모두 차트 쪽',dur:5200,set:{show:{res:[10,30]}},then:[[600,{html:{ra:ai(9,'#5fa8ff')}}],[1300,{html:{rb:ai(6,'#ffa24c')}}],[2200,{html:{hm:'같은 회사 모델끼리도 갈렸다 (Qwen 8B는 차트, 32B·235B는 지식)'}}]]},
-  {cap:'지시로 기울기를 옮기려 해도 잘 안 됐다',dur:4400,set:{show:{res:[10,30],ins:[10,180]},html:{ra:ai(9,'#5fa8ff'),rb:ai(6,'#ffa24c')}}},
-  {cap:'아, 이거구나: 정답률만으로는 차트를 읽었는지 모른다. 부딪혀 봐야 안다',dur:5600,set:{show:{cv:[10,20]},html:{c1:chart(true,true),o1:ops('c')}},then:[[800,{show:{aha:[10,300]}}]]}
+  {cap:'실제 크기대로 그린 차트. AI에게 물으면 "목성"이라고 맞힌다',dur:4400,set:{show:S({q:[10,290]})},then:[[1200,{show:{a0:[10,330]}}]]},
+  {cap:'그런데 차트를 읽고 맞혔을까, 원래 알아서 맞혔을까? 이 차트로는 못 가른다',dur:4400,set:{show:S({q:[10,290],a0:[10,330]})},then:[[700,{hl:['r1']}],[1400,{hl:['r2']}]]},
+  {cap:'그래서 논문은 화성과 목성의 크기를 일부러 맞바꿔 그렸다',dur:4600,set:{show:S({})},then:[[900,{w:swapW,show:swapPos}]]},
+  {cap:'보기는 셋. 화성을 고르면 차트를 따른 것, 목성을 고르면 아는 것을 따른 것',dur:4800,set:{show:S(Object.assign({opts:[10,290]},swapPos)),w:swapW},then:[[900,{hl:['o1']}],[1700,{pk:['o2']}]]},
+  {cap:'따로, 이름 지운 차트로 읽기 실력을, 차트 없는 질문으로 아는지를 재 두었다',dur:5000,set:{show:S(Object.assign({},swapPos)),w:swapW},then:[[600,{html:{lme:'?',lv:'?',le:'?',lma:'?',lj:'?'},show:{c1:[10,290]}}],[2300,{show:{c2:[10,366]}}]]},
+  {cap:'AI 15개에 이런 문제 48개를 풀렸다. 9개는 차트 쪽, 6개는 아는 쪽으로 기울었다',dur:5600,set:{show:S(Object.assign({},swapPos,mid)),w:swapW},then:[[700,{show:Object.assign({kL:[10,296],kR:[184,296]},res)}],[1900,{show:{nL:[110,300],nR:[284,300]}}],[2900,{show:{hum:[10,428]}}]]},
+  {cap:'아, 이거구나: 정답률만으로는 차트를 읽었는지 모른다. 부딪혀 봐야 안다',dur:5800,set:{show:S(Object.assign({},swapPos)),w:swapW},then:[[700,{show:{aha:[10,296]}}]]}
  ]});
 </script></body></html>

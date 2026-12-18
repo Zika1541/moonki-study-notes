@@ -1,32 +1,50 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Measuring capabilities for pacing 흐름 그림</title>
-<meta name="claude:search" content="pretraining loss 한도 제안과 Kaplan의 반박을 왜→방법→결과 흐름 그림으로 보여 주는 복습 페이지.">
+<title>Pacing the frontier 흐름 그림</title>
+<meta name="claude:search" content="Measuring model capabilities for pacing the frontier(Kaplan)의 논쟁을 만화 말풍선과 실제 모델 사례(Claude 3.5~3.7, GPT-4.5 vs o3)로 보여 주는 복습용 흐름 그림.">
 <link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
-<style>.pl{display:flex;gap:4px;align-items:stretch;font-size:11.5px}.pl span{flex:1;text-align:center;border:2px solid var(--line);border-radius:6px;padding:6px 2px;background:var(--panel)}.pl span.ru{border-color:var(--br)}.pl span.rl{border-color:var(--ans);background:#2a1420}.pl span.ok{border-color:var(--c)}
-.mt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;font-size:12.5px}.mt div{border:1px solid var(--line);border-radius:6px;padding:6px}</style>
+<style>
+.who{width:44px;height:44px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px;color:#111;text-align:center;line-height:1.1}
+.wp{background:#9fd3ff}.wk{background:#ffcf8a}
+.say{background:#fff;color:#111;border-radius:14px;padding:7px 10px;font-size:13px;font-weight:700;line-height:1.35;border:2px solid #111}
+.say:after{content:"";position:absolute;top:14px;width:0;height:0;border:8px solid transparent}
+.say.l:after{left:-16px;border-right-color:#fff}.say.r:after{right:-16px;border-left-color:#fff}
+.panel{border:3px solid #e9edf5;border-radius:4px}
+.chip{font-size:12px;font-weight:900;padding:3px 7px;border-radius:5px;background:var(--a);color:#06121f;white-space:nowrap}
+.chip.k{background:var(--b)}.chip.x{background:#555;color:#bbb;text-decoration:line-through}
+.tag{font-size:11.5px;font-weight:900;white-space:nowrap}
+.bar.ghost{background:transparent;border:2px dashed var(--mute)}
+</style>
 </head><body><script>
-const pl=(ru,rl,ok)=>'<div class="pl">'+['① 사전학습','② loss 재기','③ RL 훈련','④ 완성 모델'].map((n,i)=>`<span class="${ru.includes(i)?'ru':''} ${rl.includes(i)?'rl':''} ${ok.includes(i)?'ok':''}">${n}</span>`).join('')+'</div>';
+const pipe='<rect x="6" y="128" width="78" height="34" rx="5" fill="#151a25" stroke="#5fa8ff"/><text x="45" y="150" font-size="12" fill="#5fa8ff" text-anchor="middle">사전학습</text>'+
+ '<line x1="84" y1="145" x2="152" y2="145" stroke="#8d97ab"/><line x1="112" y1="118" x2="112" y2="380" stroke="#ff5d8f" stroke-width="3" stroke-dasharray="6 4"/><text x="112" y="112" font-size="12" font-weight="900" fill="#ff5d8f" text-anchor="middle">loss 한도</text>'+
+ '<rect x="152" y="128" width="64" height="34" rx="5" fill="#151a25" stroke="#c792ff"/><text x="184" y="150" font-size="12" fill="#c792ff" text-anchor="middle">RL</text><line x1="216" y1="145" x2="236" y2="145" stroke="#8d97ab"/>'+
+ '<rect x="236" y="128" width="118" height="34" rx="5" fill="#151a25" stroke="#5fe0a0"/><text x="295" y="150" font-size="12" fill="#5fe0a0" text-anchor="middle">완성 → 능력 점수</text>';
 FLOW({
- title:'Measuring capabilities for pacing (2026-12)',height:460,
- src:'원문: anthropic.com/research (Kaplan, 2026-12-04) · AECI 숫자는 원문 그림값 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-08-measuring-capabilities-pacing-frontier.md">노트</a>',
+ title:'Pacing the frontier · 말풍선판 (Kaplan, 2026-12)',height:470,
+ src:'원문: anthropic.com/research/measuring-capabilities-pacing-frontier · 인물 동그라미는 이름표일 뿐 얼굴이 아님 · 능력 점수는 Anthropic 내부 종합 지수(AECI), 막대 길이는 차이를 키워 그림 · 반박 ②(조작)·③(RL 쏠림)은 <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-08-measuring-capabilities-pacing-frontier.md">노트</a>에',
  els:{
-  fear:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">걱정</h4>AI가 다음 AI를 만들고, 그 속도가 사람의 감독보다 빨라진다<br><span style="color:var(--br)">→ 연구소들이 "여기서 멈추자"고 합의할 <b>자</b>가 필요하다</span>'},
-  pipe:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">AI가 만들어지는 순서</h4><div id="pp">'+pl([],[],[])+'</div>'},
-  prop:{cls:'box d',w:340,html:'<h4>제안 (OpenAI Pachocki)</h4>사전학습 직후의 <span id="p1" class="hl">pretraining loss</span> 하나로 모두가 한도를 맞추자'},
-  h1:{cls:'box p',w:340,html:'<h4>구멍 ① RL로 늘어난 실력이 안 보인다</h4><div class="mt"><div>3.5 Sonnet<br>loss ≈ 같음<br><b>AECI 130</b></div><div>3.6 Sonnet<br>loss ≈ 같음<br><b>AECI 133</b></div><div>3.7 Sonnet<br>loss ≈ 같음<br><b id="h1v">AECI 140</b></div></div>'},
-  h2:{cls:'box p',w:340,html:'<h4>구멍 ② 점수만 나쁘게 보이게 할 수 있다</h4>학습 순서·목적·데이터 분포를 바꾸면 실력은 그대로인데 loss만 높게(안전해 보이게) 나온다'},
-  h3:{cls:'box p',w:340,html:'<h4>구멍 ③ 경쟁이 RL로 몰린다</h4>loss를 묶으면 다들 RL로 실력을 키운다. 그런데 RL은 행동·성격을 직접 만들어서 꼼수를 배울 위험이 더 크다'},
-  sug:{cls:'box c',w:340,html:'<h4>Kaplan의 제안: 완성된 모델을 여러 자로 재자</h4><div class="mt"><div>종합 능력<br>(ECI)</div><div>위험 행동<br>평가</div><div>AI 연구<br>가속 정도</div></div>'},
-  aha:{cls:'box p big',w:340,html:'사전학습 직후 숫자 하나로는 못 잰다.<br>완성된 모델을 여러 자로 같이 봐야 한다'}
+  pnl:{cls:'panel',w:356,h:100},
+  wp:{cls:'who wp',html:'파호<br>츠키'},wk:{cls:'who wk',html:'카플<br>란'},
+  sp:{cls:'say l',w:282},sk:{cls:'say r',w:282},
+  pipe:{svg:pipe},
+  c1:{cls:'chip',html:'Claude 3.5'},c2:{cls:'chip',html:'Claude 3.6'},c3:{cls:'chip',html:'Claude 3.7'},
+  same:{cls:'tag',html:'<span style="color:var(--ans)">← loss 거의 같음: 자로 재면 셋이 똑같다</span>'},
+  b1:{cls:'bar c',h:18},b2:{cls:'bar c',h:18},b3:{cls:'bar c',h:18},
+  v1:{cls:'tag',html:'130'},v2:{cls:'tag',html:'133'},v3:{cls:'tag',html:'140'},
+  g45:{cls:'chip',html:'GPT-4.5'},o3:{cls:'chip k',html:'o3'},
+  l45:{cls:'tag',html:'<span style="color:var(--mute)">loss 더 낮음<br>(사전학습은 더 셈)</span>'},
+  x45:{cls:'tag',html:'<span style="color:var(--ans);font-size:16px">✕ 막힘</span>'},
+  gb:{cls:'bar ghost',h:18},gv:{cls:'tag',html:'<span style="color:var(--mute)">완성됐다면 137</span>'},
+  ob:{cls:'bar b',h:18},ov:{cls:'tag',html:'149 통과'},
+  aha:{cls:'box p big',w:340,html:'중간에 자 하나를 대면 그 뒤를 못 본다.<br>완성된 모델을 여러 자로 재야 한다'}
  },
  scenes:[
-  {cap:'AI가 AI를 만드는 속도가 감독보다 빨라질까 걱정한다. 멈출 지점을 정할 자가 필요하다',dur:4800,set:{show:{fear:[10,30]}}},
-  {cap:'AI는 사전학습 → RL 순서로 만들어진다',dur:4000,set:{show:{pipe:[10,30]}}},
-  {cap:'제안: 사전학습 직후에 재는 loss 하나로 한도를 정하자',dur:4600,set:{show:{pipe:[10,30],prop:[10,120]}},then:[[700,{html:{pp:pl([1],[],[])},hl:['p1']}]]},
-  {cap:'Kaplan의 반박 ①: loss는 RL 전에 재니까 그 뒤에 는 실력을 못 본다',dur:5200,set:{show:{pipe:[10,30],h1:[10,120]},html:{pp:pl([1],[],[])}},then:[[900,{html:{pp:pl([1],[2],[])}}]]},
-  {cap:'반박 ②: 실력은 그대로 두고 loss만 바꾸기 쉽다',dur:4600,set:{show:{pipe:[10,30],h2:[10,120]},html:{pp:pl([1],[],[])}}},
-  {cap:'반박 ③: 한도를 피해 경쟁이 더 위험할 수 있는 RL 쪽으로 몰린다',dur:4800,set:{show:{pipe:[10,30],h3:[10,120]},html:{pp:pl([1],[2],[])}}},
-  {cap:'대신: 완성된 모델을 여러 지표로 같이 보자',dur:4600,set:{show:{pipe:[10,30],sug:[10,120]},html:{pp:pl([],[],[3])}}},
-  {cap:'아, 이거구나: 자 하나를 중간 단계에 대면 그 뒤를 못 본다. 끝에서 여러 자로 재야 한다',dur:5600,set:{show:{pipe:[10,30],h1:[10,110],sug:[10,232]},html:{pp:pl([1],[2],[3])}},then:[[800,{show:{aha:[10,345]}}]]}
+  {cap:'걱정: AI가 다음 AI를 만드는 속도가 사람의 감독을 앞지를 수 있다',dur:4600,set:{show:{pnl:[2,4],wp:[10,30]},html:{sp:'AI가 AI를 만들기 시작하면 너무 빨라져. 연구소들이 <b>다 같이 멈출 선</b>이 필요해.'}},then:[[500,{show:{sp:[70,18]}}]]},
+  {cap:'파호츠키(OpenAI)의 제안: 사전학습이 끝난 직후 잰 loss 하나로 선을 긋자',dur:4800,set:{show:{pnl:[2,4],wp:[10,30],pipe:[0,0]},html:{sp:'사전학습 끝나고 재는 <b>loss 하나</b>로 한도를 정하자. 숫자 하나라 간단해.'}},then:[[400,{show:{sp:[70,18]}}]]},
+  {cap:'카플란: 그 자는 RL 전에 잰다. 실제 Claude 세 모델로 보자',dur:6200,set:{show:{pnl:[2,4],wk:[306,30],pipe:[0,0],c1:[14,190],c2:[14,240],c3:[14,290]},html:{sk:'loss는 <b>RL 전에</b> 재잖아. 그 뒤에 는 실력은 안 보여.'}},
+   then:[[300,{show:{sk:[12,18]}}],[1200,{show:{c1:[30,190],c2:[30,240],c3:[30,290]}}],[2200,{show:{same:[120,336]}}],[3100,{show:{c1:[150,190],c2:[150,240],c3:[150,290]}}],[4000,{show:{b1:[236,193],b2:[236,243],b3:[236,293],v1:[0,0,0]},bar:{b1:'40px',b2:'52px',b3:'84px'}}],[4900,{show:{v1:[282,193],v2:[294,243],v3:[326,293]}}]]},
+  {cap:'더 나쁜 경우: 선을 그으면 약한 GPT-4.5가 먼저 막히고, 더 센 o3는 통과한다',dur:6600,set:{show:{pnl:[2,4],wk:[306,30],pipe:[0,0],g45:[14,200],o3:[14,280]},html:{sk:'loss로 막으면 <b>더 약한 모델</b>을 막고 더 센 모델을 놓쳐.'}},
+   then:[[300,{show:{sk:[12,18]}}],[1100,{show:{l45:[14,228]}}],[1900,{show:{g45:[40,200],o3:[50,280]}}],[2900,{show:{x45:[124,196]},cls:{g45:'chip x'}}],[3700,{show:{o3:[160,280]}}],[4500,{show:{ob:[236,283],gb:[236,203]},bar:{ob:'110px',gb:'70px'}}],[5300,{show:{ov:[300,306],gv:[236,226]}}]]},
+  {cap:'아, 이거구나: 중간 단계에 자 하나를 대면 그 뒤를 못 본다. 끝에서 여러 자로 재야 한다',dur:6000,set:{show:{pnl:[2,4],wk:[306,30],pipe:[0,0]},html:{sk:'완성된 모델을 <b>여러 지표로 같이</b> 보자. 능력, 위험 행동, AI 연구 가속까지.'}},then:[[300,{show:{sk:[12,18]}}],[1200,{show:{aha:[10,396]}}]]}
  ]});
 </script></body></html>
