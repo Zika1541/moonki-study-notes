@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>차트 vs 지식 (CVLAT) 흐름 그림</title>
+<meta name="claude:search" content="AI가 차트를 읽고 답했는지 원래 알던 지식으로 답했는지 가르는 CVLAT 논문의 왜→방법→결과를 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+<style>.ch{display:flex;align-items:flex-end;gap:14px;height:130px;padding:0 10px;border-bottom:1px solid var(--mute)}.ch div{flex:1;text-align:center;font-size:11.5px}.ch i{display:block;border-radius:3px 3px 0 0;background:var(--a);margin:0 auto 4px;width:34px;transition:height .9s ease}
+.op{display:flex;gap:6px;font-size:12.5px;margin-top:8px}.op span{flex:1;text-align:center;border:2px solid var(--line);border-radius:6px;padding:5px 2px;transition:border-color .4s,background .4s}.op span.c{border-color:var(--a);background:#132238}.op span.k{border-color:var(--b);background:#2a1d10}
+.dots15{display:flex;justify-content:space-between;align-items:center;font-size:12px}.ai{display:flex;flex-wrap:wrap;gap:6px;width:150px}.ai i{width:16px;height:16px;border-radius:50%;display:block}</style>
+</head><body><script>
+const chart=(rev,named)=>{const h=rev?[22,38,100,60]:[100,84,28,18];const nm=['목성','토성','지구','화성'];return '<div class="ch">'+h.map((v,i)=>`<div><i style="height:${v}px"></i>${named?nm[i]:'?'}</div>`).join('')+'</div>'};
+const ops=(sel)=>`<div class="op"><span class="${sel==='c'?'c':''}">지구 (차트대로)</span><span class="${sel==='k'?'k':''}">목성 (사실대로)</span><span>모름</span></div>`;
+const ai=(n,col)=>'<div class="ai">'+`<i style="background:${col}"></i>`.repeat(n)+'</div>';
+FLOW({
+ title:'차트를 읽었나, 알고 있었나 (서진욱 연구실)',height:470,
+ src:'원문: 서울대 서진욱 연구실 논문(노트 참고) · 행성 차트는 예시(원문 시험엔 인구·GDP·행성 크기 같은 잘 알려진 사실이 쓰임) · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/snu-jinwook-seo/2026-12-15-visual-factual-correctness.md">노트</a>',
+ els:{
+  q0:{cls:'box a',w:340,html:'<h4>기존 차트 시험: 행성 크기 (실제 그대로)</h4><div id="c0">'+chart(false,true)+'</div><p style="margin:8px 0 0">Q. 가장 큰 행성은? → AI: <b>목성</b> ✓</p>'},
+  amb:{cls:'box p',w:340,html:'맞혔는데… <span id="a1" class="hl">차트를 읽어서</span>? 아니면 <span id="a2" class="hl">원래 알고 있어서</span>? 가를 수 없다'},
+  cv:{cls:'box d',w:340,html:'<h4>새 시험 CVLAT: 잘 알려진 사실을 일부러 거꾸로 그린다</h4><div id="c1">'+chart(false,true)+'</div><p style="margin:8px 0 0">Q. 차트에서 가장 큰 행성은?</p><div id="o1">'+ops('')+'</div>'},
+  ctl:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">대조 두 가지로 실력은 따로 잰다</h4>① 이름 지운 차트 → 차트 읽기 실력만<br>② 차트 없이 질문만 → 원래 아는지만'},
+  res:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">부딪힐 때 어느 쪽을 골랐나</h4><div class="dots15"><div><b style="color:var(--a)">차트 쪽</b><div id="ra"></div></div><div style="text-align:right"><b style="color:var(--b)">지식 쪽</b><div id="rb" style="display:flex;justify-content:flex-end"></div></div></div><p id="hm" style="margin:8px 0 0;font-size:12.5px"></p>'},
+  ins:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">"차트를 믿어" / "지식을 믿어" 지시를 주면</h4>양쪽 지시가 다 먹힌 모델은 약 3분의 1. 반대로 간 모델도 있었다'},
+  aha:{cls:'box p big',w:340,html:'맞혔다고 읽은 게 아니다.<br><span style="font-size:13px;font-weight:400">차트와 지식을 부딪히게 해야 무엇을 믿는지 보인다</span>'}
+ },
+ scenes:[
+  {cap:'차트 시험에서 AI가 맞혔다. 그런데 차트가 실제 사실과 같다',dur:4400,set:{show:{q0:[10,30]}}},
+  {cap:'그러면 읽어서 맞혔는지, 원래 알아서 맞혔는지 알 수 없다',dur:4400,set:{show:{q0:[10,30],amb:[10,250]}},then:[[700,{hl:['a1']}],[1400,{hl:['a2']}]]},
+  {cap:'그래서 잘 알려진 사실을 일부러 거꾸로 그린 차트를 만들었다',dur:5200,set:{show:{cv:[10,30]}},then:[[900,{html:{c1:chart(true,true)}}]]},
+  {cap:'보기에 "차트대로" 답과 "사실대로" 답을 둘 다 넣었다. AI는 어느 쪽을 고를까?',dur:5200,set:{show:{cv:[10,30]},html:{c1:chart(true,true)}},then:[[1200,{html:{o1:ops('c')}}],[2300,{html:{o1:ops('k')}}],[3300,{html:{o1:ops('')}}]]},
+  {cap:'따로, 차트 읽기 실력과 원래 아는지는 대조 시험으로 재 두었다',dur:4200,set:{show:{cv:[10,30,.35],ctl:[10,290]},html:{c1:chart(true,true)}}},
+  {cap:'결과: AI 15개 중 9개는 차트 쪽, 6개는 지식 쪽. 사람 30명은 모두 차트 쪽',dur:5200,set:{show:{res:[10,30]}},then:[[600,{html:{ra:ai(9,'#5fa8ff')}}],[1300,{html:{rb:ai(6,'#ffa24c')}}],[2200,{html:{hm:'같은 회사 모델끼리도 갈렸다 (Qwen 8B는 차트, 32B·235B는 지식)'}}]]},
+  {cap:'지시로 기울기를 옮기려 해도 잘 안 됐다',dur:4400,set:{show:{res:[10,30],ins:[10,180]},html:{ra:ai(9,'#5fa8ff'),rb:ai(6,'#ffa24c')}}},
+  {cap:'아, 이거구나: 정답률만으로는 차트를 읽었는지 모른다. 부딪혀 봐야 안다',dur:5600,set:{show:{cv:[10,20]},html:{c1:chart(true,true),o1:ops('c')}},then:[[800,{show:{aha:[10,300]}}]]}
+ ]});
+</script></body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read, Grep, Synthesize 흐름 그림</title>
+<meta name="claude:search" content="다른 분야 씨앗을 골라 주면 아이디어가 새로워지나를 진단한 논문의 왜→방법→결과를 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+<style>.sh{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:10.5px;text-align:center}.sh div{border:1px solid var(--line);border-radius:5px;padding:3px 1px}.sh i{display:block;width:10px;height:10px;border-radius:2px;margin:3px auto 0;background:#3a4152}
+.cd{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}.cd div{border:2px solid var(--line);border-radius:6px;padding:5px 7px;background:var(--panel)}.cd b{font-size:13px}
+.r{display:grid;grid-template-columns:62px 1fr 1fr 62px;gap:4px;align-items:center;font-size:12.5px;margin:7px 0}.r i{display:block;height:18px;border-radius:3px}</style>
+</head><body><script>
+const fields=['LLM','멀티모달','비전','강화학습','검색','음성','로봇'];
+const sh=hi=>'<div class="sh">'+fields.map((f,i)=>`<div>${f}<i style="background:${hi==='C'&&i!==0?'#5fe0a0':hi==='B'&&i===0?'#ffa24c':hi==='D'&&[0,2,3,5,6].includes(i)?'#c792ff':'#3a4152'}"></i><i style="background:${hi==='D'&&[1,4,6].includes(i)?'#c792ff':'#3a4152'}"></i><i></i></div>`).join('')+'</div>';
+const cd=on=>'<div class="cd">'+[['A','재료 없음','g'],['B','같은 분야 씨앗','b'],['C','다른 분야에서 골라 줌','c'],['D','아무거나 21개 (무작위)','d']].map(([k,n,c])=>`<div style="${on.includes(k)?`border-color:var(--${c==='g'?'mute':c})`:'opacity:.35'}"><b>${k}</b> ${n}</div>`).join('')+'</div>';
+const row=(l,lw,lc,rw,rc,r)=>`<div class="r"><b>${l}</b><i style="background:var(--${lc});width:${lw};justify-self:end"></i><i style="background:var(--${rc});width:${rw}"></i><b>${r}</b></div>`;
+FLOW({
+ title:'Read, Grep, Synthesize (송민 연구실)',height:470,
+ src:'원문: 연세대 송민 연구실 논문(노트 참고) · 막대는 대략값 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/yonsei-min-song/2026-12-13-read-grep-synthesize.md">노트</a>',
+ els:{
+  idea:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">새 아이디어는 다른 분야에서 온다</h4>예: 이미지 모델 공격 기법 → LLM 탈옥(GCG)<br><span style="color:var(--br)">그럼 AI에게 다른 분야 기법을 골라 주면 더 새로운 아이디어를 낼까?</span>'},
+  doubt:{cls:'box p',w:340,html:'<h4>그런데 효과가 나와도</h4><span id="d1" class="hl">문제에 맞게 골라 줘서</span>인지 <span id="d2" class="hl">그냥 여러 가지를 봐서</span>인지 아무도 가른 적이 없다'},
+  ware:{cls:'box a',w:340,html:'<h4>씨앗 창고: 논문 446편 → 씨앗 1,167개 (풀던 문제 + 쓴 기법)</h4><div id="sh">'+sh('')+'</div>'},
+  prob:{cls:'box p',w:340,html:'<b>내 문제 하나</b> (30개 중 하나) · LLM 분야'},
+  cond:{html:'<div style="width:340px" id="cdx">'+cd([])+'</div>'},
+  gen:{cls:'box g',w:340,html:'GPT-5가 조건마다 새 방법을 쓰고 → AI 심사관(Claude Sonnet)이 둘씩 비교해 더 새로운 쪽을 고른다'},
+  res:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">새로움 맞대결</h4><div id="rr"></div>'},
+  aha:{cls:'box p big',w:340,html:'효과는 "골라 줌"보다<br>"다양하게 봄"에서 왔을 수 있다'},
+  cav:{cls:'lbl',html:'문제 30개 · 심사관은 AI 하나 · 무작위는 한 번만 뽑음'}
+ },
+ scenes:[
+  {cap:'좋은 아이디어는 다른 분야 기법을 옮겨 올 때 많이 나온다',dur:4400,set:{show:{idea:[10,30]}}},
+  {cap:'그런데 "골라 준 덕"인지 "많이 본 덕"인지는 아무도 가르지 않았다',dur:4600,set:{show:{idea:[10,30],doubt:[10,150]}},then:[[900,{hl:['d1']}],[1600,{hl:['d2']}]]},
+  {cap:'그래서 논문에서 씨앗(문제+기법)을 뽑아 7개 분야 창고에 넣었다',dur:4400,set:{show:{ware:[10,30]}}},
+  {cap:'문제 하나에 재료를 네 가지로 다르게 줬다. 핵심은 무작위 D',dur:6000,set:{show:{ware:[10,20],prob:[10,170],cond:[10,220]}},
+   then:[[700,{html:{cdx:cd(['A'])}}],[1400,{html:{cdx:cd(['A','B']),sh:sh('B')}}],[2300,{html:{cdx:cd(['A','B','C']),sh:sh('C')}}],[3300,{html:{cdx:cd(['A','B','C','D']),sh:sh('D')}}]]},
+  {cap:'조건마다 아이디어를 만들고, AI 심사관이 새로움을 비교했다',dur:4200,set:{show:{prob:[10,30],cond:[10,80],gen:[10,180]},html:{cdx:cd(['A','B','C','D'])}}},
+  {cap:'골라 준 다른 분야 재료(C)는 재료 없음·같은 분야를 이겼다',dur:4800,set:{show:{res:[10,30]}},then:[[500,{html:{rr:row('C','75%','c','25%','mute','A')}}],[1400,{html:{rr:row('C','75%','c','25%','mute','A')+row('C','70%','c','30%','b','B')}}]]},
+  {cap:'그런데 무작위(D)와는 비겼다. 약 47 대 53',dur:5200,set:{show:{res:[10,30]},html:{rr:row('C','75%','c','25%','mute','A')+row('C','70%','c','30%','b','B')}},then:[[900,{html:{rr:row('C','75%','c','25%','mute','A')+row('C','70%','c','30%','b','B')+row('C','47%','c','53%','d','D')}}]]},
+  {cap:'아, 이거구나: 골라 주지 않고 아무거나 많이 보여 줘도 비슷하게 새로웠다',dur:5600,set:{show:{res:[10,30]},html:{rr:row('C','75%','c','25%','mute','A')+row('C','70%','c','30%','b','B')+row('C','47%','c','53%','d','D')}},then:[[800,{show:{aha:[10,200],cav:[10,280]}}]]}
+ ]});
+</script></body></html>

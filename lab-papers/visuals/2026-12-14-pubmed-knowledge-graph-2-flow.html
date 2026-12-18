@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PubMed Knowledge Graph 2.0 흐름 그림</title>
+<meta name="claude:search" content="논문·특허·임상시험을 흔적으로 이은 PKG 2.0의 왜→방법→결과를 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+</head><body><script>
+// 세 장부 칸과 점 (지어낸 예시)
+const L={P:[10,'논문 (PubMed)','#5fa8ff'],T:[125,'특허 (USPTO)','#ffa24c'],C:[240,'임상시험','#c792ff']};
+const D={p1:['P',70,'백신 효과 논문'],p2:['P',140,'항체 구조 논문'],t1:['T',70,'백신 특허'],t2:['T',140,'제조법 특허'],c1:['C',70,'백신 3상 시험'],c2:['C',140,'용량 시험']};
+const pos=k=>{const [l,y]=D[k];return [L[l][0]+55,y+60]};
+const P0=pos;
+const ledgers=Object.values(L).map(([x,n,c])=>`<rect x="${x}" y="40" width="110" height="200" rx="8" fill="#151a25" stroke="${c}" stroke-width="2"/><text x="${x+55}" y="32" font-size="12" fill="${c}" text-anchor="middle">${n}</text>`).join('')+Object.keys(D).map(k=>{const [x,y]=pos(k);return `<rect x="${x-48}" y="${y-14}" width="96" height="28" rx="5" fill="#0c0f16" stroke="#3a4152"/><text x="${x}" y="${y+4}" font-size="10.5" fill="#e9edf5" text-anchor="middle">${D[k][2]}</text>`}).join('');
+const ln=(a,b,col,dash)=>{const [x1,y1]=pos(a),[x2,y2]=pos(b);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="5 4"':''} opacity=".9"/>`};
+const person=`<circle cx="180" cy="285" r="13" fill="#5fe0a0"/><text x="180" y="312" font-size="11" fill="#5fe0a0" text-anchor="middle">같은 사람 (저자 = 발명자 = 책임자)</text>`+['p1','t1','c1'].map(k=>{const [x,y]=pos(k);return `<line x1="${x}" y1="${y+14}" x2="180" y2="272" stroke="#5fe0a0" stroke-width="2" ${k!=='p1'?'stroke-dasharray="5 4"':''}/>`}).join('');
+const drug=`<circle cx="180" cy="360" r="13" fill="#ffd84d"/><text x="180" y="387" font-size="11" fill="#ffd84d" text-anchor="middle">같은 것 (약 이름 → 같은 번호)</text>`+['p2','t2','c2'].map(k=>{const [x,y]=pos(k);return `<line x1="${x}" y1="${y+14}" x2="180" y2="347" stroke="#ffd84d" stroke-width="2"/>`}).join('');
+const arc=(a,b,qy,col,w)=>{const [x1,y1]=pos(a),[x2,y2]=pos(b);const up=qy<y1;const yy1=up?y1-14:y1+14,yy2=up?y2-14:y2+14;return `<path d="M${x1} ${yy1} Q${(x1+x2)/2} ${qy} ${x2} ${yy2}" fill="none" stroke="${col}" stroke-width="${w}"/>`};
+const docs=arc('t1','p1',92,'#e9edf5',2.5)+arc('p1','c1',60,'#e9edf5',2.5)+`<text x="122" y="100" font-size="10" fill="#e9edf5" text-anchor="middle">인용</text><text x="180" y="72" font-size="10" fill="#e9edf5" text-anchor="middle">등록번호</text>`;
+const trail=arc('c1','p1',48,'#ff5d8f',4)+arc('p1','t1',178,'#ff5d8f',4)+`<text x="295" y="105" font-size="10.5" fill="#ff5d8f" text-anchor="middle">① 시험 2020-04</text><text x="65" y="105" font-size="10.5" fill="#ff5d8f" text-anchor="middle">② 논문 2020-08</text><text x="180" y="168" font-size="10.5" fill="#ff5d8f" text-anchor="middle">③ 특허 2021-04</text>`;
+const recall=(w)=>`<div style="display:grid;grid-template-columns:84px 1fr 44px;gap:6px;align-items:center;font-size:12.5px;margin:6px 0"><span>기존 명단</span><i class="bar g" style="display:block;position:static;opacity:1;width:68%"></i><b>68%</b></div><div style="display:grid;grid-template-columns:84px 1fr 44px;gap:6px;align-items:center;font-size:12.5px"><span>PKG 2.0</span><i class="bar c" style="display:block;position:static;opacity:1;width:${w}"></i><b>94%</b></div>`;
+FLOW({
+ title:'PubMed Knowledge Graph 2.0 (송민 연구실)',height:470,
+ src:'원문: Xu 외, Scientific Data 2025 · 그림 속 문서·사람·약은 지어낸 예시(백신 경로만 논문 사례) · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/yonsei-min-song/2026-12-14-pubmed-knowledge-graph-2.md">노트</a>',
+ els:{
+  led:{svg:ledgers},per:{svg:person},drg:{svg:drug},doc:{svg:docs},trl:{svg:trail},
+  why:{cls:'box p',w:340,html:'세 장부가 형식도 다르고 서로 거의 안 이어져 있다<br>→ 연구 → 발명 → 환자 시험 흐름을 따라갈 수 없다'},
+  no:{cls:'box g',w:340,html:'<b style="color:var(--ink)">내용이 비슷해서 긋는 선은 없다.</b> 장부에 흔적(이름·번호·인용)이 있을 때만 긋는다. 점선은 추정(사람 단위로는 덜 믿을 만함)'},
+  big:{cls:'box a',w:340,html:'<h4>실제로 합친 크기</h4>논문 약 3,655만 · 특허 약 134만 · 임상시험 약 48만 · 저자 약 2,622만 명'},
+  chk:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">같은 사람 찾기 검사: 놓치지 않고 찾은 비율</h4><div id="rc">'+recall('0%')+'</div><span style="font-size:12px;color:var(--mute)">틀리게 잇는 비율은 둘 다 약 2%로 그대로</span>'},
+  aha:{cls:'box p big',w:340,html:'흩어진 장부를 흔적으로 이으니<br>시험 → 논문 → 특허를 한 줄로 따라간다'}
+ },
+ scenes:[
+  {cap:'생명과학 지식은 논문·특허·임상시험 장부에 나뉘어 있다',dur:4600,set:{show:{led:[0,0]}},then:[[1300,{show:{why:[10,300]}}]]},
+  {cap:'선 ①: 같은 사람을 잇는다. 논문 저자가 특허 발명자·시험 책임자와 같은지',dur:4800,set:{show:{led:[0,0],per:[0,0]}}},
+  {cap:'선 ②: 같은 것을 잇는다. 제목·초록 속 약·유전자·질병 이름을 같은 번호로',dur:4600,set:{show:{led:[0,0],per:[0,0],drg:[0,0]}}},
+  {cap:'선 ③: 문서끼리 잇는다. 특허가 인용한 논문, 논문에 적힌 임상시험 등록번호',dur:4600,set:{show:{led:[0,0],per:[0,0],drg:[0,0],doc:[0,0]}}},
+  {cap:'모든 선은 "흔적"이 있을 때만 긋는다',dur:4600,set:{show:{led:[0,0],per:[0,0,.4],drg:[0,0,.4],doc:[0,0],no:[10,400]}}},
+  {cap:'이렇게 세 장부를 통째로 합쳤다',dur:4000,set:{show:{led:[0,0,.4],doc:[0,0,.4],big:[10,300]}}},
+  {cap:'검사: 같은 사람을 놓치지 않고 찾은 비율이 68%에서 94%로 올랐다',dur:4800,set:{show:{led:[0,0,.3],chk:[10,280]}},then:[[700,{html:{rc:recall('94%')}}]]},
+  {cap:'아, 이거구나: 코로나 백신 하나를 시험 → 논문 → 특허로 한 줄에 따라간다',dur:5800,set:{show:{led:[0,0],doc:[0,0,.4],trl:[0,0]}},then:[[1200,{show:{aha:[10,300]}}]]}
+ ]});
+</script></body></html>

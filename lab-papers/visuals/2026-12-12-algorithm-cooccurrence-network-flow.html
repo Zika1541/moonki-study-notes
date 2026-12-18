@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>알고리즘 관계도 흐름 그림</title>
+<meta name="claude:search" content="ACL 논문 속 알고리즘 공동 출현 네트워크 연구의 왜→방법→결과를 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+<style>.rk{font-size:13px}.rk div{display:grid;grid-template-columns:96px 1fr;gap:6px;align-items:center;margin:4px 0}.rk i{display:block;height:14px;border-radius:3px;background:var(--mute)}
+.tl{display:flex;gap:4px;font-size:12px}.tl span{flex:1;text-align:center;border:2px solid var(--line);border-radius:6px;padding:5px 2px;background:var(--panel);opacity:.35;transition:opacity .4s,border-color .4s}.tl span.on{opacity:1;border-color:var(--c)}</style>
+</head><body><script>
+const N={SVM:[120,250],CRF:[45,200],HMM:[60,310],MaxEnt:[150,175],NB:[95,365],LSTM:[245,250],CNN:[310,195],BERT:[300,330],Transformer:[220,365],word2vec:[255,170]};
+const E=[['SVM','CRF'],['SVM','HMM'],['SVM','MaxEnt'],['SVM','NB'],['CRF','HMM'],['CRF','MaxEnt'],['HMM','MaxEnt'],['SVM','LSTM'],['SVM','CNN'],['SVM','word2vec'],['LSTM','CNN'],['LSTM','BERT'],['LSTM','Transformer'],['LSTM','word2vec'],['BERT','Transformer'],['CNN','word2vec'],['LSTM','CRF'],['BERT','CNN']];
+const net=(k,hi)=>{let h='';E.slice(0,k).forEach(([a,b])=>{const br=hi&&((a==='SVM'&&['LSTM','CNN','word2vec'].includes(b)));h+=`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" stroke="${br?'#ffd84d':'#3a4a66'}" stroke-width="${br?3:2}"/>`});
+  for(const n in N){const big=hi&&(n==='SVM'||n==='LSTM');h+=`<circle cx="${N[n][0]}" cy="${N[n][1]}" r="${big?13:8}" fill="${big?'#5fe0a0':(['LSTM','CNN','BERT','Transformer','word2vec'].includes(n)?'#5fa8ff':'#ffa24c')}"/><text x="${N[n][0]}" y="${N[n][1]+(big?27:21)}" font-size="11" fill="#e9edf5" text-anchor="middle" style="paint-order:stroke;stroke:#0c0f16;stroke-width:4px">${n}</text>`}return h};
+const rk=`<div class="rk"><b style="font-size:12.5px">언급 횟수 순위</b><div><span>1 BERT</span><i style="width:100%"></i></div><div><span>2 LSTM</span><i style="width:84%"></i></div><div><span>3 Transformer</span><i style="width:66%"></i></div></div>`;
+const tl=k=>'<div class="tl">'+['문법 규칙','MaxEnt','SVM','LSTM','BERT'].map((n,i)=>`<span class="${i===k?'on':''}">${n}</span>`).join('')+'</div>';
+FLOW({
+ title:'알고리즘 공동 출현 관계도 (송민 연구실)',height:490,
+ src:'원문: 연세대 송민 연구실 논문(노트 참고) · 관계도는 모양만 보여 주는 그림(실제 선 아님) · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/yonsei-min-song/2026-12-12-algorithm-cooccurrence-network.md">노트</a>',
+ els:{
+  rank:{cls:'box g',w:340,html:rk+'<span style="color:var(--ans);font-size:12.5px">그런데 이 이름들이 <b>누구와 이어져</b> 있는지는 안 보인다</span>'},
+  pap:{cls:'box a',w:340,html:'<h4>ACL 논문 한 편 (1979~2020 전문)</h4>"우리는 <span id="n1" class="hl">CRF</span> 대신 <span id="n2" class="hl">SVM</span>을 쓰고, <span id="n3" class="hl">LSTM</span>과 비교했다…"'},
+  net:{svg:net(0,false)},
+  leg:{cls:'lbl',html:'점 = 알고리즘 · 선 = 같은 논문에 같이 나옴'},
+  pos:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">자리 4가지로 영향력 재기</h4><b>인기</b> 연결 수 · <b style="color:var(--br)">다리</b> 무리 사이를 잇나 · <b>중심</b> 모두와 가깝나 · <b>균형</b> 고르게 이어졌나'},
+  win:{cls:'box c',w:340,html:'<h4>관계도로 보면</h4>분류 쪽 <b>SVM</b>, 신경망 쪽 <b>LSTM</b>이 4가지 자리 모두 1등. SVM은 통계 무리와 딥러닝 무리를 잇는 다리'},
+  sw:{cls:'box d',w:340,html:'<h4>좁은 세상</h4>아무 두 알고리즘이나 평균 <b>약 2단계</b>면 이어진다'},
+  era:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">시대마다 1등이 바뀐다</h4><div id="tl">'+tl(-1)+'</div>'},
+  aha:{cls:'box p big',w:340,html:'많이 불린 이름 ≠ 관계의 중심<br><span style="font-size:13px;font-weight:400">관계도로 보면 SVM·LSTM 같은 고전이 다리였다</span>'}
+ },
+ scenes:[
+  {cap:'알고리즘 영향력은 보통 언급 횟수로 잰다. 하나씩 따로 센다',dur:4600,set:{show:{rank:[10,30]}}},
+  {cap:'그래서 ACL 논문 40여 년 치에서 알고리즘 이름을 뽑았다',dur:4400,set:{show:{pap:[10,30]}},then:[[800,{hl:['n1']}],[1300,{hl:['n2']}],[1800,{hl:['n3']}]]},
+  {cap:'같은 논문에 같이 나오면 선을 긋는다. 논문이 쌓일수록 관계도가 자란다',dur:5400,set:{show:{pap:[10,30],net:[0,0],leg:[10,420]},hl:['n1','n2','n3']},
+   then:[[500,{html:{net:net(3,false)}}],[1300,{html:{net:net(8,false)}}],[2100,{html:{net:net(13,false)}}],[2900,{html:{net:net(18,false)}}]]},
+  {cap:'선만이 아니라 자리를 본다: 인기 · 다리 · 중심 · 균형',dur:4600,set:{show:{pos:[10,30],net:[0,0],leg:[10,420]},html:{net:net(18,false)}}},
+  {cap:'그랬더니 횟수 1등 BERT가 아니라 SVM·LSTM이 핵심 자리를 차지했다',dur:5200,set:{show:{win:[10,30],net:[0,0],leg:[10,420]},html:{net:net(18,false)}},then:[[700,{html:{net:net(18,true)}}]]},
+  {cap:'아무 두 알고리즘이나 약 2단계면 이어지는 좁은 세상이었다',dur:4400,set:{show:{sw:[10,30],net:[0,0]},html:{net:net(18,true)}}},
+  {cap:'시대마다 1등 자리는 바뀌었다',dur:5200,set:{show:{era:[10,30],net:[0,0,.3]},html:{net:net(18,true)}},then:[[400,{html:{tl:tl(0)}}],[1100,{html:{tl:tl(1)}}],[1800,{html:{tl:tl(2)}}],[2500,{html:{tl:tl(3)}}],[3200,{html:{tl:tl(4)}}]]},
+  {cap:'아, 이거구나: 이름이 많이 불린 것과 관계의 중심인 것은 다르다',dur:5600,set:{show:{rank:[10,10],net:[0,15]},html:{net:net(18,true)}},then:[[800,{show:{aha:[10,415]}}]]}
+ ]});
+</script></body></html>
