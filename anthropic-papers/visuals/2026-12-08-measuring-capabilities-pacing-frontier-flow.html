@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measuring capabilities for pacing 흐름 그림</title>
+<meta name="claude:search" content="pretraining loss 한도 제안과 Kaplan의 반박을 왜→방법→결과 흐름 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+<style>.pl{display:flex;gap:4px;align-items:stretch;font-size:11.5px}.pl span{flex:1;text-align:center;border:2px solid var(--line);border-radius:6px;padding:6px 2px;background:var(--panel)}.pl span.ru{border-color:var(--br)}.pl span.rl{border-color:var(--ans);background:#2a1420}.pl span.ok{border-color:var(--c)}
+.mt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;font-size:12.5px}.mt div{border:1px solid var(--line);border-radius:6px;padding:6px}</style>
+</head><body><script>
+const pl=(ru,rl,ok)=>'<div class="pl">'+['① 사전학습','② loss 재기','③ RL 훈련','④ 완성 모델'].map((n,i)=>`<span class="${ru.includes(i)?'ru':''} ${rl.includes(i)?'rl':''} ${ok.includes(i)?'ok':''}">${n}</span>`).join('')+'</div>';
+FLOW({
+ title:'Measuring capabilities for pacing (2026-12)',height:460,
+ src:'원문: anthropic.com/research (Kaplan, 2026-12-04) · AECI 숫자는 원문 그림값 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-08-measuring-capabilities-pacing-frontier.md">노트</a>',
+ els:{
+  fear:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">걱정</h4>AI가 다음 AI를 만들고, 그 속도가 사람의 감독보다 빨라진다<br><span style="color:var(--br)">→ 연구소들이 "여기서 멈추자"고 합의할 <b>자</b>가 필요하다</span>'},
+  pipe:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">AI가 만들어지는 순서</h4><div id="pp">'+pl([],[],[])+'</div>'},
+  prop:{cls:'box d',w:340,html:'<h4>제안 (OpenAI Pachocki)</h4>사전학습 직후의 <span id="p1" class="hl">pretraining loss</span> 하나로 모두가 한도를 맞추자'},
+  h1:{cls:'box p',w:340,html:'<h4>구멍 ① RL로 늘어난 실력이 안 보인다</h4><div class="mt"><div>3.5 Sonnet<br>loss ≈ 같음<br><b>AECI 130</b></div><div>3.6 Sonnet<br>loss ≈ 같음<br><b>AECI 133</b></div><div>3.7 Sonnet<br>loss ≈ 같음<br><b id="h1v">AECI 140</b></div></div>'},
+  h2:{cls:'box p',w:340,html:'<h4>구멍 ② 점수만 나쁘게 보이게 할 수 있다</h4>학습 순서·목적·데이터 분포를 바꾸면 실력은 그대로인데 loss만 높게(안전해 보이게) 나온다'},
+  h3:{cls:'box p',w:340,html:'<h4>구멍 ③ 경쟁이 RL로 몰린다</h4>loss를 묶으면 다들 RL로 실력을 키운다. 그런데 RL은 행동·성격을 직접 만들어서 꼼수를 배울 위험이 더 크다'},
+  sug:{cls:'box c',w:340,html:'<h4>Kaplan의 제안: 완성된 모델을 여러 자로 재자</h4><div class="mt"><div>종합 능력<br>(ECI)</div><div>위험 행동<br>평가</div><div>AI 연구<br>가속 정도</div></div>'},
+  aha:{cls:'box p big',w:340,html:'사전학습 직후 숫자 하나로는 못 잰다.<br>완성된 모델을 여러 자로 같이 봐야 한다'}
+ },
+ scenes:[
+  {cap:'AI가 AI를 만드는 속도가 감독보다 빨라질까 걱정한다. 멈출 지점을 정할 자가 필요하다',dur:4800,set:{show:{fear:[10,30]}}},
+  {cap:'AI는 사전학습 → RL 순서로 만들어진다',dur:4000,set:{show:{pipe:[10,30]}}},
+  {cap:'제안: 사전학습 직후에 재는 loss 하나로 한도를 정하자',dur:4600,set:{show:{pipe:[10,30],prop:[10,120]}},then:[[700,{html:{pp:pl([1],[],[])},hl:['p1']}]]},
+  {cap:'Kaplan의 반박 ①: loss는 RL 전에 재니까 그 뒤에 는 실력을 못 본다',dur:5200,set:{show:{pipe:[10,30],h1:[10,120]},html:{pp:pl([1],[],[])}},then:[[900,{html:{pp:pl([1],[2],[])}}]]},
+  {cap:'반박 ②: 실력은 그대로 두고 loss만 바꾸기 쉽다',dur:4600,set:{show:{pipe:[10,30],h2:[10,120]},html:{pp:pl([1],[],[])}}},
+  {cap:'반박 ③: 한도를 피해 경쟁이 더 위험할 수 있는 RL 쪽으로 몰린다',dur:4800,set:{show:{pipe:[10,30],h3:[10,120]},html:{pp:pl([1],[2],[])}}},
+  {cap:'대신: 완성된 모델을 여러 지표로 같이 보자',dur:4600,set:{show:{pipe:[10,30],sug:[10,120]},html:{pp:pl([],[],[3])}}},
+  {cap:'아, 이거구나: 자 하나를 중간 단계에 대면 그 뒤를 못 본다. 끝에서 여러 자로 재야 한다',dur:5600,set:{show:{pipe:[10,30],h1:[10,110],sug:[10,232]},html:{pp:pl([1],[2],[3])}},then:[[800,{show:{aha:[10,345]}}]]}
+ ]});
+</script></body></html>

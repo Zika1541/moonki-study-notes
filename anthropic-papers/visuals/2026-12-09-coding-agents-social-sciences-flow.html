@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coding agents in the social sciences 흐름 그림</title>
+<meta name="claude:search" content="사회과학자 960명 무작위 실험(코딩 에이전트)의 왜→방법→결과를 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+<style>.pp{display:grid;grid-template-columns:repeat(24,10px);gap:3px}.pp i{width:10px;height:10px;border-radius:50%;background:#3a4152;transition:background .5s}.pp i.t{background:var(--a)}
+.st{display:flex;gap:4px;font-size:11.5px}.st span{flex:1;text-align:center;border:2px solid var(--line);border-radius:6px;padding:6px 2px;background:var(--panel);transition:border-color .4s,background .4s}.st span.on{border-color:var(--c);background:#11261d}.st span.jam{border-color:var(--ans);background:#2a1420}
+.r{display:grid;grid-template-columns:96px 1fr 120px;gap:6px;align-items:center;font-size:12.5px;margin:6px 0}</style>
+</head><body><script>
+let s=3;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const T=new Set();while(T.size<40)T.add(Math.floor(rnd()*96));
+const pp=(split)=>'<div class="pp">'+Array.from({length:96},(_,i)=>`<i class="${split&&T.has(i)?'t':''}"></i>`).join('')+'</div>';
+const st=(on,jam)=>'<div class="st">'+['아이디어','데이터 확보','분석·코딩','글쓰기'].map((n,i)=>`<span class="${on.includes(i)?'on':''} ${jam.includes(i)?'jam':''}">${n}</span>`).join('')+'</div>';
+const row=(lab,cls,w,val)=>`<div class="r"><span>${lab}</span><i class="bar ${cls}" style="display:block;position:static;opacity:1;width:${w}"></i><b>${val}</b></div>`;
+FLOW({
+ title:'Coding agents in the social sciences (2026-12)',height:460,
+ src:'원문: Anthropic Institute Working Paper 2026-03 · 점 하나 = 사람 10명쯤 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-09-coding-agents-social-sciences.md">노트</a>',
+ els:{
+  obs:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">이미 있던 관찰</h4>AI를 쓰는 과학자가 논문을 더 낸다<br><span style="color:var(--ans)">그런데 원래 잘하는 사람이 AI를 먼저 쓴 거라면? → AI 덕인지 모른다</span>'},
+  ppl:{cls:'box a',w:340,html:'<h4>코딩 에이전트를 안 써 본 사회과학자 960명</h4><div id="pl">'+pp(false)+'</div><span id="pt" style="font-size:12px"></span>'},
+  pipe:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">연구는 코딩만이 아니다</h4><div id="sp">'+st([],[])+'</div>'},
+  res:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">6개월 뒤, 받은 쪽 vs 못 받은 쪽</h4><div id="rr"></div>'},
+  why:{cls:'box p',w:340,html:'<h4>왜?</h4>"더 빨라졌다" 55%, 그런데 "생각하고 쓸 시간이 생겼다"는 6%뿐<br>막힌 곳은 데이터 확보인데, 거기엔 AI를 거의 안 썼다'},
+  aha:{cls:'box p big',w:340,html:'코딩만 빨라지면 시작은 늘지만<br>끝내는 건 그대로다. 병목은 다른 단계에 있다'}
+ },
+ scenes:[
+  {cap:'AI 쓰는 과학자가 논문을 더 낸다는 관찰은 있었다. 하지만 원인인지는 모른다',dur:4600,set:{show:{obs:[10,30]}}},
+  {cap:'그래서 960명 중 400명을 무작위로 골라 Claude Max 2개월을 줬다',dur:4800,set:{show:{ppl:[10,30]}},then:[[1200,{html:{pl:pp(true),pt:'<span style="color:var(--a)">●</span> 받은 400명 · <span style="color:var(--mute)">●</span> 못 받은 560명 (6개월 추적)'}}]]},
+  {cap:'연구는 여러 단계다. AI를 더 쓴 건 분석·코딩 쪽이었다',dur:4400,set:{show:{ppl:[10,20],pipe:[10,180]},html:{pl:pp(true)}},then:[[900,{html:{sp:st([2],[])}}]]},
+  {cap:'결과 ①: 받은 쪽은 프로젝트를 14% 더 시작했다',dur:4400,set:{show:{pipe:[10,20],res:[10,110]},html:{sp:st([2],[])}},then:[[600,{html:{rr:row('시작한 프로젝트','c','70%','+14%')}}]]},
+  {cap:'결과 ②: 하지만 끝낸 논문 수와 품질은 거의 같았다',dur:4800,set:{show:{pipe:[10,20],res:[10,110]},html:{sp:st([2],[]),rr:row('시작한 프로젝트','c','70%','+14%')}},
+   then:[[800,{html:{rr:row('시작한 프로젝트','c','70%','+14%')+row('끝낸 논문','g','18%','+3.5% (차이 없음)')}}],[1700,{html:{rr:row('시작한 프로젝트','c','70%','+14%')+row('끝낸 논문','g','18%','+3.5% (차이 없음)')+row('품질 · 노력','g','2%','≈ 0')}}]]},
+  {cap:'코딩에서 아낀 시간이 데이터 확보나 글쓰기로 옮겨 가지 않았다 (저자 해석)',dur:5200,set:{show:{pipe:[10,20],why:[10,110]},html:{sp:st([2],[])}},then:[[900,{html:{sp:st([2],[1,3])}}]]},
+  {cap:'아, 이거구나: 코딩만 빨라져서는 연구 전체가 빨라지지 않는다',dur:5600,set:{show:{pipe:[10,20],res:[10,110]},html:{sp:st([2],[1,3]),rr:row('시작한 프로젝트','c','70%','+14%')+row('끝낸 논문','g','18%','+3.5% (차이 없음)')+row('품질 · 노력','g','2%','≈ 0')}},then:[[800,{show:{aha:[10,260]}}]]}
+ ]});
+</script></body></html>
