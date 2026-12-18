@@ -422,5 +422,34 @@
     },
     "hannun": "AI 15개 · 차트대로 9 · 아는 대로 6",
     "insights": "lab-papers/visuals/2026-12-15-visual-factual-correctness-insights.md"
+  },
+  {
+    "id": "2026-12-16-scaling-agents",
+    "track": "anthropic",
+    "date": "2026-12-16",
+    "title": "Evidence from scaling agents at Anthropic",
+    "where": "The Anthropic Institute · 2026-12-15",
+    "note": "anthropic-papers/2026-12-16-scaling-agents.md",
+    "source": "https://www.anthropic.com/institute/scaling-agents",
+    "learning": "learning/2026-12-16-anthropic-scaling-agents.md",
+    "line": "퍼즐이 잘 나뉘면 사람을 늘린 만큼 빨라지고, 한 구역만 남으면 줄 서서 기다린다. 에이전트 팀도 과제마다 빨라지는 정도가 달랐다.",
+    "cards": [
+      "Claude 에이전트를 팀으로 더 많이 붙이면 일이 얼마나 빨라질까?",
+      "Anthropic 사내 에이전트 사용 기록을 달마다 분석하고, 같은 과제를 팀 크기만 바꿔 돌리는 통제 실험을 했다",
+      "팀을 키우면 빨라지지만 그 정도는 과제마다 달랐다(팀 규모 계수 0.38~0.91). 일을 잘 쪼갤 수 있을수록 높다",
+      "회사 전체의 연구 가속이 에이전트 팀 덕분인지는 못 가린다. 일의 양이 늘어난 것을 능력이 늘었다고 읽을 수 없다"
+    ],
+    "flow": "에이전트를 늘리면 빨라지나? → 사내 기록 + 팀 크기만 바꾼 시험 → 빨라지지만 과제마다 0.38~0.91 → 회사 가속의 원인은 모름",
+    "seomun": {
+      "madi": [
+        "Anthropic 안에서는 직원보다 훨씬 많은 Claude 에이전트가 팀을 이뤄 일하게 되었는데,",
+        "에이전트를 더 붙이면 일이 얼마나 빨라지는지는 재 본 적이 없었다.",
+        "Anthropic 연구소가 이를 재 보고자,",
+        "같은 과제를 팀 크기만 바꿔 여러 번 돌려 보니,",
+        "팀이 클수록 빨라졌지만 빨라지는 정도는 일을 얼마나 잘 쪼갤 수 있느냐에 따라 과제마다 달랐다."
+      ],
+      "hangye": "다만 회사 전체의 연구가 빨라진 것이 에이전트 팀 덕분인지는 가려내지 못했다."
+    },
+    "hannun": "팀 10배 · 빨라지는 정도는 과제마다 0.38~0.91"
   }
 ]

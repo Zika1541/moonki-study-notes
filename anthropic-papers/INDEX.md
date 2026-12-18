@@ -6,6 +6,7 @@
 
 | 날짜 | 제목 | 링크 | 노트 파일 | 학습 분석 |
 |---|---|---|---|---|
+| 2026-12-16 | Evidence from scaling agents at Anthropic | [원문](https://www.anthropic.com/institute/scaling-agents) | [노트](./2026-12-16-scaling-agents.md) | [분석](../learning/2026-12-16-anthropic-scaling-agents.md) |
 | 2026-12-15 | Wellbeing and AI use: A study of 2,000 Claude users | [원문](https://www.anthropic.com/research/wellbeing-ai-use) | [노트](./2026-12-15-wellbeing-ai-use.md) | [분석](../learning/2026-12-15-anthropic-wellbeing-ai-use.md) |
 | 2026-12-14 | Helpful, Honest, and Harmless Robots | [원문](https://alignment.anthropic.com/2026/hhh-robots/) | [노트](./2026-12-14-hhh-robots.md) | [분석](../learning/2026-12-14-anthropic-hhh-robots.md) |
 | 2026-12-13 | Pretraining Data Can Play a Large Role in Misalignment | [원문](https://alignment.anthropic.com/2026/pretraining-misalignment/) | [노트](./2026-12-13-pretraining-misalignment.md) · [깨달음](./visuals/2026-12-13-pretraining-misalignment-insights.md) | [분석](../learning/2026-12-13-anthropic-pretraining-misalignment.md) |

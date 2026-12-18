@@ -13,10 +13,10 @@
 
 | 태그 | 이 태그가 묻는 것 | 논문 |
 |---|---|---|
-| `인과-상관` | 같이 움직였다 / 줄였다 / 같이 나왔다 ≠ 원인이다. 무엇까지 말할 수 있나 | 12-09 Coding agents(무작위 실험이라 말할 수 있음) · 12-12 공출현 네트워크(같이 나옴, 왜인지 모름) · 12-13 Pretraining misalignment(빼면 줄었지만 주범인지 모름) · 12-13 Read-Grep-Synthesize(골라 준 덕인지 무작위와 비교) · 12-15 Wellbeing(관찰이라 방향 모름) |
+| `인과-상관` | 같이 움직였다 / 줄였다 / 같이 나왔다 ≠ 원인이다. 무엇까지 말할 수 있나 | 12-09 Coding agents(무작위 실험이라 말할 수 있음) · 12-12 공출현 네트워크(같이 나옴, 왜인지 모름) · 12-13 Pretraining misalignment(빼면 줄었지만 주범인지 모름) · 12-13 Read-Grep-Synthesize(골라 준 덕인지 무작위와 비교) · 12-15 Wellbeing(관찰이라 방향 모름) · 12-16 Scaling agents(회사 가속은 동시 변화라 못 가림, 팀 크기만 바꾼 시험으로 일부 분리) |
 | `시험지-만들기` | 문제를 *푸는* 논문인가, 잴 *시험지를 만드는* 논문인가 | 12-10 AIM-SciQA · 12-11 Jamendo-MT-QA · 12-14 HHH Robots · 12-15 차트 vs 지식(CVLAT) |
-| `채점-믿을-수-있나` | 점수·채점자·지표가 진짜 실력을 재나 | 12-08 Pacing the frontier(loss는 RL 실력을 못 봄) · 12-10 AIM-SciQA(채점 모델이 시험도 봄) · 12-11 Jamendo-MT-QA(메모가 틀리면 맞는 답이 오답) · 12-13 Read-Grep-Synthesize(AI 심사관 하나) · 12-15 차트 vs 지식(맞혀도 읽었는지 알았는지 모름) |
-| `조건이-바뀌면` | 한 조건에서 잘하는 것이 다른 조건으로 옮겨 가나 | 12-11 Jamendo-MT-QA(고르기 O, 설명하기 X) · 12-12 Multi-agent governance(혼자 멀쩡, 모이면 실패) · 12-14 HHH Robots(글로는 착함, 로봇으로는 실패) · 12-15 차트 vs 지식(숫자를 바꾸면 점수가 떨어짐, 지시로 옮겨지나) |
+| `채점-믿을-수-있나` | 점수·채점자·지표가 진짜 실력을 재나 | 12-08 Pacing the frontier(loss는 RL 실력을 못 봄) · 12-10 AIM-SciQA(채점 모델이 시험도 봄) · 12-11 Jamendo-MT-QA(메모가 틀리면 맞는 답이 오답) · 12-13 Read-Grep-Synthesize(AI 심사관 하나) · 12-15 차트 vs 지식(맞혀도 읽었는지 알았는지 모름) · 12-16 Scaling agents(메시지·코드 양은 생산성을 과대평가) |
+| `조건이-바뀌면` | 한 조건에서 잘하는 것이 다른 조건으로 옮겨 가나 | 12-11 Jamendo-MT-QA(고르기 O, 설명하기 X) · 12-12 Multi-agent governance(혼자 멀쩡, 모이면 실패) · 12-14 HHH Robots(글로는 착함, 로봇으로는 실패) · 12-15 차트 vs 지식(숫자를 바꾸면 점수가 떨어짐, 지시로 옮겨지나) · 12-16 Scaling agents(팀을 키운 효과가 과제마다 0.38~0.91) |
 | `지식-잇기` | 흩어진 것을 점과 선으로 이으면 무엇이 보이나 | 12-10 AIM-SciQA(두 논문 엮기) · 12-12 공출현 네트워크 · 12-13 Read-Grep-Synthesize(다른 분야 기법 잇기) · 12-14 PubMed KG 2.0 |
 | `추정·후보` | "찾았다"가 확정인가, 후보·추정·시나리오인가 | 12-10 Dwarf planet(후보 천체) · 12-11 Acceleration(시나리오 비율 ≠ 확률) · 12-14 PubMed KG 2.0(저자 = 발명자 연결은 추정) |
 
@@ -24,7 +24,7 @@
 
 | 태그 | 논문 |
 |---|---|
-| `AI가-연구를-돕나` | 12-09 Coding agents · 12-10 Dwarf planet · 12-11 Acceleration · 12-13 Read-Grep-Synthesize |
+| `AI가-연구를-돕나` | 12-09 Coding agents · 12-10 Dwarf planet · 12-11 Acceleration · 12-13 Read-Grep-Synthesize · 12-16 Scaling agents |
 | `AI-정렬·안전` | 12-08 Pacing the frontier · 12-12 Multi-agent governance · 12-13 Pretraining misalignment · 12-14 HHH Robots |
 | `AI와-사회` | 12-09 Coding agents · 12-11 Acceleration · 12-12 Multi-agent governance · 12-15 Wellbeing |
 
@@ -54,6 +54,7 @@
 | 12-14 | 오후 | [PubMed KG 2.0](../lab-papers/yonsei-min-song/2026-12-14-pubmed-knowledge-graph-2.md) | 지식-잇기 · 추정·후보 | @송민-연구실 |
 | 12-15 | 오전 | [Wellbeing and AI use](../anthropic-papers/2026-12-15-wellbeing-ai-use.md) | 인과-상관 | AI와-사회 |
 | 12-15 | 오후 | [차트 vs 지식 (Visual and Factual Correctness)](../lab-papers/snu-jinwook-seo/2026-12-15-visual-factual-correctness.md) | 시험지-만들기 · 채점-믿을-수-있나 · 조건이-바뀌면 | @서진욱-연구실 |
+| 12-16 | 오전 | [Scaling agents](../anthropic-papers/2026-12-16-scaling-agents.md) | 인과-상관 · 채점-믿을-수-있나 · 조건이-바뀌면 | AI가-연구를-돕나 |
 
 ## 지도를 그리는 규칙 (스터디가 따름)
 1. 오늘 논문에 태그를 붙인다(위 표에서 고르고, 맞는 게 없으면 새로 만들되 두 편 이상일 때만).
