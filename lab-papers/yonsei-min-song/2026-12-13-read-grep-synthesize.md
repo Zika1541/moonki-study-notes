@@ -157,3 +157,4 @@ flowchart LR
 
 - 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-13-read-grep-synthesize.html) (훈민정음 서문 짜임으로 줄인 한 장)
 - 공부 후 깨달음: [공부 후 질문과 깨달음](../visuals/2026-12-13-read-grep-synthesize-insights.md)
+- 방법 흐름 그림: [왜 → 방법 → "아 이거구나" (저절로 흐르는 그림)](https://zika1541.github.io/moonki-study-notes/lab-papers/visuals/2026-12-13-read-grep-synthesize-flow.html) ([파일](../visuals/2026-12-13-read-grep-synthesize-flow.html))

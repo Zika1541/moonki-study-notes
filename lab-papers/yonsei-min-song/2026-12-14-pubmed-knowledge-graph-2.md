@@ -162,3 +162,4 @@ flowchart TB
 
 - 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-14-pubmed-knowledge-graph-2.html) (훈민정음 서문 짜임으로 줄인 한 장)
 - 시각 자료: [세 장부가 한 지도로 이어지는 과정](https://zika1541.github.io/moonki-study-notes/lab-papers/visuals/2026-12-14-pubmed-knowledge-graph-2.html) (GitHub에서 열면 소스만 보여서 이 주소로 열어야 함 · [파일](../visuals/2026-12-14-pubmed-knowledge-graph-2.html))
+- 방법 흐름 그림: [왜 → 방법 → "아 이거구나" (저절로 흐르는 그림)](https://zika1541.github.io/moonki-study-notes/lab-papers/visuals/2026-12-14-pubmed-knowledge-graph-2-flow.html) ([파일](../visuals/2026-12-14-pubmed-knowledge-graph-2-flow.html))

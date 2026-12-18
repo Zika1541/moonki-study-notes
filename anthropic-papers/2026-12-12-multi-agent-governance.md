@@ -145,3 +145,4 @@ flowchart LR
 
 - 서문 판: [다섯 마디로 보기](https://zika1541.github.io/moonki-study-notes/study/2026-12-12-multi-agent-governance.html) (훈민정음 서문 짜임으로 줄인 한 장)
 - 공부 후 깨달음: [내가 알아낸 것·써먹을 방법](./visuals/2026-12-12-multi-agent-governance-insights.md)
+- 방법 흐름 그림: [왜 → 방법 → "아 이거구나" (저절로 흐르는 그림)](https://zika1541.github.io/moonki-study-notes/anthropic-papers/visuals/2026-12-12-multi-agent-governance-flow.html) ([파일](./visuals/2026-12-12-multi-agent-governance-flow.html))
