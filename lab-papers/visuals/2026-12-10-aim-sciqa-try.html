@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIM-SciQA 직접 해 보기</title>
+<meta name="claude:search" content="AIM-SciQA 방법을 글 없이 직접 해 보는 체험형 초안: 두 논문의 문제 조각을 맞춰 끼우고, 짝 논문을 서가에서 찾아본다.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#999,#777);--line:light-dark(#ddd,#333)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 12px 40px}
+.hint{font-size:20px;font-weight:700;text-align:center;margin:8px 0;min-height:1.5em}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.bk{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.bl{stroke:var(--mute);stroke-width:2}
+.sl rect{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.sl .sh{fill:var(--ink)}
+.sl .ho{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.sl{cursor:grab}
+.sl.sel rect{stroke-width:4}
+.sl.done rect{fill:var(--ink)}
+.sl.done .sh{fill:var(--bg)}.sl.done .ho{fill:var(--ink);stroke:var(--bg)}
+.sl.back{transition:transform .35s ease}
+text{fill:var(--ink);font-family:inherit}
+.sp{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;cursor:pointer}
+.sp.ok{fill:var(--ink)}
+.sp.no{fill:var(--mute)}
+.mk{fill:var(--ink);pointer-events:none}
+.row{display:flex;justify-content:center;gap:8px;margin:10px 0}
+button{font:inherit;font-size:17px;min-height:48px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+#score{font-size:28px;font-weight:900;text-align:center;min-height:1.4em}
+.src{color:var(--mute);font-size:12px;text-align:center;margin-top:24px}
+</style></head><body><main>
+
+<p class="hint" id="h1">A 조각을 B 조각에 끼워 보세요</p>
+<svg id="s1" viewBox="0 0 360 330" aria-label="논문 A와 B에서 나온 조각을 맞추는 놀이판">
+  <rect class="bk" x="30" y="14" width="110" height="74"/><path class="bl" d="M44 36h82M44 50h82M44 64h56"/><text x="85" y="108" text-anchor="middle" style="font-size:18px;font-weight:900">A</text>
+  <rect class="bk" x="220" y="14" width="110" height="74"/><path class="bl" d="M234 36h82M234 50h82M234 64h56"/><text x="275" y="108" text-anchor="middle" style="font-size:18px;font-weight:900">B</text>
+  <g id="slots"></g>
+</svg>
+
+<hr>
+<p class="hint" id="h2">이 문제를 풀려면 B가 필요해요</p>
+<div class="row" id="mode">
+  <button data-m="give" aria-pressed="false">B를 쥐여 주기</button>
+  <button data-m="find" aria-pressed="false">B를 직접 찾기</button>
+</div>
+<svg id="s2" viewBox="0 0 360 230" aria-label="책장. 짝 논문 B를 골라 보세요"></svg>
+<p id="score" aria-live="polite"></p>
+<div class="row"><button id="again">다시</button></div>
+
+<p class="src">AIM-SciQA · 연세대 송민 연구실 · LREC 2026 · 실제 검색 AI가 B를 한 번에 찾는 비율은 약 4번 중 1번 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/yonsei-min-song/2026-12-10-aim-sciqa.md" style="color:inherit">노트</a></p>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+function shape(kind,cx,cy,cls,p){
+  if(kind==='c')return el('circle',{cx,cy,r:9,class:cls},p);
+  if(kind==='t')return el('path',{d:`M${cx-10} ${cy+9}L${cx} ${cy-10}L${cx+10} ${cy+9}Z`,class:cls},p);
+  if(kind==='s')return el('rect',{x:cx-9,y:cy-9,width:18,height:18,class:cls},p);
+  if(kind==='d')return el('path',{d:`M${cx} ${cy-11}L${cx+11} ${cy}L${cx} ${cy+11}L${cx-11} ${cy}Z`,class:cls},p);
+}
+/* ---------- 1. 조각 맞추기 ---------- */
+const slots=document.getElementById('slots'),s1=document.getElementById('s1');
+const A=[['t',140],['c',200],['s',260]];   // A 조각: 오른쪽에 튀어나온 모양
+const B=[['d',140],['s',200],['c',260]];   // B 조각: 왼쪽에 파인 모양
+const gB=B.map(([k,y])=>{const g=el('g',{class:'sl'},slots);el('rect',{x:230,y:y-20,width:90,height:40,rx:3},g);shape(k,230,y,'ho',g);g.dataset.k=k;g.dataset.y=y;return g});
+let pieces=[],sel=null,made=0;
+A.forEach(([k,y])=>{const g=el('g',{class:'sl'},slots);el('rect',{x:30,y:y-20,width:90,height:40,rx:3},g);shape(k,120,y,'sh',g);g.dataset.k=k;g.dataset.y=y;g.tx=0;g.ty=0;pieces.push(g);drag(g)});
+function pt(e){const p=s1.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s1.getScreenCTM().inverse())}
+function move(g,x,y){g.tx=x;g.ty=y;g.setAttribute('transform',`translate(${x} ${y})`)}
+function drag(g){
+  let st=null,moved=false;
+  g.addEventListener('pointerdown',e=>{if(g.classList.contains('done'))return;g.setPointerCapture(e.pointerId);g.classList.remove('back');const p=pt(e);st={x:p.x-g.tx,y:p.y-g.ty};moved=false});
+  g.addEventListener('pointermove',e=>{if(!st)return;const p=pt(e);moved=true;move(g,p.x-st.x,p.y-st.y)});
+  g.addEventListener('pointerup',e=>{if(!st)return;st=null;
+    if(!moved){pieces.forEach(x=>x.classList.remove('sel'));sel=g;g.classList.add('sel');return}
+    const cx=120+g.tx,cy=+g.dataset.y+g.ty;
+    const t=gB.find(b=>Math.abs(cx-230)<45&&Math.abs(cy-b.dataset.y)<28);
+    t?attempt(g,t):back(g)});
+}
+gB.forEach(b=>b.addEventListener('click',()=>{if(sel)attempt(sel,b)}));
+function back(g){g.classList.add('back');move(g,0,0);g.classList.remove('sel');if(sel===g)sel=null}
+function attempt(g,b){
+  if(g.dataset.k!==b.dataset.k||b.classList.contains('done')){back(g);flash('안 맞아요');return}
+  g.classList.add('back');move(g,110,b.dataset.y-g.dataset.y);
+  g.classList.add('done');b.classList.add('done');g.classList.remove('sel');sel=null;made++;
+  flash(made===1?'두 편짜리 문제 완성':'하나 더 완성');
+  if(made>=2)setTimeout(()=>{document.getElementById('h1').textContent='모양이 맞는 조각만 문제가 된다'},900);
+}
+function flash(t){const h=document.getElementById('h1');h.textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>{if(made<2)h.textContent='A 조각을 B 조각에 끼워 보세요'},1400)}
+
+/* ---------- 2. 짝 논문 찾기 ---------- */
+const s2=document.getElementById('s2'),score=document.getElementById('score');
+const marks=['c','c2','c3','c4'];
+function shelf(){
+  s2.innerHTML='';score.textContent='';
+  const n=16,right=Math.floor(Math.random()*n);
+  // 문제 카드
+  const c=el('g',{},s2);el('rect',{x:130,y:4,width:100,height:34,rx:3,class:'sp',style:'fill:var(--ink)'},c);el('circle',{cx:180,cy:21,r:8,style:'fill:var(--bg)'},c);
+  for(let i=0;i<n;i++){
+    const x=12+(i%8)*43,y=i<8?56:144;
+    const r=el('rect',{x,y,width:36,height:80,rx:2,class:'sp'},s2);
+    // 표시: 정답은 꽉 찬 원, 나머지는 비슷한 원(테두리, 반원, 작은 원)
+    const kind=i===right?'c':marks[1+(i%3)];
+    if(kind==='c')el('circle',{cx:x+18,cy:y+22,r:7,class:'mk'},s2);
+    if(kind==='c2')el('circle',{cx:x+18,cy:y+22,r:7,class:'mk',style:'fill:none;stroke:var(--ink);stroke-width:2'},s2);
+    if(kind==='c3')el('path',{d:`M${x+11} ${y+22}a7 7 0 0 1 14 0Z`,class:'mk'},s2);
+    if(kind==='c4')el('circle',{cx:x+18,cy:y+22,r:3.5,class:'mk'},s2);
+    el('path',{d:`M${x+8} ${y+44}h20M${x+8} ${y+54}h20M${x+8} ${y+64}h14`,class:'bl',style:'pointer-events:none'},s2);
+    r.addEventListener('click',()=>pick(r,i===right));
+    r.dataset.right=i===right?1:'';
+  }
+  return right;
+}
+let mode=null,tries=0,found=false;
+function pick(r,ok){
+  if(mode!=='find'||found)return;tries++;
+  if(ok){r.classList.add('ok');found=true;score.textContent=tries===1?'한 번에 찾음':tries+'번 만에 찾음'}
+  else{r.classList.add('no');score.textContent='틀린 책 → 오답 ('+tries+')'}
+}
+document.getElementById('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  mode=b.dataset.m;tries=0;found=false;shelf();
+  if(mode==='give'){const r=[...s2.querySelectorAll('rect.sp')].find(x=>x.dataset.right);r.classList.add('ok');found=true;score.textContent='바로 풂'}
+  else score.textContent='책장에서 B를 골라 보세요';
+});
+document.getElementById('again').onclick=()=>{location.reload()};
+shelf();
+</script>
+</body></html>
