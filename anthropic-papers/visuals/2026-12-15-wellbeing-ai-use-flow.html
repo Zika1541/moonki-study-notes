@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wellbeing and AI use 흐름 그림</title>
+<meta name="claude:search" content="Wellbeing and AI use 연구의 왜→방법→결과를 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+</head><body><script>
+let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=rnd();return (u-3)/1.2};
+function cloud(r,col){let h='';for(let i=0;i<140;i++){const x=gauss(),y=r*x+Math.sqrt(1-r*r)*gauss();
+  const px=180+x*48,py=300-y*36;if(px<62||px>340||py<200||py<190||py>400)continue;h+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.6" fill="${col}" opacity=".8"/>`}return h}
+const axes=(xl,yl)=>`<line x1="60" y1="400" x2="345" y2="400" stroke="#8d97ab"/><line x1="60" y1="190" x2="60" y2="400" stroke="#8d97ab"/><text x="345" y="420" font-size="12" fill="#8d97ab" text-anchor="end">${xl} →</text><text x="54" y="196" font-size="12" fill="#8d97ab" text-anchor="end" transform="rotate(-90 54 196)">${yl} →</text>`;
+let people='';for(let i=0;i<120;i++){const x=20+(i%20)*16,y=160+Math.floor(i/20)*16;people+=`<circle cx="${x}" cy="${y}" r="5" fill="${i%10<3?'#5fa8ff':'#2a3142'}" class="pp"/>`}
+FLOW({
+ title:'Wellbeing and AI use (2026-12)',height:460,
+ src:'원문: anthropic.com/research (2026-12-02) · 점구름은 모양만 보여 주는 그림(실제 응답 점 아님) · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-15-wellbeing-ai-use.md">노트</a>',
+ els:{
+  u1:{cls:'box a',w:166,html:'<h4>사용자 1</h4>하루 3시간<br><span id="k1" class="hl">일부러 골라서</span> 씀'},
+  u2:{cls:'box g',w:166,html:'<h4 style="color:var(--mute)">사용자 2</h4>하루 3시간<br><span id="k2" class="hl">습관처럼</span> 씀'},
+  q:{cls:'box p big',w:340,html:'쓰는 시간이 같다. 웰빙도 같을까?'},
+  sv:{cls:'box a',w:340,html:'<h4>3월: Claude 유료 사용자 약 2,000명 → 9월: 다시 답한 624명</h4>설문 + Claude가 진행한 인터뷰 + 실제 사용 기록'},
+  crowd:{svg:people},
+  two:{cls:'box g',w:340,html:'사람마다 숫자 두 개: <b style="color:var(--a)">AI를 어떻게·얼마나 쓰나</b> 와 <b style="color:var(--ans)">웰빙</b>(삶 만족 · 유능감 · <span id="k3" class="hl">자기 이해</span> · 인간관계)'},
+  c1:{svg:axes('사용량','웰빙')+cloud(0.03,'#8d97ab')},
+  c1t:{cls:'big',html:'<span style="color:var(--mute)">평평하다 → 거의 관계없음</span>'},
+  c2:{svg:axes('일부러 골라 쓰는 정도','자기 이해')+cloud(0.36,'#ff5d8f')},
+  c2t:{cls:'big',html:'<span style="color:var(--ans)">같이 오른다 (상관 0.36)</span>'},
+  why:{cls:'box p',w:340,html:'<h4>그런데 무엇이 원인?</h4><span id="w1" class="hl">골라 쓰기 → 웰빙↑</span> ? &nbsp; <span id="w2" class="hl">웰빙↑ → 골라 쓰기</span> ?<br><span id="w3" class="hl">원래 성실한 성격 → 둘 다</span> ? &nbsp; 실험이 아니라 못 가린다'},
+  aha:{cls:'box p big',w:340,html:'얼마나 쓰느냐보다 어떻게 쓰느냐가<br>웰빙과 같이 간다 (원인은 모름)'}
+ },
+ scenes:[
+  {cap:'AI를 같은 시간 써도 쓰는 방식은 다를 수 있다. 시간만 봐서는 모른다',dur:4600,set:{show:{u1:[10,40],u2:[184,40]}},then:[[1000,{hl:['k1','k2']}],[1800,{show:{q:[10,140]}}]]},
+  {cap:'그래서 사용자 약 2,000명에게 묻고, 반년 뒤 다시 물었다',dur:4400,set:{show:{sv:[10,40],crowd:[0,0]}}},
+  {cap:'사람마다 "어떻게 쓰나"와 "웰빙"을 재서 나란히 놓았다',dur:4200,set:{show:{sv:[10,40],two:[10,110]}}},
+  {cap:'① 사용량과 웰빙: 점들이 평평하다. 거의 관계없다',dur:4600,set:{show:{sv:[10,40,0],two:[10,40],c1:[0,0]}},then:[[1400,{show:{c1t:[100,140]}}]]},
+  {cap:'② 일부러 골라 쓰는 정도와 자기 이해: 같이 오른다',dur:4800,set:{show:{two:[10,40],c2:[0,0]},hl:['k3']},then:[[1400,{show:{c2t:[110,140]}}]]},
+  {cap:'하지만 설문을 나란히 놓았을 뿐이라, 어느 쪽이 원인인지는 모른다',dur:5000,set:{show:{c2:[0,0],c2t:[110,140],why:[10,20]}},then:[[800,{hl:['w1']}],[1500,{hl:['w2']}],[2200,{pk:['w3']}]]},
+  {cap:'아, 이거구나: 시간이 아니라 쓰는 방식이 웰빙과 같이 움직였다. 다만 원인은 아니다',dur:5600,set:{show:{c1:[0,0,.25],c2:[0,0]}},then:[[700,{show:{aha:[10,30]}}]]}
+ ]});
+</script></body></html>

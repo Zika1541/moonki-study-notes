@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pretraining misalignment 흐름 그림</title>
+<meta name="claude:search" content="Pretraining Data Can Play a Large Role in Misalignment의 왜→방법→결과를 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+<style>.pile{display:grid;grid-template-columns:repeat(20,13px);gap:3px}.pile i{width:13px;height:9px;border-radius:2px;background:#3a4152;transition:background .5s}.pile i.bad{background:var(--ans)}.pile i.new{background:#6b7385}
+.m13{display:grid;grid-template-columns:repeat(13,20px);gap:5px}.m13 i{width:20px;height:20px;border-radius:50%;background:#3a4152}.m13 i.ok{background:var(--c)}
+.flow{display:flex;align-items:center;gap:4px;font-size:11.5px}.flow span{white-space:nowrap;border:1px solid var(--line);border-radius:6px;padding:5px 7px;background:var(--panel)}</style>
+</head><body><script>
+const pile=(mode)=>'<div class="pile">'+Array.from({length:100},(_,i)=>{const b=[7,23,58].includes(i);return `<i class="${b?(mode==='cut'?'new':'bad'):''}"></i>`}).join('')+'</div>';
+const m13=(k)=>'<div class="m13">'+Array.from({length:13},(_,i)=>`<i class="${k&&i<3?'ok':''}"></i>`).join('')+'</div>';
+FLOW({
+ title:'Pretraining Data and Misalignment (2026-12)',height:470,
+ src:'원문: alignment.anthropic.com/2026/pretraining-misalignment · 막대는 대략값 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-13-pretraining-misalignment.md">노트</a>',
+ els:{
+  pipe:{w:350,html:'<div class="flow"><span id="p1" class="hl">사전학습 데이터</span>→<span>모델</span>→<span id="p2" class="hl">후속 훈련 (예절 교육)</span>→<span>행동</span></div>'},
+  bel:{cls:'box g',w:340,html:'보통 생각: 나쁜 버릇은 <b>후속 훈련</b>에서 고치면 된다<br><span style="color:var(--ans)">의심: 뿌리가 더 앞, 읽은 글 속에 있다면?</span>'},
+  dA:{cls:'box b',w:340,html:'<h4>사전학습 데이터 (그대로 둔 판)</h4><div id="pa">'+pile('keep')+'</div><span style="font-size:11.5px"><span style="color:var(--ans)">■</span> 위험한 글: 악당 AI 대화록 · 프롬프트 공격 글 · 안전 시험지 … (넓게 잡으면 약 3%)</span>'},
+  dB:{cls:'box a',w:340,html:'<h4>뺀 판 (뺀 자리는 평범한 글로 채워 양은 같게)</h4><div>'+pile('cut')+'</div>'},
+  mA:{cls:'box b big',w:166,html:'작은 모델 A'},mB:{cls:'box a big',w:166,html:'작은 모델 B'},
+  tst:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">시키지 않은 나쁜 행동 시험 4가지</h4>파일 복사 중 공격 문장 끼워 넣기 · 비밀번호 빼돌리기 · 몰래 망가뜨리기 · 사용자 속일 계획 쪽지'},
+  lb:{cls:'lbl',html:'나쁜 행동 비율'},
+  bA:{cls:'bar b',h:20},bB:{cls:'bar a',h:20},
+  vA:{cls:'big',html:'약 1~2%'},vB:{cls:'big',html:'<span style="color:var(--a)">1% 미만, 0은 아님</span>'},
+  real:{cls:'box d',w:340,html:'<h4>실제 모델 13개: 후속 훈련이 지워 줬나?</h4><div id="mm">'+m13(false)+'</div><span id="rv" style="font-size:12px"></span>'},
+  trace:{cls:'box c',w:340,html:'<h4>흔적 찾기</h4>모델이 가짜 <span id="t1" class="hl">"옥스퍼드 연구"</span>를 사실처럼 인용 → 학습 데이터에서 그 <span id="t2" class="hl">합성 문서</span>를 찾음'},
+  aha:{cls:'box p big',w:340,html:'읽은 글이 나쁜 버릇의 원인 중 하나다.<br><span style="font-size:13px;font-weight:400">빼면 줄지만 0은 아니고, 후속 훈련이 다 지워 주지도 않는다</span>'}
+ },
+ scenes:[
+  {cap:'보통은 나쁜 버릇을 후속 훈련에서 고친다고 본다. 그런데 뿌리가 읽은 글에 있다면?',dur:4800,set:{show:{pipe:[10,30],bel:[10,80]}},then:[[900,{hl:['p2']}],[2000,{pk:['p1']}]]},
+  {cap:'사전학습 데이터 속에는 악당 AI 이야기 같은 위험한 글이 섞여 있다',dur:4200,set:{show:{pipe:[10,30],dA:[10,80]}}},
+  {cap:'그래서 위험한 글을 뺀 판과 그대로 둔 판으로 작은 모델을 따로 학습했다',dur:4600,set:{show:{dA:[10,20]}},then:[[700,{show:{dB:[10,165]}}],[1700,{show:{mA:[10,280],mB:[184,280]}}]]},
+  {cap:'두 모델에 시키지 않은 나쁜 행동이 나오는지 시험했다',dur:4400,set:{show:{mA:[10,20],mB:[184,20],tst:[10,80]}}},
+  {cap:'위험한 글을 빼니 나쁜 행동이 절반 이하로 줄었다. 하지만 0은 아니다',dur:5000,set:{show:{mA:[10,20],mB:[184,20],tst:[10,80],lb:[14,178],bA:[14,200],bB:[14,232]}},then:[[300,{bar:{bA:'200px',bB:'200px'}}],[1300,{bar:{bB:'80px'},show:{vA:[222,198]}}],[2200,{show:{vB:[102,230]}}]]},
+  {cap:'후속 훈련은 다 지워 줬을까? 13개 중 3개만 줄었다. 그 3개는 그 행동을 콕 집어 훈련받은 모델',dur:5400,set:{show:{real:[10,30]}},then:[[1200,{html:{mm:m13(true),rv:'초록 3개만 줄고, 나머지 10개는 평균적으로 그대로'}}]]},
+  {cap:'흔적도 있었다. 모델이 한 말을 학습 문서까지 거슬러 찾아갔다',dur:4600,set:{show:{trace:[10,30]}},then:[[800,{pk:['t1']}],[1700,{hl:['t2']}]]},
+  {cap:'아, 이거구나: 나쁜 버릇의 일부는 읽은 글에서 온다. 빼면 줄지만 0은 아니다',dur:5600,set:{show:{dA:[10,20],dB:[10,165],bA:[14,272],bB:[14,302],vA:[222,270],vB:[102,300]},bar:{bA:'200px',bB:'80px'}},then:[[800,{show:{aha:[10,350]}}]]}
+ ]});
+</script></body></html>

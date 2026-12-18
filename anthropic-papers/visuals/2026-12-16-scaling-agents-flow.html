@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scaling agents 흐름 그림</title>
+<meta name="claude:search" content="Evidence from scaling agents at Anthropic의 왜→방법→결과를 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+<style>.ds{display:flex;flex-wrap:wrap;gap:2px;width:200px}.ds i{width:5px;height:5px;border-radius:50%;background:var(--c)}.row{font-size:12px;color:var(--mute)}.v{font-size:13px;font-weight:900}</style>
+</head><body><script>
+const dots=n=>'<div class="ds">'+'<i></i>'.repeat(n)+'</div>';
+const grid=(busy)=>'<div style="display:grid;grid-template-columns:repeat(3,22px);gap:4px">'+Array.from({length:9},(_,i)=>`<span style="height:22px;border:1px solid var(--line);border-radius:3px;display:flex;align-items:center;justify-content:center">${busy||i===4?'<i style="width:8px;height:8px;border-radius:50%;background:var(--c);display:block"></i>':''}</span>`).join('')+'</div>';
+const queue='<div style="display:flex;gap:4px;align-items:center;margin-top:4px">'+'<i style="width:8px;height:8px;border-radius:50%;background:var(--mute);display:block"></i>'.repeat(7)+'<span style="font-size:11px;color:var(--mute)"> 줄 서서 기다림</span></div>';
+FLOW({
+ title:'Scaling agents at Anthropic (2026-12)',height:500,
+ src:'원문: anthropic.com/institute (2026-12-15) · 30명 막대는 계수로 어림한 값 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-16-scaling-agents.md">노트</a>',
+ els:{
+  log:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">Anthropic 안 사용 기록 (3월 → 10월)</h4><span id="h1" class="hl">모델</span> 좋아짐 · <span id="h2" class="hl">소프트웨어</span> 바뀜 · <span id="h3" class="hl">에이전트 팀</span> 커짐<br>→ 일이 빨라짐. <b>무엇 때문?</b>'},
+  task:{cls:'box a',w:340,html:'<h4>같은 과제 (예: 수학 증명 · 머신러닝 · 최적화)</h4>총 에이전트 시간은 세 팀 모두 똑같이'},
+  n10:{cls:'row',html:'10명 × 180시간'},d10:{html:dots(10)},
+  n30:{cls:'row',html:'30명 × 60시간'},d30:{html:dots(30)},
+  n100:{cls:'row',html:'100명 × 18시간'},d100:{html:dots(100)},
+  rl:{cls:'row',html:'최종 점수의 절반에 닿기까지 걸린 시간'},
+  r10:{cls:'bar g',h:16},r30:{cls:'bar g',h:16},r100:{cls:'bar c',h:16},
+  rv:{cls:'v',html:'100명이 약 4배 빠름'},
+  lam:{svg:'<line x1="30" y1="300" x2="330" y2="300" stroke="#8d97ab" stroke-width="2"/><text x="30" y="322" font-size="12" fill="#8d97ab" text-anchor="middle">0</text><text x="330" y="322" font-size="12" fill="#8d97ab" text-anchor="middle">1</text><text x="30" y="340" font-size="11" fill="#8d97ab">사람을 늘려도 그대로</text><text x="330" y="340" font-size="11" fill="#8d97ab" text-anchor="end">두 배 인원 = 두 배 속도</text><text x="180" y="282" font-size="12" fill="#e9edf5" text-anchor="middle">팀 규모 계수</text>'},
+  rng:{svg:'<rect x="144" y="292" width="159" height="16" rx="4" fill="#ff5d8f"/><text x="223" y="365" font-size="13" font-weight="900" fill="#ff5d8f" text-anchor="middle">14개 과제: 0.38 ~ 0.91</text><circle cx="120" cy="300" r="5" fill="#c792ff"/><text x="120" y="385" font-size="11" fill="#c792ff" text-anchor="middle">항체 ≈0.3</text><circle cx="210" cy="300" r="5" fill="#c792ff"/><text x="210" y="400" font-size="11" fill="#c792ff" text-anchor="middle">현미경 ≈0.6</text><circle cx="327" cy="300" r="5" fill="#c792ff"/><text x="318" y="385" font-size="11" fill="#c792ff" text-anchor="middle">열린 연구 ≈1</text>'},
+  sp:{cls:'box c',w:166,html:'<h4>잘 쪼개지는 일</h4>'+grid(true)+'<span style="font-size:11px">모두 동시에 일함 → 계수 높음</span>'},
+  bn:{cls:'box p',w:166,html:'<h4>한 곳이 막히는 일</h4>'+grid(false)+queue+'<span style="font-size:11px">예: 현미경 1대</span>'},
+  aha:{cls:'box p big',w:340,html:'팀을 키우면 빨라진다.<br>얼마나 빨라질지는 일이 잘 쪼개지느냐에 달렸다'}
+ },
+ scenes:[
+  {cap:'사내 기록만 보면 모델·소프트웨어·팀 크기가 한꺼번에 바뀌어서, 팀 덕분인지 알 수 없다',dur:4600,set:{show:{log:[10,20]}},then:[[900,{hl:['h1']}],[1500,{hl:['h2']}],[2100,{pk:['h3']}]]},
+  {cap:'그래서 같은 과제에 총 시간은 똑같이 주고, 팀 크기만 10·30·100명으로 바꿨다',dur:4600,set:{show:{log:[10,20,0],task:[10,20]}},then:[[600,{show:{n10:[14,96],d10:[130,100]}}],[1300,{show:{n30:[14,126],d30:[130,128]}}],[2000,{show:{n100:[14,160],d100:[130,158]}}]]},
+  {cap:'점수가 오르는 속도를 비교하니 큰 팀이 먼저 도착했다',dur:4800,set:{show:{task:[10,20],n10:[14,96],d10:[130,100],n30:[14,126],d30:[130,128],n100:[14,160],d100:[130,158],rl:[14,206],r10:[14,226],r30:[14,248],r100:[14,270]}},
+   then:[[300,{bar:{r100:'60px',r30:'60px',r10:'60px'}}],[1200,{bar:{r30:'126px',r10:'126px'}}],[2100,{bar:{r10:'250px'}}],[2900,{show:{rv:[84,267]}}]]},
+  {cap:'얼마나 빨라지는지를 숫자 하나로: 팀 규모 계수',dur:4400,set:{show:{task:[10,20],rl:[14,206],r10:[14,226],r30:[14,248],r100:[14,270],rv:[84,267],lam:[0,60]},bar:{r10:'250px',r30:'126px',r100:'60px'}}},
+  {cap:'과제마다 계수가 달랐다. 14개 과제에서 0.38부터 0.91까지',dur:5000,set:{show:{task:[10,20],lam:[0,0]}},then:[[600,{show:{rng:[0,0]}}]]},
+  {cap:'왜 다를까: 일을 서로 안 기다리는 조각으로 나눌 수 있느냐가 갈랐다',dur:4800,set:{show:{task:[10,20],lam:[0,-180],rng:[0,-180]}},then:[[500,{show:{sp:[10,258],bn:[184,258]}}]]},
+  {cap:'아, 이거구나: 에이전트를 늘리면 빨라지지만, 그 정도는 일의 모양이 정한다',dur:5600,set:{show:{task:[10,20],lam:[0,-180],rng:[0,-180],sp:[10,258],bn:[184,258]}},then:[[800,{show:{aha:[10,432]}}]]}
+ ]});
+</script></body></html>
