@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Conjectures 흐름 그림</title>
+<meta name="claude:search" content="Introducing Claude Conjectures의 왜→방법→결과를 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+<style>.ds{display:flex;flex-wrap:wrap;gap:2px}.ds i{width:5px;height:5px;border-radius:50%;background:var(--mute);display:block}.ds i.k{background:var(--ans)}.ds i.q{background:transparent;border:1px solid var(--mute)}.cnt{font-size:20px;font-weight:900}.row{font-size:12px;color:var(--mute)}.tag{display:inline-block;font-size:11px;font-weight:900;padding:1px 6px;border-radius:4px;margin-right:4px}</style>
+</head><body><script>
+const dots=(n,cls)=>'<div class="ds">'+Array.from({length:n},(_,i)=>`<i class="${i===Math.floor(n/2)?'k':(cls||'')}"></i>`).join('')+'</div>';
+const card=t=>'<h4 style="color:var(--ans)">후보 하나 (실제 목록의 예: FRIDGE)</h4>"이 DNA 근처에 처음 보는, <b>DNA를 자르는 효소 무리</b>가 있다"'+(t||'');
+FLOW({
+ title:'Introducing Claude Conjectures (2026-12)',height:480,
+ src:'원문: anthropic.com/conjectures (2026-12-17, 발표 글만 읽음) · 점 개수는 실제 개수가 아니라 크기 차이만 나타냄 · FRIDGE가 단계마다 어떻게 통과했는지는 글에 없음 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-18-claude-conjectures.md">노트</a>',
+ els:{
+  data:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">공개 유전체·단백질 데이터</h4>'+'<div class="ds">'+'<i></i>'.repeat(420)+'</div>'},
+  ppl:{cls:'box b',w:340,html:'<h4>사람 과학자</h4>평생 봐도 이 중 <b>아주 일부</b>만 들여다볼 수 있다 → 이상한 것이 묻혀 있다'},
+  ag:{cls:'box a',w:340,html:'<h4>Claude 에이전트 수천 개 · 두 달</h4>지시는 하나: "새롭거나 이상한 것을 찾아라"'},
+  n1:{cls:'cnt',html:'후보 <span style="color:var(--a)">수만</span> 개'},
+  d1:{w:340,html:dots(300)},
+  cd:{cls:'box',w:340,html:card()},
+  f1:{cls:'box d',w:340,html:'<h4>2 다른 에이전트들이 거름</h4><span id="q1" class="hl">이미 알려진 것 아냐?</span> · <span id="q2" class="hl">다시 돌려도 나와?</span> · <span id="q3" class="hl">사실이면 중요해?</span>'},
+  f2:{cls:'box b',w:340,html:'<h4>3 Anthropic 과학자가 다듬음</h4>게시판에서 질문하고 반박하고 추가 분석을 시킴'},
+  n2:{cls:'cnt',html:'공개 목록 <span style="color:var(--d)">수백</span> 개 = "추측"'},
+  d2:{w:340,html:dots(60)},
+  f3:{cls:'box c',w:340,html:'<h4>4 실험실에서 일부를 시험</h4>'},
+  n3:{cls:'cnt',html:'예비 증거 <span style="color:var(--c)">4</span>개'},
+  d3:{w:340,html:'<div class="ds"><i class="k"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i><i style="background:var(--c)"></i></div>'},
+  rest:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">나머지 수백 개</h4>'+dots(56,'q').replace('class="k"','class="q"')+'<span style="font-size:12px">틀린 게 아니라 <b>아직 시험 안 한 것</b> → 지원금으로 바깥 과학자에게 시험을 맡김</span>'},
+  aha:{cls:'box p big',w:340,html:'AI가 발견을 해낸 게 아니다.<br><b>시험해 볼 후보</b>를 대량으로 만들었다.<br>수만 → 수백 → 4'}
+ },
+ scenes:[
+  {cap:'공개 데이터는 산더미인데, 사람은 그중 아주 일부만 볼 수 있다',dur:4400,set:{show:{data:[10,20]}},then:[[1200,{show:{ppl:[10,250]}}]]},
+  {cap:'그래서 에이전트 수천 개에게 "이상한 것을 찾아라"만 주고 풀어 놓았다',dur:4400,set:{show:{data:[10,20,.35],ag:[10,250]}}},
+  {cap:'1 찾기: 후보가 수만 개 쏟아졌다. 그중 하나를 따라가 보자',dur:5000,set:{show:{ag:[10,10],n1:[14,86]}},then:[[400,{show:{d1:[14,122]}}],[1800,{show:{cd:[10,330]}}]]},
+  {cap:'2 AI끼리 거르기: 이미 알려졌나, 다시 나오나, 중요한가',dur:5000,set:{show:{f1:[10,10],n1:[14,86,.35],d1:[14,122,.35],cd:[10,330]}},then:[[700,{hl:['q1']}],[1400,{hl:['q2']}],[2100,{hl:['q3']}]]},
+  {cap:'3 과학자가 다듬어, 수백 개가 "추측" 목록에 올랐다. 우리 후보도 남았다',dur:5000,set:{show:{f2:[10,10],cd:[10,330]}},then:[[600,{show:{n2:[14,96],d2:[14,132]}}],[1500,{html:{cd:card('<br><span class="tag" style="background:var(--d);color:#000">추측</span><span style="font-size:12px">증거는 있지만 실험 전</span>')}}]]},
+  {cap:'4 실험: 시험한 것 중 4개에서 첫 증거가 나왔다. 우리 후보 FRIDGE가 그중 하나',dur:5200,set:{show:{f3:[10,10],n2:[14,96,.35],d2:[14,132,.35],cd:[10,330]},html:{cd:card('<br><span class="tag" style="background:var(--d);color:#000">추측</span>')}},then:[[700,{show:{n3:[14,196],d3:[14,232]}}],[1700,{html:{cd:card('<br><span class="tag" style="background:var(--d);color:#000">추측</span><span class="tag" style="background:var(--c);color:#000">예비 증거</span><span style="font-size:12px">첫 실험에서 맞는 방향, 아직 확정 아님</span>')}}]]},
+  {cap:'그럼 나머지 수백 개는? 틀린 게 아니라 아직 모른다',dur:4800,set:{show:{n3:[14,10],d3:[14,46],rest:[10,80]}}},
+  {cap:'아, 이거구나: AI는 발견이 아니라 시험해 볼 후보를 대량으로 만들었다',dur:5600,set:{show:{n1:[14,20],n2:[14,60],n3:[14,100],rest:[10,150,.5]}},then:[[800,{show:{aha:[10,340]}}]]}
+ ]});
+</script></body></html>
