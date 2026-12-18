@@ -18,13 +18,13 @@
 | `채점-믿을-수-있나` | 점수·채점자·지표가 진짜 실력을 재나 | 12-08 Pacing the frontier(loss는 RL 실력을 못 봄) · 12-10 AIM-SciQA(채점 모델이 시험도 봄) · 12-11 Jamendo-MT-QA(메모가 틀리면 맞는 답이 오답) · 12-13 Read-Grep-Synthesize(AI 심사관 하나) · 12-15 차트 vs 지식(맞혀도 읽었는지 알았는지 모름) · 12-16 Scaling agents(메시지·코드 양은 생산성을 과대평가) |
 | `조건이-바뀌면` | 한 조건에서 잘하는 것이 다른 조건으로 옮겨 가나 | 12-11 Jamendo-MT-QA(고르기 O, 설명하기 X) · 12-12 Multi-agent governance(혼자 멀쩡, 모이면 실패) · 12-14 HHH Robots(글로는 착함, 로봇으로는 실패) · 12-15 차트 vs 지식(숫자를 바꾸면 점수가 떨어짐, 지시로 옮겨지나) · 12-16 Scaling agents(팀을 키운 효과가 과제마다 0.38~0.91) |
 | `지식-잇기` | 흩어진 것을 점과 선으로 이으면 무엇이 보이나 | 12-10 AIM-SciQA(두 논문 엮기) · 12-12 공출현 네트워크 · 12-13 Read-Grep-Synthesize(다른 분야 기법 잇기) · 12-14 PubMed KG 2.0 |
-| `추정·후보` | "찾았다"가 확정인가, 후보·추정·시나리오인가 | 12-10 Dwarf planet(후보 천체) · 12-11 Acceleration(시나리오 비율 ≠ 확률) · 12-14 PubMed KG 2.0(저자 = 발명자 연결은 추정) · 12-17 Undercurrents(AI 몫은 연 0.3~1%p 범위 추정) |
+| `추정·후보` | "찾았다"가 확정인가, 후보·추정·시나리오인가 | 12-10 Dwarf planet(후보 천체) · 12-11 Acceleration(시나리오 비율 ≠ 확률) · 12-14 PubMed KG 2.0(저자 = 발명자 연결은 추정) · 12-17 Undercurrents(AI 몫은 연 0.3~1%p 범위 추정) · 12-18 Claude Conjectures(수만 → 수백 추측 → 4개만 예비 증거) |
 
 ## 주제 태그
 
 | 태그 | 논문 |
 |---|---|
-| `AI가-연구를-돕나` | 12-09 Coding agents · 12-10 Dwarf planet · 12-11 Acceleration · 12-13 Read-Grep-Synthesize · 12-16 Scaling agents |
+| `AI가-연구를-돕나` | 12-09 Coding agents · 12-10 Dwarf planet · 12-11 Acceleration · 12-13 Read-Grep-Synthesize · 12-16 Scaling agents · 12-18 Claude Conjectures |
 | `AI-정렬·안전` | 12-08 Pacing the frontier · 12-12 Multi-agent governance · 12-13 Pretraining misalignment · 12-14 HHH Robots |
 | `AI와-사회` | 12-09 Coding agents · 12-11 Acceleration · 12-12 Multi-agent governance · 12-15 Wellbeing · 12-17 Undercurrents |
 
@@ -56,6 +56,7 @@
 | 12-15 | 오후 | [차트 vs 지식 (Visual and Factual Correctness)](../lab-papers/snu-jinwook-seo/2026-12-15-visual-factual-correctness.md) | 시험지-만들기 · 채점-믿을-수-있나 · 조건이-바뀌면 | @서진욱-연구실 |
 | 12-16 | 오전 | [Scaling agents](../anthropic-papers/2026-12-16-scaling-agents.md) | 인과-상관 · 채점-믿을-수-있나 · 조건이-바뀌면 | AI가-연구를-돕나 |
 | 12-17 | 오전 | [Economic Index: Undercurrents](../anthropic-papers/2026-12-17-economic-index-undercurrents.md) | 인과-상관 · 추정·후보 | AI와-사회 |
+| 12-18 | 오전 | [Claude Conjectures](../anthropic-papers/2026-12-18-claude-conjectures.md) | 추정·후보 | AI가-연구를-돕나 |
 
 ## 지도를 그리는 규칙 (스터디가 따름)
 1. 오늘 논문에 태그를 붙인다(위 표에서 고르고, 맞는 게 없으면 새로 만들되 두 편 이상일 때만).
