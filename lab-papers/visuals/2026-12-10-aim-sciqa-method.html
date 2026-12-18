@@ -1,213 +1,99 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIM-SciQA 시험지 출제기 직접 돌려 보기</title>
-<meta name="claude:search" content="AIM-SciQA 논문의 방법을 왜(실패 장면)·어떻게(단계 직접 돌리기)·결과 세 칸으로 직접 조작해 보는 페이지. 방법 시각화 시험판.">
+<title>AIM-SciQA 방법 움직이는 그림</title>
+<meta name="claude:search" content="AIM-SciQA 논문의 방법(부품 문제 만들기 → 근거 확인 → 짝짓기 → 조립 → 검사 → 결과)을 글 없이 움직이는 그림으로 보여 주는 페이지.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#777,#999);--line:light-dark(#ddd,#333);--soft:light-dark(#f4f4f4,#1b1b1b)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
-main{max-width:680px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:26px;line-height:1.25;margin:0 0 6px}
-.sub{color:var(--mute);font-size:14px;margin:0 0 10px}
-section{border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
-.kicker{color:var(--mute);font-size:13px;margin:0}
-h2{font-size:21px;margin:0 0 8px;line-height:1.3}
-h3{font-size:17px;margin:0 0 6px}
-p{margin:0 0 10px}
-.row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
-button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
-button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.papers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.paper{border:1px solid var(--ink);padding:10px 12px;font-size:14px;transition:opacity .3s}
-.paper b{display:block;font-size:13px;color:var(--mute);font-weight:400}
-.paper.off{opacity:.15}
-.card{border:1px solid var(--line);padding:8px 12px;font-size:14px;margin:6px 0;transition:opacity .3s}
-.card .q{font-weight:700}
-.card.bad{opacity:.35;text-decoration:line-through}
-.mark{font-weight:700;border-bottom:2px solid var(--ink)}
-.out{font-size:18px;font-weight:700;margin:10px 0 4px;min-height:1.6em}
-.why{color:var(--mute);font-size:14px}
-.steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.steps button{min-width:44px}
-.stage{min-height:300px}
-svg{display:block;width:100%;max-width:420px;margin:6px auto;height:auto}
-svg text{fill:var(--ink);font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
-svg circle{fill:var(--bg);stroke:var(--ink)}
-svg line{stroke:var(--ink);stroke-width:2;transition:opacity .2s}
-svg line.junk{stroke-dasharray:5 4;stroke:var(--mute)}
-.sl{display:grid;grid-template-columns:auto 1fr 3em;gap:10px;align-items:center;font-size:14px}
-input[type=range]{width:100%;height:32px;accent-color:currentColor}
-.bars{margin:12px 0}
-.bar{display:grid;grid-template-columns:6.5em 1fr 4.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.bar i{display:block;height:14px;background:var(--ink);transition:width .5s}
-.bar i.h{background:var(--mute)}
-.note{color:var(--mute);font-size:13px;margin-top:30px}
-.recall{border:1px solid var(--line);padding:12px 14px;margin-top:14px}
-.recall p{margin:4px 0}
-@media(max-width:480px){.papers{grid-template-columns:1fr}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#999,#777);--line:light-dark(#ddd,#333)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 14px 40px}
+svg{display:block;width:100%;height:auto}
+svg .g{transition:transform .9s ease,opacity .7s ease}
+svg rect,svg path{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+svg .dot{fill:var(--ink);stroke:none}
+svg .bar{fill:var(--ink);stroke:none;transition:transform 1s ease;transform-box:fill-box;transform-origin:bottom}
+svg .barh{fill:var(--mute)}
+svg line{stroke:var(--ink);stroke-width:2;transition:opacity .6s}
+svg text{fill:var(--ink);font-family:inherit}
+svg .q{font-size:20px;font-weight:900}
+svg .cover{fill:var(--mute);stroke:none}
+.dash rect{stroke-dasharray:4 3}
+#cap{font-size:22px;font-weight:700;text-align:center;min-height:2.6em;margin:6px 0 0;line-height:1.3}
+.ctl{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-size:18px;min-width:48px;min-height:48px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dots{display:flex;gap:5px}.dots i{width:14px;height:4px;background:var(--line)}.dots i.on{background:var(--ink)}
+.src{color:var(--mute);font-size:12px;text-align:center;margin-top:24px}
 </style></head><body><main>
-<h1>시험지 출제기를 직접 돌려 보기</h1>
-<p class="sub">AIM-SciQA (연세대 송민 교수 연구실, LREC 2026) · 방법 시각화 시험판. 그림 속 논문·약·단백질은 이해를 돕기 위해 지어낸 예시입니다.</p>
-<p>세 칸을 위에서부터 직접 눌러 보세요. ① 왜 필요한지 → ② 어떻게 만드는지 → ③ 만든 시험지로 쳐 보니 어땠는지.</p>
-
-<!-- ① 왜 -->
-<section aria-labelledby="h1x">
-<p class="kicker">① 왜 · 이게 없으면 생기는 문제</p>
-<h2 id="h1x">한 편만 읽어도 풀리는 문제로는 "엮어 읽기"를 못 잰다</h2>
-<div class="papers">
-  <div class="paper" id="pA"><b>논문 A</b>약물 X는 단백질 P를 억제했다.</div>
-  <div class="paper" id="pB"><b>논문 B</b>단백질 P가 줄자 염증 Y가 줄었다.</div>
+<svg viewBox="0 0 360 300" role="img" aria-label="논문 두 편에서 문제를 만들고 이어 붙이는 과정 애니메이션">
+  <line id="link" x1="112" y1="75" x2="248" y2="75" style="stroke-width:4"/>
+  <line id="lqa" x1="70" y1="132" x2="165" y2="188"/>
+  <line id="lqb" x1="290" y1="132" x2="195" y2="188"/>
+  <g id="A" class="g"><rect x="30" y="30" width="80" height="100"/><path d="M42 52h56M42 64h56M42 76h40M42 88h56M42 100h48" style="stroke:var(--mute)"/><text x="70" y="22" text-anchor="middle" style="font-size:20px;font-weight:900">A</text></g>
+  <g id="B" class="g"><rect x="250" y="30" width="80" height="100"/><path d="M262 52h56M262 64h56M262 76h40M262 88h56M262 100h48" style="stroke:var(--mute)"/><text x="290" y="22" text-anchor="middle" style="font-size:20px;font-weight:900">B</text></g>
+  <rect id="cov" class="g cover" x="26" y="26" width="88" height="108"/>
+  <g id="Q" class="g"><rect x="150" y="188" width="60" height="34" rx="4"/><text x="180" y="212" text-anchor="middle" class="q">?</text></g>
+  <g id="a1" class="g"><rect x="0" y="0" width="26" height="18" rx="3"/><circle class="dot" cx="20" cy="9" r="4"/></g>
+  <g id="a2" class="g"><rect x="0" y="0" width="26" height="18" rx="3"/></g>
+  <g id="a3" class="g dash"><rect x="0" y="0" width="26" height="18" rx="3"/><text x="13" y="14" text-anchor="middle" style="font-size:12px;font-weight:900">✕</text></g>
+  <g id="b1" class="g"><rect x="0" y="0" width="26" height="18" rx="3"/><circle class="dot" cx="6" cy="9" r="4"/></g>
+  <g id="b2" class="g"><rect x="0" y="0" width="26" height="18" rx="3"/></g>
+  <g id="b3" class="g"><rect x="0" y="0" width="26" height="18" rx="3"/></g>
+  <g id="M" class="g"><rect x="140" y="186" width="80" height="30" rx="4" style="stroke-width:3"/><circle class="dot" cx="180" cy="201" r="6"/><path d="M152 201h18M190 201h18"/></g>
+  <g id="M2" class="g dash"><rect x="140" y="236" width="80" height="30" rx="4"/><path d="M152 251h56" style="stroke:var(--mute)"/></g>
+  <g id="R" class="g">
+    <rect class="bar barh" id="bh" x="50" y="75" width="60" height="195"/>
+    <rect class="bar" id="b_o" x="150" y="90" width="60" height="180"/>
+    <rect class="bar" id="b_r" x="250" y="115" width="60" height="155"/>
+    <line x1="30" y1="270" x2="330" y2="270" style="stroke:var(--mute)"/>
+    <text x="80" y="292" text-anchor="middle" style="font-size:14px">사람</text>
+    <text x="180" y="292" text-anchor="middle" style="font-size:14px">B 줌</text>
+    <text x="280" y="292" text-anchor="middle" style="font-size:14px">B 찾게 함</text>
+  </g>
+</svg>
+<p id="cap" aria-live="polite"></p>
+<div class="ctl">
+  <button id="prev" aria-label="이전">◀</button>
+  <button id="play" aria-label="일시정지">❚❚</button>
+  <button id="next" aria-label="다음">▶</button>
+  <div class="dots" id="dots"></div>
 </div>
-<p class="why">문제 고르기</p>
-<div class="row" id="qPick">
-  <button data-q="1" aria-pressed="true">예전 문제: 한 편짜리</button>
-  <button data-q="2" aria-pressed="false">새 문제: 두 편짜리</button>
-</div>
-<div class="card"><span class="q" id="qText"></span></div>
-<p class="why">AI에게 보여 줄 논문</p>
-<div class="row" id="show">
-  <button data-s="A" aria-pressed="true">A만</button>
-  <button data-s="AB" aria-pressed="false">A와 B 둘 다</button>
-</div>
-<p class="out" id="res1"></p>
-<p class="why" id="res1w"></p>
-</section>
-
-<!-- ② 어떻게 -->
-<section aria-labelledby="h2x">
-<p class="kicker">② 어떻게 · 다섯 단계를 직접 돌리기</p>
-<h2 id="h2x">쉬운 문제를 부품으로 만들고, 두 개를 이어 붙인다</h2>
-<div class="steps" id="steps"></div>
-<div class="stage" id="stage" aria-live="polite"></div>
-</section>
-
-<!-- ③ 결과 -->
-<section aria-labelledby="h3x">
-<p class="kicker">③ 결과 · 만든 시험지로 시험을 쳐 보니</p>
-<h2 id="h3x">B를 쥐여 주면 잘 푸는데, B를 스스로 찾게 하면 떨어진다</h2>
-<div class="row" id="mode">
-  <button data-m="o" aria-pressed="true">정답 논문 B를 쥐여 줌</button>
-  <button data-m="r" aria-pressed="false">검색해서 찾은 1등 논문을 줌</button>
-</div>
-<div class="bars">
-  <div class="bar"><span>사람 전문가</span><i class="h" style="width:97.5%"></i><span>약 0.98</span></div>
-  <div class="bar"><span>GPT-5</span><i id="gb" style="width:90%"></i><span id="gv">약 0.90</span></div>
-</div>
-<p id="res3"></p>
-</section>
-
-<div class="recall">
-<h3>며칠 뒤 떠올려 볼 질문</h3>
-<p>1. ①에서 "A만" 줬는데도 풀린 문제는 어느 쪽이었고, 그게 왜 문제였지?</p>
-<p>2. ②에서 두 부품을 이어 준 다리 단어는 뭐였지?</p>
-<p>3. ③에서 점수가 떨어진 건 "엮어 읽기"를 못 해서일까, "맞는 논문 찾기"를 못 해서일까?</p>
-</div>
-
-<p class="note">출처: Lee, Kim, Jeon, Koh, Song (2026). Automatic Inter-document Multi-hop Scientific QA Generation. LREC 2026. 점수는 논문 표의 대략값(GPT-5 Oracle 0.900 · Realistic 0.775, 사람 0.975). ②의 유사도 숫자와 선은 지어낸 예시. · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/yonsei-min-song/2026-12-10-aim-sciqa.md" style="color:inherit">노트로 돌아가기</a></p>
+<p class="src">AIM-SciQA · 연세대 송민 연구실 · LREC 2026 · 막대는 대략값(사람 0.98 · B 줌 0.90 · B 찾게 함 0.78) · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/yonsei-min-song/2026-12-10-aim-sciqa.md" style="color:inherit">노트</a></p>
 </main>
 <script>
-const $=s=>document.querySelector(s);
-function press(group,btn){group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
-
-/* ① */
-let q=1,s='A';
-function upd1(){
-  $('#qText').textContent=q===1?'Q. 약물 X가 억제한 단백질은?':'Q. 약물 X가 억제하는 단백질이 줄면, 어떤 염증이 줄어들까?';
-  $('#pB').classList.toggle('off',s==='A');
-  let r,w;
-  if(q===1&&s==='A'){r='풀림 (답: P)';w='A만 읽어도 답이 나온다. 이런 문제로는 두 논문을 잇는 능력을 잴 수 없다. 예전 과학 시험지는 대부분 이런 한 편짜리였다.'}
-  else if(q===1){r='풀림 (답: P)';w='B를 줘도 쓸 일이 없다. B는 시험에 아무 영향이 없다.'}
-  else if(s==='A'){r='못 풂';w='A에는 "P가 줄면 무슨 일이 생기는지"가 없다. B가 꼭 있어야 한다. 이런 두 편짜리 문제가 드물었고, 사람이 만들기엔 비싸다. 그래서 자동으로 만들겠다는 것이 이 논문이다.'}
-  else{r='풀림 (답: 염증 Y)';w='A에서 P를 찾고, B에서 P가 줄면 염증 Y가 준다는 걸 이어야 답이 나온다. 이게 "엮어 읽기"다.'}
-  $('#res1').textContent=r;$('#res1w').textContent=w;
+const $=i=>document.getElementById(i);
+const home={a1:[57,70],a2:[57,70],a3:[57,70],b1:[277,70],b2:[277,70],b3:[277,70]};
+const out={a1:[20,150],a2:[54,150],a3:[88,150],b1:[246,150],b2:[280,150],b3:[314,150]};
+const caps=['예전 시험: A만 읽어도 풀린다','필요한 시험: A와 B를 둘 다 읽어야 풀린다','① 논문마다 쉬운 문제를 잔뜩 만든다','② 근거가 원문에 없는 문제는 버린다','③ 닮은 논문끼리 짝짓는다','④ 같은 단어(●)로 두 문제를 잇는다','⑤ A를 가려도 풀리는 문제는 버린다','결과: B를 스스로 찾게 하면 점수가 떨어진다'];
+const ALL=['A','B','cov','Q','a1','a2','a3','b1','b2','b3','M','M2','R','link','lqa','lqb'];
+function set(id,{x=0,y=0,o=1}={}){const e=$(id);e.style.opacity=o;if(e.classList.contains('g'))e.style.transform=`translate(${x}px,${y}px)`}
+function part(id,where,o=1){const p=(where==='out'?out:home)[id];set(id,{x:p[0],y:p[1],o})}
+let cur=0,timer=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const later=(n,ms,f)=>setTimeout(()=>{if(cur===n)f()},ms);
+function scene(n){
+  ALL.forEach(i=>set(i,{o:0}));
+  ['a1','a2','a3','b1','b2','b3'].forEach(i=>part(i,'home',0));
+  ['bh','b_o','b_r'].forEach(i=>$(i).style.transform='scaleY(0)');
+  if(n<7){set('A');set('B')}
+  if(n===0){set('Q');set('lqa');set('B',{o:.15})}
+  if(n===1){set('Q');set('lqa');set('lqb')}
+  if(n>=2&&n<=5)['a1','a2','b1','b2','b3'].forEach(i=>part(i,'out'));
+  if(n===2)part('a3','out');
+  if(n===3){part('a3','out');later(3,900,()=>set('a3',{x:out.a3[0],y:out.a3[1]+100,o:0}))}
+  if(n>=4&&n<=6)set('link');
+  if(n===5){later(5,700,()=>{set('a1',{x:147,y:192});set('b1',{x:187,y:192})});
+    later(5,1700,()=>{set('a1',{x:147,y:192,o:0});set('b1',{x:187,y:192,o:0});set('M')});
+    set('M',{o:0})}
+  if(n===6){set('M');set('cov',{o:.9});set('M2');later(6,1000,()=>set('M2',{y:60,o:0}))}
+  if(n===7){set('R');later(7,150,()=>['bh','b_o','b_r'].forEach(i=>$(i).style.transform='scaleY(1)'))}
+  $('cap').textContent=caps[n];
+  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===n));
 }
-$('#qPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;q=+b.dataset.q;press($('#qPick'),b);upd1()};
-$('#show').onclick=e=>{const b=e.target.closest('button');if(!b)return;s=b.dataset.s;press($('#show'),b);upd1()};
-upd1();
-
-/* ② */
-const P={A:'약물 X는 단백질 P를 억제했다.',B:'단백질 P가 줄자 염증 Y가 줄었다.'};
-const steps=[
- {t:'1 부품 만들기',h:()=>`<h3>논문마다 쉬운 문제(부품)를 잔뜩 만든다</h3>
-  <p>작은 LLM이 논문의 섹션마다 (질문, 답, 근거 문장)을 만든다. 한 편 안에서 끝나는 쉬운 문제다.</p>
-  <div class="papers"><div class="paper"><b>논문 A</b>${P.A}</div><div class="paper"><b>논문 B</b>${P.B}</div></div>
-  <div class="card"><span class="q">부품 a.</span> 약물 X가 억제한 단백질은? → P</div>
-  <div class="card"><span class="q">부품 b.</span> P가 줄면 무엇이 줄었나? → 염증 Y</div>
-  <div class="card"><span class="q">부품 c.</span> 약물 X의 부작용은? → 두통 <span class="why">(근거: "약물 X는 두통을 일으켰다")</span></div>
-  <p class="why">부품 c가 수상하다. 다음 단계에서 확인한다.</p>`},
- {t:'2 근거 확인',h:()=>`<h3>근거 문장이 원문에 글자 그대로 있는 부품만 남긴다</h3>
-  <p>LLM은 근거를 지어낼 수 있다. 버튼을 눌러 원문에서 근거를 찾아보자.</p>
-  <div class="row"><button id="chk">원문에서 근거 찾기</button></div>
-  <div class="card" id="ca"><span class="q">부품 a.</span> 근거 "약물 X는 단백질 P를 억제했다."</div>
-  <div class="card" id="cb"><span class="q">부품 b.</span> 근거 "단백질 P가 줄자 염증 Y가 줄었다."</div>
-  <div class="card" id="cc"><span class="q">부품 c.</span> 근거 "약물 X는 두통을 일으켰다."</div>
-  <p class="out" id="chkR"></p>`,on:()=>{$('#chk').onclick=()=>{
-   ['ca','cb'].forEach(i=>$('#'+i).insertAdjacentHTML('beforeend',' <b>· 원문에 있음</b>'));
-   $('#cc').classList.add('bad');$('#cc').insertAdjacentHTML('beforeend',' · 원문에 없음');
-   $('#chkR').textContent='부품 c는 버린다. 남은 부품은 실제 논문에 붙어 있다는 보장이 생긴다.';$('#chk').disabled=true}}},
- {t:'3 짝짓기',h:()=>`<h3>어떤 두 논문을 이을까: 유사도 문턱을 직접 움직여 보기</h3>
-  <p>부품 질문끼리 얼마나 비슷한지(임베딩 유사도)를 재서, 문턱보다 높으면 두 논문을 짝으로 잇는다.</p>
-  <div class="row" id="pm"><button data-p="sim" aria-pressed="true">유사도로 잇기 (기본판)</button><button data-p="cite" aria-pressed="false">인용 표시로 잇기 (CIM판)</button></div>
-  <div class="sl" id="slw"><label for="tau">문턱</label><input type="range" id="tau" min="0.15" max="0.7" step="0.01" value="0.3"><output id="tv">0.30</output></div>
-  <svg id="net" viewBox="0 10 360 270" role="img" aria-label="논문 여섯 편과 그 사이에 그어진 짝 선"></svg>
-  <p class="out" id="netR"></p><p class="why" id="netW"></p>`,on:netInit},
- {t:'4 조립',h:()=>`<h3>짝지은 두 논문의 부품을 다리 단어로 이어 붙인다</h3>
-  <div class="card"><span class="q">부품 a (논문 A).</span> 약물 X가 억제한 단백질은? → <span id="m1">P</span></div>
-  <div class="card"><span class="q">부품 b (논문 B).</span> <span id="m2">P</span>가 줄면 무엇이 줄었나? → 염증 Y</div>
-  <div class="row"><button id="glue">이어 붙이기</button></div>
-  <div id="glueR"></div>`,on:()=>{$('#glue').onclick=()=>{
-   $('#m1').className='mark';$('#m2').className='mark';
-   $('#glueR').innerHTML=`<p>a의 답 P가 b의 질문에 다시 나온다. P가 <b>다리</b>다. 다리를 숨기면 두 편짜리 문제가 된다.</p>
-   <div class="card"><span class="q">조립된 문제.</span> 약물 X가 억제하는 단백질이 줄면, 어떤 염증이 줄어들까? → 염증 Y</div>
-   <p class="why">이 문제 안에는 "P를 다룬 논문 B를 찾아라"라는 검색 단계가 숨어 있다. ③의 결과가 여기서 갈린다.</p>`;$('#glue').disabled=true}}},
- {t:'5 검사',h:()=>`<h3>정말 두 편이 다 필요한지 검사하고, 아니면 버린다</h3>
-  <div class="card" id="k1"><span class="q">후보 1.</span> 약물 X가 억제하는 단백질이 줄면, 어떤 염증이 줄어들까?</div>
-  <div class="card" id="k2"><span class="q">후보 2.</span> 단백질 P가 줄면 염증 Y와 어떤 관계가 있나?</div>
-  <div class="row"><button id="hideA">논문 A를 가리고 풀어 보기</button></div>
-  <p class="out" id="kR"></p>`,on:()=>{$('#hideA').onclick=()=>{
-   $('#k1').insertAdjacentHTML('beforeend',' <b>· B만으론 못 풂 → 통과</b>');
-   $('#k2').classList.add('bad');$('#k2').insertAdjacentHTML('beforeend',' · B만 읽어도 풀림 → 탈락');
-   $('#kR').textContent='이렇게 걸러서 두 편짜리 문제 약 1만 3천 개가 남았다. 탈락한 것의 대부분이 이런 "두 편이 다 필요하지 않음"이었다.';$('#hideA').disabled=true}}}
-];
-let cur=0;
-const sb=$('#steps');
-steps.forEach((st,i)=>{const b=document.createElement('button');b.textContent=st.t;b.onclick=()=>go(i);sb.appendChild(b)});
-function go(i){cur=i;sb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- $('#stage').innerHTML=steps[i].h()+`<div class="row"><button id="nx">${i<steps.length-1?'다음 단계':'③ 결과 보러 가기'}</button></div>`;
- steps[i].on&&steps[i].on();
- $('#nx').onclick=()=>i<steps.length-1?go(i+1):$('#h3x').scrollIntoView({behavior:'smooth'});}
+caps.forEach(()=>$('dots').appendChild(document.createElement('i')));
+function go(n){cur=(n+caps.length)%caps.length;scene(cur);clearTimeout(timer);if(playing)timer=setTimeout(()=>go(cur+1),3600)}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚':'▶▶';$('play').setAttribute('aria-label',playing?'일시정지':'재생');go(cur)};
+if(!playing)$('play').textContent='▶▶';
 go(0);
-
-/* ② 3단계 그래프 (지어낸 예시) */
-function netInit(){
- const N={A:[90,50,'A 약물X–P'],B:[270,50,'B P–염증Y'],C:[320,160,'C 염증Y 측정'],D:[40,160,'D 약물X 합성'],E:[180,140,'E 단백질Q 구조'],F:[180,235,'F 수면과 식사']};
- // [a,b,유사도,두 편 문제가 실제로 되나,인용 있음]
- const Ed=[['A','B',.62,1,1],['B','C',.48,1,1],['A','D',.52,1,0],['A','E',.41,0,0],['E','B',.36,0,0],['D','E',.29,0,0],['C','F',.22,0,0],['E','F',.18,0,0]];
- let mode='sim';const svg=$('#net');
- function draw(){
-  const t=+$('#tau').value;$('#tv').textContent=t.toFixed(2);
-  let h='',n=0,g=0;
-  Ed.forEach(([a,b,sv,good,cite])=>{const on=mode==='sim'?sv>=t:cite;if(!on)return;n++;g+=good;
-   h+=`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" class="${good?'':'junk'}"/>`;
-   if(mode==='sim')h+=`<text x="${(N[a][0]+N[b][0])/2}" y="${(N[a][1]+N[b][1])/2-4}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${sv.toFixed(2)}</text>`});
-  for(const k in N){h+=`<circle cx="${N[k][0]}" cy="${N[k][1]}" r="7"/><text x="${N[k][0]}" y="${N[k][1]+(N[k][1]<100?-14:24)}" text-anchor="middle">${N[k][2]}</text>`}
-  svg.innerHTML=h;
-  $('#netR').textContent=`그은 선 ${n}개 · 쓸모 있는 선 ${g}개 · 헛선(점선) ${n-g}개`;
-  $('#netW').textContent=mode==='cite'?'인용은 저자가 직접 단 관계 표시라 헛선이 없다. 대신 선이 적다(논문에서도 CIM판은 74문제뿐).':
-   t<0.3?'문턱을 낮추면 선은 많아지지만 "단백질"이라는 단어만 겹치는 헛짝도 늘어난다. 헛짝은 5단계 검사에서 대부분 탈락한다.':
-   t>0.5?'문턱을 높이면 헛짝은 사라지지만 쓸 만한 짝(A–D)도 놓친다.':'논문 기본값은 0.3 근처. 많이 잇고, 헛짝은 뒤에서 거른다.';
- }
- $('#tau').oninput=draw;
- $('#pm').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.p;press($('#pm'),b);$('#slw').style.opacity=mode==='sim'?1:.3;$('#tau').disabled=mode!=='sim';draw()};
- draw();
-}
-
-/* ③ */
-$('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;press($('#mode'),b);const r=b.dataset.m==='r';
- $('#gb').style.width=r?'77.5%':'90%';$('#gv').textContent=r?'약 0.78':'약 0.90';
- $('#res3').textContent=r?'B를 스스로 찾아야 하면 점수가 뚝 떨어진다. 검색 1등이 진짜 B인 경우가 넷 중 하나 정도뿐이라, 틀린 논문을 받고 푸는 경우가 많다. 약점은 "엮어 읽기"보다 "맞는 논문 찾기"에 더 크다.':
- 'B를 쥐여 주면 사람에 꽤 가깝다. 이건 순수하게 "두 논문을 엮는 능력"만 잰 점수다.'};
-$('#res3').textContent='B를 쥐여 주면 사람에 꽤 가깝다. 이건 순수하게 "두 논문을 엮는 능력"만 잰 점수다.';
 </script>
 </body></html>
