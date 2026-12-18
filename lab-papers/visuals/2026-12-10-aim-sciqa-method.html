@@ -1,56 +1,79 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIM-SciQA 방법 움직이는 그림</title>
-<meta name="claude:search" content="AIM-SciQA 논문의 방법(부품 문제 만들기 → 근거 확인 → 짝짓기 → 조립 → 검사 → 결과)을 글 없이 움직이는 그림으로 보여 주는 페이지.">
+<title>AIM-SciQA 방법 흐름 그림</title>
+<meta name="claude:search" content="AIM-SciQA 논문의 왜→방법→결과를 저절로 흘러가는 그림으로 보여 주는 복습용 페이지. 진짜 문장판과 비유판(책·퍼즐)을 바꿔 볼 수 있다.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#999,#777);--line:light-dark(#ddd,#333)}
+:root{--bg:#0c0f16;--panel:#151a25;--line:#2a3142;--ink:#e9edf5;--mute:#8d97ab;--a:#5fa8ff;--b:#ffa24c;--br:#ffd84d;--ans:#ff5d8f;--ok:#5fe0a0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif}
-main{max-width:560px;margin:0 auto;padding:20px 14px 40px}
-svg{display:block;width:100%;height:auto}
-svg .g{transition:transform .9s ease,opacity .7s ease}
-svg rect,svg path{fill:var(--bg);stroke:var(--ink);stroke-width:2}
-svg .dot{fill:var(--ink);stroke:none}
-svg .bar{fill:var(--ink);stroke:none;transition:transform 1s ease;transform-box:fill-box;transform-origin:bottom}
-svg .barh{fill:var(--mute)}
-svg line{stroke:var(--ink);stroke-width:2;transition:opacity .6s}
-svg text{fill:var(--ink);font-family:inherit}
-svg .q{font-size:20px;font-weight:900}
-svg .cover{fill:var(--mute);stroke:none}
-.dash rect{stroke-dasharray:4 3}
-#cap{font-size:22px;font-weight:700;text-align:center;min-height:2.6em;margin:6px 0 0;line-height:1.3}
-.ctl{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-button{font:inherit;font-size:18px;min-width:48px;min-height:48px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
-button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.dots{display:flex;gap:5px}.dots i{width:14px;height:4px;background:var(--line)}.dots i.on{background:var(--ink)}
-.src{color:var(--mute);font-size:12px;text-align:center;margin-top:24px}
+main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.ver{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:#1b2130;color:var(--ink);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+button:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+#wrap{position:relative;width:100%;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:360px;height:440px;transform-origin:0 0}
+.o{position:absolute;transition:left .9s ease,top .9s ease,opacity .6s ease,transform .9s ease,border-color .4s,background .4s;opacity:0}
+.paper{width:168px;height:118px;background:var(--panel);border:2px solid;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45}
+.paper h4{margin:0 0 4px;font-size:13px}
+.paper .f{display:block;height:6px;background:var(--line);border-radius:3px;margin:6px 0}
+#pA{border-color:var(--a)}#pA h4{color:var(--a)}
+#pB{border-color:var(--b)}#pB h4{color:var(--b)}
+.hl{border-radius:3px;transition:background .4s,color .4s;padding:0 1px}
+.hl.on{background:var(--br);color:#111}
+.hl.pk{background:var(--ans);color:#111}
+.q{width:168px;font-size:12.5px;line-height:1.4;border:2px solid;border-radius:8px;padding:6px 8px;background:var(--panel)}
+.q b{font-weight:700}
+#qa,#q1{border-color:var(--a)}#qb{border-color:var(--b)}#qc{border-color:var(--a)}
+#qc.bad{border-color:var(--mute);color:var(--mute);text-decoration:line-through}
+#card{width:250px;min-height:64px;border:2px dashed var(--mute);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;text-align:center;color:var(--mute);background:transparent}
+#card.full{border-style:solid;border-color:var(--ans);color:var(--ink);background:#1c1420}
+#card .st{display:block;font-weight:700;margin-top:4px;color:var(--ok)}
+#cov{width:172px;height:122px;border-radius:8px;background:repeating-linear-gradient(45deg,#2a3142 0 8px,#1b2130 8px 16px);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:var(--mute)}
+#ai{width:34px;height:34px;border-radius:50%;background:var(--ok);color:#06150d;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;z-index:5;transition:left .7s ease,top .7s ease,opacity .4s}
+#link{left:0;top:0;width:360px;height:440px;pointer-events:none}
+#shelf{left:8px;top:146px;width:344px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#shelf i{display:block;height:58px;border-radius:5px;background:var(--panel);border:2px solid var(--line);transition:border-color .3s,background .3s}
+#shelf i.x{border-color:var(--mute);background:#2a2f3a}
+#shelf i.right{border-color:var(--b)}
+#shelf i.got{background:var(--b)}
+#bars{left:20px;top:150px;width:320px}
+.br{display:grid;grid-template-columns:92px 1fr 46px;gap:8px;align-items:center;margin:14px 0;font-size:14px}
+.br span:last-child{font-weight:900;font-size:18px}
+.br i{display:block;height:26px;border-radius:4px;background:var(--a);width:0;transition:width 1.1s ease}
+.br.r i{background:var(--ans)}
+#aha{margin-top:8px;font-size:15px;color:var(--ans);font-weight:700;text-align:center}
+#cap{font-size:20px;font-weight:700;text-align:center;min-height:3em;margin:10px 0 0;line-height:1.35}
+.ctl{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.dots{display:flex;gap:4px}.dots i{width:12px;height:4px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--ink)}
+.src{color:var(--mute);font-size:12px;text-align:center;margin-top:22px}
+.src a{color:inherit}
+/* 비유판 */
+.m .paper{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.m .paper h4{font-size:15px}
 </style></head><body><main>
-<svg viewBox="0 0 360 300" role="img" aria-label="논문 두 편에서 문제를 만들고 이어 붙이는 과정 애니메이션">
-  <line id="link" x1="112" y1="75" x2="248" y2="75" style="stroke-width:4"/>
-  <line id="lqa" x1="70" y1="132" x2="165" y2="188"/>
-  <line id="lqb" x1="290" y1="132" x2="195" y2="188"/>
-  <g id="A" class="g"><rect x="30" y="30" width="80" height="100"/><path d="M42 52h56M42 64h56M42 76h40M42 88h56M42 100h48" style="stroke:var(--mute)"/><text x="70" y="22" text-anchor="middle" style="font-size:20px;font-weight:900">A</text></g>
-  <g id="B" class="g"><rect x="250" y="30" width="80" height="100"/><path d="M262 52h56M262 64h56M262 76h40M262 88h56M262 100h48" style="stroke:var(--mute)"/><text x="290" y="22" text-anchor="middle" style="font-size:20px;font-weight:900">B</text></g>
-  <rect id="cov" class="g cover" x="26" y="26" width="88" height="108"/>
-  <g id="Q" class="g"><rect x="150" y="188" width="60" height="34" rx="4"/><text x="180" y="212" text-anchor="middle" class="q">?</text></g>
-  <g id="a1" class="g"><rect x="0" y="0" width="26" height="18" rx="3"/><circle class="dot" cx="20" cy="9" r="4"/></g>
-  <g id="a2" class="g"><rect x="0" y="0" width="26" height="18" rx="3"/></g>
-  <g id="a3" class="g dash"><rect x="0" y="0" width="26" height="18" rx="3"/><text x="13" y="14" text-anchor="middle" style="font-size:12px;font-weight:900">✕</text></g>
-  <g id="b1" class="g"><rect x="0" y="0" width="26" height="18" rx="3"/><circle class="dot" cx="6" cy="9" r="4"/></g>
-  <g id="b2" class="g"><rect x="0" y="0" width="26" height="18" rx="3"/></g>
-  <g id="b3" class="g"><rect x="0" y="0" width="26" height="18" rx="3"/></g>
-  <g id="M" class="g"><rect x="140" y="186" width="80" height="30" rx="4" style="stroke-width:3"/><circle class="dot" cx="180" cy="201" r="6"/><path d="M152 201h18M190 201h18"/></g>
-  <g id="M2" class="g dash"><rect x="140" y="236" width="80" height="30" rx="4"/><path d="M152 251h56" style="stroke:var(--mute)"/></g>
-  <g id="R" class="g">
-    <rect class="bar barh" id="bh" x="50" y="75" width="60" height="195"/>
-    <rect class="bar" id="b_o" x="150" y="90" width="60" height="180"/>
-    <rect class="bar" id="b_r" x="250" y="115" width="60" height="155"/>
-    <line x1="30" y1="270" x2="330" y2="270" style="stroke:var(--mute)"/>
-    <text x="80" y="292" text-anchor="middle" style="font-size:14px">사람</text>
-    <text x="180" y="292" text-anchor="middle" style="font-size:14px">B 줌</text>
-    <text x="280" y="292" text-anchor="middle" style="font-size:14px">B 찾게 함</text>
-  </g>
-</svg>
+<div class="ver" id="ver">
+  <button data-v="real" aria-pressed="true">진짜 문장판</button>
+  <button data-v="meta" aria-pressed="false">비유판 (책·퍼즐)</button>
+</div>
+<div id="wrap"><div id="stage">
+  <svg class="o" id="link" viewBox="0 0 360 440"><path d="M92 128 Q180 162 268 128" fill="none" stroke="var(--br)" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="o paper" id="pA"></div>
+  <div class="o paper" id="pB"></div>
+  <div class="o" id="cov">A 가림</div>
+  <div class="o q" id="q1"></div>
+  <div class="o q" id="qa"></div>
+  <div class="o q" id="qb"></div>
+  <div class="o q" id="qc"></div>
+  <div class="o" id="card"></div>
+  <div class="o" id="shelf"></div>
+  <div class="o" id="bars">
+    <div class="br"><span>B를 쥐여 줌</span><i id="bo"></i><span>0.90</span></div>
+    <div class="br r"><span>B를 직접 찾음</span><i id="brr"></i><span>0.78</span></div>
+    <p id="aha"></p>
+  </div>
+  <div class="o" id="ai">AI</div>
+</div></div>
 <p id="cap" aria-live="polite"></p>
 <div class="ctl">
   <button id="prev" aria-label="이전">◀</button>
@@ -58,42 +81,124 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   <button id="next" aria-label="다음">▶</button>
   <div class="dots" id="dots"></div>
 </div>
-<p class="src">AIM-SciQA · 연세대 송민 연구실 · LREC 2026 · 막대는 대략값(사람 0.98 · B 줌 0.90 · B 찾게 함 0.78) · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/yonsei-min-song/2026-12-10-aim-sciqa.md" style="color:inherit">노트</a></p>
+<p class="src">AIM-SciQA (Lee 외, 연세대 송민 연구실, LREC 2026) · 약·단백질 문장은 이해를 돕는 지어낸 예시 · 점수는 GPT-5 대략값 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/lab-papers/yonsei-min-song/2026-12-10-aim-sciqa.md">노트</a></p>
 </main>
 <script>
 const $=i=>document.getElementById(i);
-const home={a1:[57,70],a2:[57,70],a3:[57,70],b1:[277,70],b2:[277,70],b3:[277,70]};
-const out={a1:[20,150],a2:[54,150],a3:[88,150],b1:[246,150],b2:[280,150],b3:[314,150]};
-const caps=['예전 시험: A만 읽어도 풀린다','필요한 시험: A와 B를 둘 다 읽어야 풀린다','① 논문마다 쉬운 문제를 잔뜩 만든다','② 근거가 원문에 없는 문제는 버린다','③ 닮은 논문끼리 짝짓는다','④ 같은 단어(●)로 두 문제를 잇는다','⑤ A를 가려도 풀리는 문제는 버린다','결과: B를 스스로 찾게 하면 점수가 떨어진다'];
-const ALL=['A','B','cov','Q','a1','a2','a3','b1','b2','b3','M','M2','R','link','lqa','lqb'];
-function set(id,{x=0,y=0,o=1}={}){const e=$(id);e.style.opacity=o;if(e.classList.contains('g'))e.style.transform=`translate(${x}px,${y}px)`}
-function part(id,where,o=1){const p=(where==='out'?out:home)[id];set(id,{x:p[0],y:p[1],o})}
-let cur=0,timer=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const later=(n,ms,f)=>setTimeout(()=>{if(cur===n)f()},ms);
+/* ---------- 두 판의 내용 ---------- */
+const piece=(c,side)=>side==='L'
+ ?`<svg width="74" height="44" viewBox="0 0 74 44"><path d="M2 2h54v12a8 8 0 1 1 0 16v12H2z" fill="${c}"/></svg>`
+ :`<svg width="74" height="44" viewBox="0 0 74 44"><path d="M10 2h62v40H10V30a8 8 0 1 0 0-16z" fill="${c}"/></svg>`;
+const full=`<svg width="128" height="44" viewBox="0 0 128 44"><path d="M2 2h54v12a8 8 0 1 1 0 16v12H2z" fill="var(--a)"/><path d="M56 2h70v40H56V30a8 8 0 1 0 0-16z" fill="var(--b)"/></svg>`;
+const book=(c,l)=>`<svg width="58" height="66" viewBox="0 0 58 66"><rect x="4" y="2" width="50" height="62" rx="4" fill="${c}"/><rect x="4" y="2" width="9" height="62" fill="#0006"/><text x="33" y="42" text-anchor="middle" font-size="24" font-weight="900" fill="#111">${l}</text></svg>`;
+const C={
+ real:{
+  pA:`<h4>논문 A</h4>약물 X는 <span class="hl" id="hA">단백질 P</span>를 억제했다.<span class="f"></span><span class="f" style="width:70%"></span>`,
+  pB:`<h4>논문 B</h4><span class="hl" id="hB">단백질 P</span>가 줄자 <span class="hl" id="hY">염증 Y</span>가 줄었다.<span class="f"></span><span class="f" style="width:60%"></span>`,
+  q1:`<b>예전 문제</b><br>약물 X가 억제한 단백질은?`,
+  qa:`<b>A의 쉬운 문제</b><br>약물 X가 억제한 단백질은? → 단백질 P`,
+  qb:`<b>B의 쉬운 문제</b><br>단백질 P가 줄면 무엇이 줄었나? → 염증 Y`,
+  qc:`<b>A의 쉬운 문제</b><br>약물 X의 부작용은? → 두통 <span id="qcx"></span>`,
+  empty:`?<br><small>A와 B를 둘 다 읽어야 풀리는 문제</small>`,
+  full:`약물 X가 억제하는 단백질이 줄면,<br>어떤 염증이 줄어들까?`,
+ },
+ meta:{
+  pA:`${book('var(--a)','A')}`,
+  pB:`${book('var(--b)','B')}`,
+  q1:`<div style="display:flex;align-items:center;gap:6px">${piece('var(--a)','L')}<span>A 조각 하나로 끝</span></div>`,
+  qa:`<div style="display:flex;align-items:center;gap:6px">${piece('var(--a)','L')}<span>A 조각</span></div>`,
+  qb:`<div style="display:flex;align-items:center;gap:6px">${piece('var(--b)','R')}<span>B 조각</span></div>`,
+  qc:`<div style="display:flex;align-items:center;gap:6px">${piece('#6b7385','L')}<span>가짜 조각 <span id="qcx"></span></span></div>`,
+  empty:`<svg width="128" height="44" viewBox="0 0 128 44"><path d="M2 2h54v12a8 8 0 1 1 0 16v12H2zM56 2h70v40H56V30" fill="none" stroke="var(--mute)" stroke-dasharray="5 4" stroke-width="2"/></svg><br><small>A와 B 조각이 있어야 완성</small>`,
+  full:`${full}`,
+ }
+};
+const caps={
+ real:['예전 시험: A 한 편만 읽어도 풀린다. 이걸로는 "엮어 읽기"를 못 잰다',
+  '그래서 A와 B를 둘 다 읽어야 풀리는 문제가 필요하다',
+  '① 논문마다 쉬운 문제를 뽑는다',
+  '② 근거가 원문에 없는 문제는 버린다',
+  '③ 질문이 비슷한 두 논문을 짝짓는다. 둘을 잇는 다리는 "단백질 P"',
+  '④ 다리를 숨기고 두 문제를 하나로 붙인다',
+  '⑤ B만 읽어도 풀리는지 검사한다. 못 풀면 통과',
+  '시험: B를 쥐여 주면 AI는 A → P → B로 잘 이어서 푼다',
+  'B를 직접 찾게 하면 AI가 엉뚱한 논문을 자꾸 집는다',
+  '아, 이거구나: 약점은 엮어 읽기가 아니라 "맞는 논문 찾기"'],
+ meta:['예전 시험: 책 A 한 권의 조각만으로 끝난다. 두 권을 잇는 힘은 못 잰다',
+  '그래서 A와 B 두 권의 조각이 다 있어야 완성되는 퍼즐이 필요하다',
+  '① 책마다 작은 조각을 오려 낸다',
+  '② 책에 없는 내용으로 만든 가짜 조각은 버린다',
+  '③ 모양이 맞을 것 같은 두 권을 짝짓는다',
+  '④ A 조각과 B 조각을 끼워 하나로 만든다',
+  '⑤ B 조각만으로 완성되면 버린다. 둘 다 필요하면 통과',
+  '시험: B 책을 쥐여 주면 AI는 조각을 잘 맞춘다',
+  '책장에서 B를 직접 찾게 하면 AI가 엉뚱한 책을 자꾸 집는다',
+  '아, 이거구나: 약점은 조각 맞추기가 아니라 "맞는 책 찾기"']
+};
+/* ---------- 무대 ---------- */
+let V='real';
+const IDS=['pA','pB','cov','q1','qa','qb','qc','card','shelf','bars','ai','link'];
+function put(id,x,y,o=1,extra){const e=$(id);e.style.left=x+'px';e.style.top=y+'px';e.style.opacity=o;if(extra)extra(e)}
+function hide(id){$(id).style.opacity=0}
+function fill(){
+  const c=C[V];['pA','pB','q1','qa','qb','qc'].forEach(k=>$(k).innerHTML=c[k]);
+  $('stage').classList.toggle('m',V==='meta');
+  let s='';for(let i=0;i<12;i++)s+=`<i data-i="${i}"></i>`;$('shelf').innerHTML=s;
+  if(V==='meta')[...$('shelf').children].forEach(t=>t.style.height='66px');
+}
+let cur=0,timer=null,subs=[],playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const later=(ms,f)=>subs.push(setTimeout(f,ms));
+const hl=(id,cls,on=true)=>{const e=$(id);if(e)e.classList.toggle(cls,on)};
+function reset(){
+  subs.forEach(clearTimeout);subs=[];
+  IDS.forEach(hide);
+  ['hA','hB','hY'].forEach(i=>{hl(i,'on',false);hl(i,'pk',false)});
+  $('qc').classList.remove('bad');const x=$('qcx');if(x)x.textContent='';
+  const card=$('card');card.className='o';card.innerHTML=C[V].empty;
+  $('bo').style.width='0';$('brr').style.width='0';$('aha').textContent='';
+  [...$('shelf').children].forEach(t=>t.className='');
+}
+const A0=[8,8],B0=[184,8],CARD=[55,318];
 function scene(n){
-  ALL.forEach(i=>set(i,{o:0}));
-  ['a1','a2','a3','b1','b2','b3'].forEach(i=>part(i,'home',0));
-  ['bh','b_o','b_r'].forEach(i=>$(i).style.transform='scaleY(0)');
-  if(n<7){set('A');set('B')}
-  if(n===0){set('Q');set('lqa');set('B',{o:.15})}
-  if(n===1){set('Q');set('lqa');set('lqb')}
-  if(n>=2&&n<=5)['a1','a2','b1','b2','b3'].forEach(i=>part(i,'out'));
-  if(n===2)part('a3','out');
-  if(n===3){part('a3','out');later(3,900,()=>set('a3',{x:out.a3[0],y:out.a3[1]+100,o:0}))}
-  if(n>=4&&n<=6)set('link');
-  if(n===5){later(5,700,()=>{set('a1',{x:147,y:192});set('b1',{x:187,y:192})});
-    later(5,1700,()=>{set('a1',{x:147,y:192,o:0});set('b1',{x:187,y:192,o:0});set('M')});
-    set('M',{o:0})}
-  if(n===6){set('M');set('cov',{o:.9});set('M2');later(6,1000,()=>set('M2',{y:60,o:0}))}
-  if(n===7){set('R');later(7,150,()=>['bh','b_o','b_r'].forEach(i=>$(i).style.transform='scaleY(1)'))}
-  $('cap').textContent=caps[n];
+  reset();
+  // 논문은 대부분 장면에 늘 있다 (같은 물건을 끝까지 들고 감)
+  if(n<=7){put('pA',...A0);put('pB',...B0,n===0?0:1)}
+  if(n===8){put('pA',...A0);put('pB',...B0,0)}
+  if(n===0){put('q1',8,150);later(900,()=>hl('hA','pk'))}
+  if(n>=1&&n<=6)put('card',...CARD);
+  if(n===1){put('card',55,180)}
+  if(n>=2&&n<=4){put('qa',8,150);put('qb',184,150)}
+  if(n===2)put('qc',8,226);
+  if(n===3){put('qc',8,226);later(700,()=>{$('qc').classList.add('bad');const x=$('qcx');if(x)x.textContent='· 원문에 없음'});later(1700,()=>put('qc',8,290,0))}
+  if(n===4){later(500,()=>{hl('hA','on');hl('hB','on');put('link',0,0)})}
+  if(n===5){put('qa',8,150);put('qb',184,150);put('link',0,0);hl('hA','on');hl('hB','on');
+    later(500,()=>{put('qa',70,CARD[1],0);put('qb',150,CARD[1],0)});
+    later(1300,()=>{const c=$('card');c.classList.add('full');c.innerHTML=C[V].full})}
+  if(n>=6&&n<=7){const c=$('card');c.className='o full';c.innerHTML=C[V].full;put('card',...CARD)}
+  if(n===6){later(400,()=>put('cov',6,6));later(1500,()=>{$('card').insertAdjacentHTML('beforeend','<span class="st">B만으로는 못 풂 → 통과</span>')})}
+  if(n===7){put('ai',163,CARD[1]-40);
+    later(700,()=>{put('ai',70,90);hl('hA','on')});
+    later(1500,()=>{put('ai',250,90);hl('hB','on')});
+    later(2300,()=>{hl('hY','pk');put('ai',163,CARD[1]-40);$('card').insertAdjacentHTML('beforeend',(V==='real'?'<span class="st">→ 염증 Y ✓</span>':'<span class="st">→ 완성 ✓</span>'))})}
+  if(n===8){put('shelf',8,146);put('ai',163,92);
+    const tiles=[...$('shelf').children],right=7;tiles[right].classList.add('right');
+    const tryAt=(i,ms,ok)=>later(ms,()=>{const t=tiles[i],r=t.getBoundingClientRect(),s=$('stage').getBoundingClientRect(),k=s.width/360;
+      put('ai',(r.left-s.left)/k+(r.width/k-34)/2,(r.top-s.top)/k-36);later(500,()=>t.classList.add(ok?'got':'x'))});
+    tryAt(2,300,0);tryAt(10,1200,0);tryAt(4,2100,0);tryAt(7,3000,1)}
+  if(n===9){put('bars',20,120);later(200,()=>$('bo').style.width='90%');later(1000,()=>$('brr').style.width='78%');
+    later(1900,()=>$('aha').textContent=V==='real'?'두 편을 엮는 건 꽤 하는데, B를 찾는 데서 떨어진다':'끼우는 건 꽤 하는데, 맞는 책을 찾는 데서 떨어진다')}
+  $('cap').textContent=caps[V][n];
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===n));
 }
-caps.forEach(()=>$('dots').appendChild(document.createElement('i')));
-function go(n){cur=(n+caps.length)%caps.length;scene(cur);clearTimeout(timer);if(playing)timer=setTimeout(()=>go(cur+1),3600)}
+const DUR=[3800,3600,3400,3600,3800,3800,3800,4200,4800,5200];
+caps.real.forEach(()=>$('dots').appendChild(document.createElement('i')));
+function go(n){cur=(n+DUR.length)%DUR.length;scene(cur);clearTimeout(timer);if(playing)timer=setTimeout(()=>go(cur+1),DUR[cur])}
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
-$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚':'▶▶';$('play').setAttribute('aria-label',playing?'일시정지':'재생');go(cur)};
-if(!playing)$('play').textContent='▶▶';
-go(0);
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚':'▶';$('play').setAttribute('aria-label',playing?'일시정지':'재생');go(cur)};
+$('ver').onclick=e=>{const b=e.target.closest('button');if(!b)return;V=b.dataset.v;document.querySelectorAll('#ver button').forEach(x=>x.setAttribute('aria-pressed',x===b));fill();go(0)};
+function fit(){const w=$('wrap').clientWidth,k=Math.min(w/360,1.4);$('stage').style.transform=`scale(${k})`;$('wrap').style.height=440*k+'px'}
+addEventListener('resize',fit);fit();
+if(!playing)$('play').textContent='▶';
+fill();go(0);
 </script>
 </body></html>
