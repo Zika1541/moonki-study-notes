@@ -20,7 +20,7 @@
 | # | 날짜 | 논문 | 학회/저널 | 링크 | 상태 |
 |---|---|---|---|---|---|
 | 1 | 2026-12-15 | Disentangling Visual and Factual Correctness in LVLMs' Visualization Literacy | IEEE TVCG 2026 | https://arxiv.org/abs/2606.03142 | 완료 (설명 검증 통과, [노트](./snu-jinwook-seo/2026-12-15-visual-factual-correctness.md)) |
-| 2 | 2026-12-16 | Revisiting Channel Effectiveness: A Multi-Dimensional Evaluation with Primitive Visual Stimuli | arXiv 2026-08 | https://arxiv.org/abs/2608.04435 | 미완료(설명 검증 전): 12-16 스레드는 복습 1문제에서 멈춤, 12-17에 Gemini로 따로 공부하다 중단(4칸 설명 안 함, Gemini 설명은 원문 대조 안 됨) |
+| 2 | 2026-12-16 | Revisiting Channel Effectiveness: A Multi-Dimensional Evaluation with Primitive Visual Stimuli | arXiv 2026-08 | https://arxiv.org/abs/2608.04435 | 미완료(설명 검증 전): 12-16 스레드는 복습 1문제에서 멈춤, 12-17에 Gemini로 복습·사전 질문·카드 설명까지 하고 검증 전 중단(카드 ①④는 고르기로 부분 도달, ②③ 미도달). 이어 갈 때는 카드 ②③부터 |
 | 3 | 2026-12-17 | TailVis: Expressive Chart Refinement Preserving Data-Binding Integrity | arXiv 2026-07 | https://arxiv.org/abs/2607.25386 | 예정 |
 | 4 | 2026-12-18 | InFerActive: Interactive Tree-Based Exploration of LLM Sampling for Safety Evaluation | arXiv 2025-12 | https://arxiv.org/abs/2512.10234 | 예정 |
 | 5 | 2026-12-19 | Stop Misusing t-SNE and UMAP for Visual Analytics | arXiv 2025-06 | https://arxiv.org/abs/2506.08725 | 예정 |
