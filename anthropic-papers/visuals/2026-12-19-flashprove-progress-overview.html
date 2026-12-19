@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashProve 한눈에</title>
+<meta name="claude:search" content="Anthropic의 FlashProve 업데이트 글(2026-12-17)을 한 화면에 그린 설명 그림. AI 회사가 가중치를 숨긴 채 '약속한 모델과 가까운 답'이라는 암호 증명서를 붙이는 과정이 저절로 움직이고, 아래에 새 기능·결과 막대·한계가 함께 보인다. 영지식 증명(zero-knowledge proof)으로 추론을 검증하는 과정의 도해.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5b6270,#9aa1ad);--line:light-dark(#d9dce2,#2b313b);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb3ff);--soft:light-dark(#f3f5f8,#171c24);--ok:light-dark(#0b4f8a,#6fb3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:20px max(16px,3vw) 32px}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.1;margin:0 0 6px;font-weight:800}
+.sub{margin:0 0 14px;color:var(--mute);font-size:16px}
+.sub b{color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{border-top:3px solid var(--ink);padding-top:8px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:"Noto Sans KR",system-ui,sans-serif}
+.cap{font-size:clamp(16px,1.7vw,19px);font-weight:600;min-height:2.6em;margin:6px 0 0}
+.steps{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:2.2em 1fr;gap:4px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px;transition:color .3s}
+.steps li b{font-weight:800}
+.steps li.on{color:var(--ink)}
+.steps li.on b{color:var(--red)}
+.steps li.bad.on b{color:var(--red)}
+.ctl{margin-top:10px;display:flex;gap:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.low{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
+.low section{border-top:3px solid var(--ink);padding-top:8px}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25}
+.feat{padding:8px 0;border-bottom:1px solid var(--line)}
+.feat h3{margin:0;font-size:16px}
+.feat p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.feat p em{font-style:normal;color:var(--red);font-weight:600}
+.menu{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.menu span{font-size:13px;border:1px solid var(--line);padding:1px 7px;border-radius:4px}
+.menu span.pick{border-color:var(--blue);color:var(--blue);font-weight:600}
+.bar{margin:6px 0 10px}
+.bar .t{font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.bar .t span:last-child{font-weight:800}
+.bar .tr{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar .f{height:100%;background:var(--mute);width:0;transition:width 1.2s ease}
+.bar.hi .f{background:var(--red)}
+.bar.ok .f{background:var(--blue)}
+.big{font-size:clamp(34px,4vw,48px);font-weight:800;line-height:1;color:var(--red);margin:4px 0 2px}
+.note{font-size:13px;color:var(--mute);margin:4px 0 0}
+.no{list-style:none;margin:0;padding:0}
+.no li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.no li b{display:block;font-size:16px}
+.src{margin-top:18px;font-size:13px;color:var(--mute)}
+.src a{color:var(--blue)}
+@media(max-width:900px){.top{grid-template-columns:1fr}.low{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar .f{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>답에 붙는 증명서</h1>
+<p class="sub">회사가 모델을 <b>보여 주지 않고도</b>, "이 답은 약속한 모델의 계산과 <b>가깝다</b>"는 암호 증명서를 붙인다. 이번 업데이트로 그 증명서가 <b>약 30배 빨라졌다</b>. · Progress on FlashProve, Anthropic, 2026-12-17</p>
+
+<div class="top">
+ <div class="stage">
+  <svg id="sv" viewBox="0 0 1000 440" role="img" aria-label="FlashProve 과정 그림: 회사 금고, 서비스 서버, 재계산 서버, 사용자 사이로 답과 증명서가 움직인다">
+   <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker>
+   </defs>
+   <!-- paths -->
+   <path d="M200 110 H300" stroke="var(--line)" stroke-width="3" marker-end="url(#ar)"/>
+   <path d="M470 110 H760" stroke="var(--line)" stroke-width="3" marker-end="url(#ar)"/>
+   <path d="M400 170 V250 Q400 300 450 300 H500" stroke="var(--line)" stroke-width="3" fill="none" stroke-dasharray="6 6" marker-end="url(#ar)"/>
+   <path d="M700 320 H790 Q830 320 830 280 V250" stroke="var(--line)" stroke-width="3" fill="none" stroke-dasharray="6 6" marker-end="url(#ar)"/>
+   <path d="M110 170 V400 H760" stroke="var(--line)" stroke-width="2" fill="none" stroke-dasharray="2 6"/>
+
+   <!-- vault -->
+   <g id="vault">
+    <rect x="30" y="50" width="170" height="120" rx="10" fill="var(--soft)" stroke="var(--ink)" stroke-width="2.5"/>
+    <circle cx="160" cy="110" r="22" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+    <path d="M160 92V128M142 110H178" stroke="var(--ink)" stroke-width="2.5"/>
+    <g id="w"><rect x="48" y="78" width="70" height="64" rx="4" fill="var(--bg)" stroke="var(--mute)"/>
+     <text x="83" y="105" text-anchor="middle" font-size="13" fill="var(--mute)">가중치</text>
+     <text x="83" y="125" text-anchor="middle" font-size="13" fill="var(--mute)">(비밀)</text></g>
+    <text x="115" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">회사 금고</text>
+   </g>
+   <!-- server -->
+   <g id="srv">
+    <rect id="srvBox" x="300" y="50" width="170" height="120" rx="10" fill="var(--soft)" stroke="var(--ink)" stroke-width="2.5"/>
+    <path d="M320 80H450M320 105H450M320 130H450" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="440" cy="80" r="4" fill="var(--blue)"/><circle cx="440" cy="105" r="4" fill="var(--blue)"/><circle cx="440" cy="130" r="4" fill="var(--blue)"/>
+    <text x="385" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">서비스 서버</text>
+    <text id="srvTag" x="385" y="160" text-anchor="middle" font-size="13" fill="var(--mute)">약속한 모델</text>
+   </g>
+   <!-- recompute -->
+   <g id="rec">
+    <rect x="500" y="260" width="200" height="120" rx="10" fill="var(--soft)" stroke="var(--ink)" stroke-width="2.5"/>
+    <text x="600" y="248" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">재계산 서버 (회사)</text>
+        <text x="516" y="314" font-size="13" fill="var(--ink)">어긋난 정도</text>
+    <rect x="516" y="322" width="168" height="14" rx="3" fill="var(--bg)" stroke="var(--line)"/>
+    <rect id="score" x="516" y="322" width="0" height="14" rx="3" fill="var(--blue)"/>
+    <line x1="600" y1="316" x2="600" y2="342" stroke="var(--ink)" stroke-width="2"/>
+    <text x="600" y="358" text-anchor="middle" font-size="12" fill="var(--mute)">기준선</text>
+   </g>
+   <!-- user -->
+   <g id="usr">
+    <circle cx="860" cy="70" r="24" fill="var(--soft)" stroke="var(--ink)" stroke-width="2.5"/>
+    <path d="M818 150 Q818 104 860 104 Q902 104 902 150 Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2.5"/>
+    <text x="860" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">사용자</text>
+    <rect x="790" y="190" width="140" height="56" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+    <text x="808" y="214" font-size="13" fill="var(--mute)">검사기</text>
+    <text x="808" y="235" font-size="13" fill="var(--mute)">CPU 0.3초</text>
+    <text id="verdict" x="905" y="232" text-anchor="middle" font-size="30" font-weight="800" fill="var(--mute)">?</text>
+   </g>
+   <!-- fingerprint board -->
+   <g id="fp" opacity="0">
+    <rect x="0" y="0" width="118" height="34" rx="5" fill="var(--bg)" stroke="var(--blue)" stroke-width="2"/>
+    <text x="59" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="var(--blue)">공개 지문 #a91f</text>
+   </g>
+   <!-- why bubble -->
+   <g id="why" opacity="0">
+    <rect x="560" y="0" width="230" height="44" rx="8" fill="var(--bg)" stroke="var(--red)" stroke-width="2"/>
+    <text x="675" y="27" text-anchor="middle" font-size="14" font-weight="600" fill="var(--red)">이 답, 약속한 모델이 쓴 거 맞아?</text>
+   </g>
+   <!-- answer card -->
+   <g id="ans" opacity="0">
+    <rect id="ansBox" x="0" y="0" width="128" height="44" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+    <text id="ansT" x="64" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">답</text>
+    <text x="64" y="35" text-anchor="middle" font-size="11" fill="var(--mute)">"서울은 한국의…"</text>
+   </g>
+   <!-- copy to recompute -->
+   <g id="cp" opacity="0">
+    <rect x="0" y="0" width="92" height="32" rx="5" fill="var(--bg)" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="46" y="21" text-anchor="middle" font-size="12" fill="var(--mute)">질문+답 사본</text>
+   </g>
+   <!-- proof -->
+   <g id="pf" opacity="0">
+    <rect x="0" y="0" width="96" height="40" rx="5" fill="var(--bg)" stroke="var(--blue)" stroke-width="2.5"/>
+    <text x="48" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="var(--blue)">증명서</text>
+    <text x="48" y="32" text-anchor="middle" font-size="11" fill="var(--blue)">약 23MB</text>
+   </g>
+   <text x="12" y="432" font-size="12" fill="var(--mute)">답 문장은 그림용 예시. 지문·크기 숫자 중 #a91f는 예시, 23MB·0.3초는 글의 표 값(빠른 판, 1천 토큰).</text>
+  </svg>
+  <p class="cap" id="cap" aria-live="polite">사용자는 답만 봐서는 어느 모델이 썼는지 알 수 없다.</p>
+ </div>
+ <div>
+  <ol class="steps" id="steps">
+   <li><b>왜</b><span>답만 봐서는 몰라: 싼 모델로 바꿔치기, 해킹된 서버가 글자 조작</span></li>
+   <li><b>1</b><span>회사가 가중치를 금고에 봉인, 지문만 공개</span></li>
+   <li><b>2</b><span>서비스 서버는 평소대로 답 (서버는 안 고침)</span></li>
+   <li><b>3</b><span>재계산 서버가 질문+답을 다시 돌려 어긋난 정도와 증명서를 만듦</span></li>
+   <li><b>4</b><span>사용자는 지문+증명서로 검사 → 통과</span></li>
+   <li class="bad"><b>✗</b><span>완전히 다른 모델의 답 → 거의 언제나 불합격</span></li>
+   <li class="bad"><b>!</b><span>같은 모델의 4비트 축소판 답 → 영어에선 대개 통과 (가깝다 ≠ 똑같다)</span></li>
+  </ol>
+  <div class="ctl"><button id="pause" type="button">멈춤</button><button id="again" type="button">처음부터</button></div>
+ </div>
+</div>
+
+<div class="low">
+ <section>
+  <h2>이번에 새로 넣은 것 셋</h2>
+  <div class="feat"><h3>설계도 숨기기</h3>
+   <p>공개 메뉴 안에서 <em>어느 조합인지</em>만 숨긴다. 메뉴 밖 블록은 못 씀.</p>
+   <div class="menu"><span>어텐션</span><span class="pick">MoE</span><span>Mamba</span><span>층 ≤48</span><span class="pick">폭 ≤5632</span><span>전문가 ≤256</span></div>
+   <p>예시 메뉴 조합 2<sup>108</sup>가지. Llama 4 Maverick·Nemotron 3 Super로 시험. 속도 약 21% 손해.</p></div>
+  <div class="feat"><h3>안전장치 증명</h3>
+   <p>위험 검사기가 그 질문·답에 <em>돌았다</em>는 것을 내용 공개 없이 증명. 검사기가 <em>잘 막는지</em>는 증명 못 함.</p></div>
+  <div class="feat"><h3>빨라진 방법</h3>
+   <p>계산 기록을 0/1 비트로 쪼개고, 다른 값으로 정해지는 비트(약 93%)는 짧은 검산값만 봉인.</p></div>
+ </section>
+ <section>
+  <h2>결과: 증명이 쓸 만한 비용에 가까워짐</h2>
+  <p class="big">110 → 3,680</p>
+  <p class="note">초당 증명하는 토큰 수, H100 한 장, 1천 토큰 요청 (약 30배)</p>
+  <div class="bar"><div class="t"><span>모델 그냥 돌리기 대비 비용 · 11월 판</span><span>94~170배</span></div><div class="tr"><div class="f" data-w="89"></div></div></div>
+  <div class="bar hi"><div class="t"><span>이번 판 · 짧은 요청(최선)</span><span>3~5배</span></div><div class="tr"><div class="f" data-w="3"></div></div></div>
+  <div class="bar"><div class="t"><span>이번 판 · 실제 같은 채팅</span><span>6~16배</span></div><div class="tr"><div class="f" data-w="8"></div></div></div>
+  <div class="bar"><div class="t"><span>이번 판 · 긴 에이전트 작업</span><span>160~190배</span></div><div class="tr"><div class="f" data-w="100"></div></div></div>
+  <p class="note">원래 계산과 어긋남(상위 0.5% 꼬리): 4비트 0.64 → 10비트 0.22. 같은 vLLM을 다른 서버에서 돌려도 0.19.</p>
+ </section>
+ <section>
+  <h2>이 글로 말할 수 없는 것</h2>
+  <ul class="no">
+   <li><b>답이 똑같다</b>"가깝다"까지만. 그 틈으로 살짝 조종할 여지는 남음</li>
+   <li><b>축소판인지 아닌지</b>4비트 축소판 답도 영어에선 대개 통과</li>
+   <li><b>안전장치가 효과 있는지</b>돌았다는 것만 증명</li>
+   <li><b>실제로 안전한지</b>연구용 시제품, 외부 보안 감사 없음. 프로토콜·코드는 대부분 Claude가 짰고 검증도 AI 에이전트가 함</li>
+  </ul>
+ </section>
+</div>
+<p class="src">원문: <a href="https://www.anthropic.com/research/progress-on-flashprove">Progress on FlashProve: New features and improved efficiency</a> (2026-12-17) · 숫자는 Llama 4 Maverick, 빠른 판(10비트) 기준</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P={srv:[385,110],usr:[860,150],rec:[600,320],vault:[115,110],fpHome:[760,404]};
+const els={ans:$('ans'),cp:$('cp'),pf:$('pf'),fp:$('fp'),why:$('why')};
+const size={ans:[128,44],cp:[92,32],pf:[96,40],fp:[118,34]};
+const pos={};
+function put(k,x,y,o){const [w,h]=size[k]||[0,0];pos[k]=[x,y];els[k].setAttribute('transform',`translate(${x-w/2},${y-h/2})`);if(o!=null)els[k].setAttribute('opacity',o)}
+function move(k,to,ms){return new Promise(r=>{const from=pos[k]||to;if(reduce){put(k,to[0],to[1],1);return r()}const t0=performance.now();els[k].setAttribute('opacity',1);function f(t){let p=Math.min(1,(t-t0)/ms);p=p<.5?2*p*p:1-((-2*p+2)**2)/2;put(k,from[0]+(to[0]-from[0])*p,from[1]+(to[1]-from[1])*p);p<1?requestAnimationFrame(f):r()}requestAnimationFrame(f)})}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,1500):ms));
+let paused=false,run=0;
+async function hold(ms,id){const end=ms;let t=0;while(t<end){if(id!==run)throw 0;await new Promise(r=>setTimeout(r,100));if(!paused)t+=100}}
+const caps=[
+ '사용자는 답만 봐서는 어느 모델이 썼는지 알 수 없다.',
+ '① 회사가 가중치를 금고에 봉인하고, 지문만 공개한다.',
+ '② 서비스 서버는 평소대로 답한다. 서버를 고칠 필요가 없다.',
+ '③ 재계산 서버가 질문+답을 한 번에 다시 돌려, 어긋난 정도가 기준선 안이라는 증명서를 만든다.',
+ '④ 사용자는 가중치를 못 본 채 지문+증명서로 0.3초 만에 확인한다. 통과.',
+ '다른 모델로 바꿔치기하면, 어긋난 정도가 기준선을 넘어 거의 언제나 불합격.',
+ '하지만 같은 모델의 4비트 축소판은 기준선 안이라 영어에선 대개 통과한다. 증명서는 "가깝다"까지만 말한다.'
+];
+const lis=[...$('steps').children];
+function step(i){lis.forEach((l,j)=>l.classList.toggle('on',j===i));$('cap').textContent=caps[i]}
+function verdict(t,c){const v=$('verdict');v.textContent=t;v.setAttribute('fill',c)}
+function server(tag,c){$('srvTag').textContent=tag;$('srvTag').setAttribute('fill',c);$('srvBox').setAttribute('stroke',c==='var(--mute)'?'var(--ink)':c)}
+function score(w,c){const s=$('score');s.setAttribute('fill',c);let t0=performance.now(),from=+s.getAttribute('width');function f(t){let p=reduce?1:Math.min(1,(t-t0)/700);s.setAttribute('width',from+(w-from)*p);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function reset(){['ans','cp','pf','fp'].forEach(k=>els[k].setAttribute('opacity',0));els.why.setAttribute('opacity',0);verdict('?','var(--mute)');server('약속한 모델','var(--mute)');score(0,'var(--blue)');$('ansT').textContent='답';$('ansBox').setAttribute('stroke','var(--ink)')}
+async function round(kind,id){
+ reset();put('ans',P.srv[0],P.srv[1],0);put('cp',P.srv[0],P.srv[1]+60,0);put('pf',P.rec[0],P.rec[1],0);put('fp',P.vault[0],P.vault[1],0);
+ if(kind==='ok'){step(0);els.why.setAttribute('opacity',1);await hold(2600,id);els.why.setAttribute('opacity',0);
+  step(1);await move('fp',P.fpHome,1600);await hold(900,id)}
+ else{put('fp',P.fpHome[0],P.fpHome[1],1)}
+ if(kind==='swap'){step(5);server('다른 모델','var(--red)');$('ansT').textContent='답 (다른 모델)';$('ansBox').setAttribute('stroke','var(--red)');await hold(900,id)}
+ if(kind==='q4'){step(6);server('4비트 축소판','var(--red)');$('ansT').textContent='답 (축소판)';$('ansBox').setAttribute('stroke','var(--red)');await hold(900,id)}
+ if(kind==='ok')step(2);
+ els.ans.setAttribute('opacity',1);await move('ans',[735,110],1500);await hold(500,id);
+ if(kind==='ok')step(3);
+ els.cp.setAttribute('opacity',1);await move('cp',[600,288],1300);
+ score(kind==='swap'?160:kind==='q4'?60:40,kind==='swap'?'var(--red)':'var(--blue)');await hold(1300,id);
+ els.cp.setAttribute('opacity',0);
+ els.pf.setAttribute('opacity',1);await move('pf',[860,280],1300);
+ if(kind==='ok')step(4);
+ await hold(400,id);
+ if(kind==='swap')verdict('✗','var(--red)');else verdict('✓','var(--blue)');
+ await hold(kind==='ok'?2600:3400,id)
+}
+async function loop(){const id=++run;try{while(true){await round('ok',id);await round('swap',id);await round('q4',id)}}catch(e){}}
+$('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'계속':'멈춤'});
+$('again').addEventListener('click',()=>{paused=false;$('pause').textContent='멈춤';loop()});
+document.querySelectorAll('.bar .f').forEach(f=>requestAnimationFrame(()=>f.style.width=f.dataset.w+'%'));
+loop();
+}
+</script>
+</body>
+</html>

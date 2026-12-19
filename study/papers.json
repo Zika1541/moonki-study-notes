@@ -512,5 +512,39 @@
       "hangye": "다만 목록의 추측 대부분은 아직 실험하지 않아, 얼마나 맞을지는 알 수 없다."
     },
     "hannun": "후보 수만 개 → 추측 수백 개 → 실험 증거 4개"
+  },
+  {
+    "id": "2026-12-19-flashprove-progress",
+    "track": "anthropic",
+    "date": "2026-12-19",
+    "title": "Progress on FlashProve: New features and improved efficiency",
+    "where": "Anthropic · EPFL · MIT · 2026-12-17",
+    "note": "anthropic-papers/2026-12-19-flashprove-progress.md",
+    "source": "https://www.anthropic.com/research/progress-on-flashprove",
+    "learning": "learning/2026-12-19-anthropic-flashprove-progress.md",
+    "kind": "바꿔치기를 잡아낸 조사가 아니라, 바꿔치기를 잡는 증명서 도구를 쓸 만한 비용으로 고친 업데이트 글",
+    "line": "가중치를 숨긴 채 '약속한 모델과 가까운 답'이라는 증명서를 붙이는 FlashProve가 약 30배 빨라졌지만, 같은 모델의 축소판은 가려내지 못한다.",
+    "cards": [
+      "사용자가 가중치를 못 봐도 약속한 모델이 답했는지 확인하게 하는 증명서를, 실제로 쓸 만큼 싸게 만들 수 있나?",
+      "11월에 낸 FlashProve에 설계도 숨기기, 안전장치 증명, 빠른 계산 방식을 넣었다",
+      "증명 속도 약 30배(초당 110 → 3,680 토큰), 비용은 그냥 돌리기의 100배 넘게에서 3~5배로. 완전히 다른 모델은 거의 언제나 걸린다",
+      "답이 똑같다는 것은 말할 수 없다(가깝다까지만). 4비트 축소판은 대개 통과하고, 안전장치가 잘 막는지도 모르며, 외부 보안 감사가 없다"
+    ],
+    "flow": "답만 봐선 어느 모델인지 모름 → 봉인 · 재계산 · 증명서 · 확인 → 약 30배 빨라짐 → 다른 모델 ✗ · 축소판 ✓ → 가깝다 ≠ 똑같다",
+    "seomun": {
+      "madi": [
+        "AI의 답을 받는 사람은 그 답을 어느 모델이 썼는지 답만 보고는 알 수 없는데,",
+        "약속한 모델이 썼다는 것을 증명하는 방법은 계산이 모델을 돌리는 것보다 백 배 넘게 들어 쓰기 어려웠다.",
+        "Anthropic과 EPFL 연구진이 이를 쓸 만하게 하고자,",
+        "11월에 낸 증명 도구 FlashProve에 설계도 숨기기와 안전장치 증명을 더하고 계산 방식을 바꾸니,",
+        "증명 속도가 약 서른 배 빨라졌고, 완전히 다른 모델로 바꾼 답은 거의 언제나 걸러졌다."
+      ],
+      "hangye": "다만 증명은 답이 똑같다가 아니라 가깝다까지만 말해, 같은 모델을 줄인 축소판은 대개 통과하고, 아직 외부 보안 감사도 받지 않았다."
+    },
+    "hannun": "증명 속도 약 30배 · 초당 110 → 3,680 토큰",
+    "extra": {
+      "label": "한 화면 그림",
+      "href": "../anthropic-papers/visuals/2026-12-19-flashprove-progress-overview.html"
+    }
   }
 ]
