@@ -76,6 +76,12 @@ ol.list a:hover{text-decoration:underline}
 ol.list p{margin:4px 0 0}
 h2{font-size:20px;font-weight:700;margin:48px 0 12px}
 h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+.wide{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:0 56px;align-items:start}
+.wide main{max-width:none;margin:0;padding-left:0;padding-right:0}
+.side{position:sticky;top:24px;padding:56px 0 40px}
+.side p{font-size:13px;color:var(--mute);margin:0 0 8px}
+.side iframe{display:block;width:100%;height:min(860px,calc(100vh - 110px));border:0;border-radius:10px;background:#0c0f16}
+@media (max-width:1100px){.wide{display:block;max-width:680px}.side{position:static;padding:0 0 60px}.side iframe{height:820px}}
 """
 
 HEAD = """<!DOCTYPE html>
@@ -161,10 +167,18 @@ def make_page(p):
     kind = f'<p class="kind">{esc(p["kind"])}</p>' if p.get("kind") else ""
     photo = (f'<figure class="photo"><img src="img/{esc(p["id"])}.jpg" alt="{esc(p.get("hannun", ""))}">'
              f'<figcaption>AI로 만든 이미지 · {esc(p.get("hannun", ""))}</figcaption></figure>') if has_photo(p) else ""
+    # 사용자 요청(12-19, 시험): 넓은 화면에서 서문 판 오른쪽 빈자리에 방법 흐름 그림을 붙인다.
+    # papers.json 의 side_flow(저장소 기준 경로)가 있는 논문만. 좁은 화면에선 서문 아래로 내려간다.
+    side = ""
+    if p.get("side_flow"):
+        side = (f'<aside class="side"><p>방법 흐름 그림 · 저절로 넘어감 · '
+                f'<a href="../{esc(p["side_flow"])}">크게 보기</a></p>'
+                f'<iframe src="../{esc(p["side_flow"])}" title="방법 흐름 그림" loading="lazy"></iframe></aside>')
+    open_wrap, close_wrap = ('<div class="wide">', side + '</div>') if side else ("", "")
     return (
         HEAD.format(title=esc(p["title"]), desc=esc(s["madi"][0]), css=CSS)
         + f"""<body>
-<main>
+{open_wrap}<main>
 <a class="back" href="./">← 논문 스터디</a>
 <p class="meta" style="margin-top:28px">{esc(p["date"])} · {esc(p["where"])}</p>
 <h1>{esc(p["title"])}</h1>
@@ -180,7 +194,7 @@ def make_page(p):
 {more_html}
 </ul>
 <p class="meta" style="margin-top:40px">짜임: <a href="{REPO_URL}study/SEOMUN.md">훈민정음 세종 서문 54자</a></p>
-</main>
+</main>{close_wrap}
 </body>
 </html>
 """

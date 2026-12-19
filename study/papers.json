@@ -421,7 +421,8 @@
       "hangye": "다만 모델 안에서 왜 그렇게 고르는지는 알 수 없고, 차트를 따르는 쪽이 더 좋은 AI라는 판정도 아니다."
     },
     "hannun": "AI 15개 · 차트대로 9 · 아는 대로 6",
-    "insights": "lab-papers/visuals/2026-12-15-visual-factual-correctness-insights.md"
+    "insights": "lab-papers/visuals/2026-12-15-visual-factual-correctness-insights.md",
+    "side_flow": "lab-papers/visuals/2026-12-15-visual-factual-correctness-flow.html"
   },
   {
     "id": "2026-12-16-scaling-agents",

@@ -51,10 +51,16 @@ ol.list a:hover{text-decoration:underline}
 ol.list p{margin:4px 0 0}
 h2{font-size:20px;font-weight:700;margin:48px 0 12px}
 h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+.wide{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:0 56px;align-items:start}
+.wide main{max-width:none;margin:0;padding-left:0;padding-right:0}
+.side{position:sticky;top:24px;padding:56px 0 40px}
+.side p{font-size:13px;color:var(--mute);margin:0 0 8px}
+.side iframe{display:block;width:100%;height:min(860px,calc(100vh - 110px));border:0;border-radius:10px;background:#0c0f16}
+@media (max-width:1100px){.wide{display:block;max-width:680px}.side{position:static;padding:0 0 60px}.side iframe{height:820px}}
 </style>
 </head>
 <body>
-<main>
+<div class="wide"><main>
 <a class="back" href="./">← 논문 스터디</a>
 <p class="meta" style="margin-top:28px">2026-12-15 · 서울대 서진욱 교수 1/5 · IEEE TVCG 2026</p>
 <h1>Disentangling Visual and Factual Correctness in LVLMs&#x27; Visualization Literacy</h1>
@@ -77,6 +83,6 @@ h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
 <li><a href="https://arxiv.org/abs/2606.03142">원문</a></li>
 </ul>
 <p class="meta" style="margin-top:40px">짜임: <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/study/SEOMUN.md">훈민정음 세종 서문 54자</a></p>
-</main>
+</main><aside class="side"><p>방법 흐름 그림 · 저절로 넘어감 · <a href="../lab-papers/visuals/2026-12-15-visual-factual-correctness-flow.html">크게 보기</a></p><iframe src="../lab-papers/visuals/2026-12-15-visual-factual-correctness-flow.html" title="방법 흐름 그림" loading="lazy"></iframe></aside></div>
 </body>
 </html>

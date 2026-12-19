@@ -51,6 +51,12 @@ ol.list a:hover{text-decoration:underline}
 ol.list p{margin:4px 0 0}
 h2{font-size:20px;font-weight:700;margin:48px 0 12px}
 h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+.wide{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:0 56px;align-items:start}
+.wide main{max-width:none;margin:0;padding-left:0;padding-right:0}
+.side{position:sticky;top:24px;padding:56px 0 40px}
+.side p{font-size:13px;color:var(--mute);margin:0 0 8px}
+.side iframe{display:block;width:100%;height:min(860px,calc(100vh - 110px));border:0;border-radius:10px;background:#0c0f16}
+@media (max-width:1100px){.wide{display:block;max-width:680px}.side{position:static;padding:0 0 60px}.side iframe{height:820px}}
 </style>
 </head>
 <body>
