@@ -24,3 +24,7 @@
 
 ## 새 논문 넣기
 `python3 learning/anki/build_anki.py` → 새 `moonki-papers.apkg`를 다시 가져오면 새 카드만 늘고 복습 기록은 그대로다(카드 id 고정).
+
+## 한 장 그림 (12-19 추가)
+흐름 그림이 있는 논문 15편은 장면을 모두 한 장에 펼친 그림이 `study/onesheet/<id>.jpg`에 있다. 맨 위 큰 글씨가 결과, 번호를 따라 내려가면 왜 → 무엇을 → 결과, 맨 아래 보라색 칸이 "아, 이거구나". "빈 종이" 카드 뒷면에도 들어 있다.
+새 흐름 그림을 만들면 `bash study/onesheet/tools/make.sh <흐름 html>` → `python3 learning/anki/build_anki.py`.
