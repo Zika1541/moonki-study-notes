@@ -26,7 +26,7 @@ const bars=(rows)=>rows.map(([w,n,c])=>`<div class="bl"><b>${w}</b><s class="${c
 const wk={};['a','b','c','d','e','f','g','h','i'].forEach(k=>wk[k]={cls:'wk'});
 FLOW({
  title:'Returning to the neuron basis, part 1 (2026-11)',height:520,
- src:'원문: alignment.anthropic.com/2026/neuron-basis-theory (2026-11-23) · <b>비유</b>: 벨트 = 층을 따라 정보가 쌓이는 잔차 흐름, 작업자 = 뉴런, 스티커 = 뉴런의 출력 벡터(실제로는 단어가 아니라 숫자 방향), 스티커 크기 = 활성값 · 실제 모델(Llama-3.1-8B)은 32층, 층마다 뉴런 14,336개, 층 안에 어텐션도 있음(생략) · John 뉴런(28층 2760번)은 그림 1, 머스크 뉴런(20층 2287번)은 표 1의 실제 사례 · 다른 스티커·막대 길이는 지어낸 예시 · "끄면 John이 덜 나온다"는 논문이 뉴런마다 쓴 확인 방법이며 이 뉴런 하나의 수치는 글에 없음 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-20-neuron-basis-objections.md">노트</a>',
+ src:'원문: alignment.anthropic.com/2026/neuron-basis-theory (2026-11-23) · <b>비유</b>: 벨트 = 층을 따라 정보가 쌓이는 잔차 흐름, 작업자 = 뉴런, 스티커 = 뉴런의 출력 벡터(실제로는 단어가 아니라 숫자 방향), 스티커 크기 = 활성값 · 실제 모델(Llama-3.1-8B)은 32층, 층마다 뉴런 14,336개, 층 안에 어텐션도 있음(생략) · John 뉴런(28층 2760번)은 그림 1, 머스크 뉴런(20층 2287번)은 표 1의 실제 사례(머스크 글에서 끄면 단백질 쪽 단어 확률이 무작위 방향을 끌 때보다 더 떨어지는 것이 3형 판정 조건, 부록 B.1) · 다른 스티커·막대 길이는 지어낸 예시 · "끄면 John이 덜 나온다"는 논문이 뉴런마다 쓴 확인 방법이며 이 뉴런 하나의 수치는 글에 없음 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-20-neuron-basis-objections.md">노트</a>',
  els:Object.assign({
   q:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">그동안의 생각</h4>"뉴런 하나는 여러 뜻이 뒤섞여 있어서 읽기 어렵다"'},
   q2:{cls:'box p big',w:340,html:'정말 그럴까?<br>먼저 모델 안이 어떻게 생겼는지 보자'},
@@ -45,8 +45,14 @@ FLOW({
   nw:{cls:'box a lg',w:340,html:'<h4>이 논문: 무슨 스티커를 붙였나?</h4>두 상자 모두 <span class="st sj">John</span> → 뜻은 하나'},
   zz:{cls:'lbl',html:'<b style="color:var(--ink);font-size:13px">끔 (활성값 = 0)</b>'},
   offq:{cls:'box p lg',w:200,html:'John 스티커가 빠지니 맨 위에서 John이 덜 나온다 → "이 뉴런 = John을 더한다" 확인'},
-  ms:{cls:'box d lg',w:340,html:'<h4>다른 작업자(머스크 뉴런)의 스티커</h4><span class="st sm big2">일론 머스크 + 단백질 번역</span> 한 장에 두 가지가 인쇄돼 있다'},
-  mo:{cls:'box lg',w:340,html:'<b style="color:var(--ink)">머스크 글에서 이 작업자를 끄면</b>'+bars([['머스크 쪽',100,'j'],['단백질 쪽',85,'p']])+'관계없는 단백질 단어까지 줄어든다 → 한 번에 두 뜻 = <b style="color:var(--d)">3형</b>, 진짜 뒤죽박죽'},
+  br1:{cls:'box lg',w:340,html:'<h4 style="color:var(--br)">지금까지: John 작업자</h4>해킹 상자든 성경 상자든 붙이는 스티커는 <span class="st sj">John</span> 하나 = <b>1형</b> (일하는 곳은 여러 가지, 뜻은 하나)'},
+  br2:{cls:'box p big',w:340,html:'그럼 스티커 <b>한 장에 두 가지</b>가<br>찍힌 작업자도 있을까?'},
+  mw:{cls:'wk m'},
+  mx:{cls:'bx',html:box('일론 머스크가 세운 회사는 ___')},
+  mlab:{cls:'lbl',html:'<b style="color:var(--d);font-size:12px">20층 2287번 작업자</b>'},
+  mst:{cls:'box d lg',w:190,html:'이 작업자의 스티커를 읽어 보니<br><span class="st sm big2">머스크 + 단백질 번역</span><br>머스크 상자인데 단백질도 같이 찍혀 있다'},
+  mtop:{cls:'box',w:190,html:'<h4 style="font-size:12px;color:var(--ink)">단백질 쪽 단어 확률</h4>'+bars([['끄기 전',90,'p']])},
+  mq:{cls:'box p lg',w:340,html:'머스크 상자에서 껐는데 <b>관계없는 단백질 단어</b>까지 줄었다 → 머스크 상자에도 단백질 스티커를 <b>같이</b> 붙이고 있었다는 증거 = <b style="color:var(--d)">3형</b>, 진짜 뒤죽박죽'},
   res:{cls:'box lg',w:340,html:'<h4 style="color:var(--ink)">결과 (짧게)</h4>① 3형은 무작위로 뽑은 뉴런의 <b style="color:var(--ans)">약 1% 이하</b><br>② 스티커는 다른 층에 옮겨 붙여도 대체로 같은 뜻<br>③ 사실(야거르 → 하키)은 여러 작업자가 나눠 붙여 하나 빼도 남지만, 그 작업자들의 스티커도 읽힌다'},
   aha:{cls:'box p big',w:340,html:'"어떤 상자에 일했나"가 아니라<br><b>"무슨 스티커를 붙이나"</b>를 보고<br>쉬게 해서 확인하니, 대부분 뜻이 하나였다'}
  },wk),
@@ -63,7 +69,11 @@ FLOW({
   {cap:'이 논문: "무슨 스티커를 붙였나"를 봤다 → 늘 John',dur:6000,set:{show:{g:[165,20],bA:[10,80],bB:[200,80],nw:[10,230]},cls:{g:'wk j'}},then:[[900,{html:{bA:box('A. 비밀번호 해킹 도구 ___ the Ripper',[['sj','John',1]]),bB:box('B. '+S,[['sj','John',1]])}}]]},
   {cap:'확인: 이 작업자를 쉬게 하면(뉴런 끄기) 무슨 일이 생길까',dur:7600,set:{show:{belt:[20,100],L4:[72,170],bx:[10,300],g:[170,150],h:[215,150],i:[260,150],zz:[160,190]},cls:{g:'wk z'},html:{bx:box(S,[['s1','책'],['s2','성경']])}},
    then:[[900,{show:{bx:[10,135]}}],[1700,{cls:{i:'wk on'},html:{bx:box(S,[['s1','책'],['s2','성경'],['s3','저자']])}}],[2800,{cls:{i:'wk'},show:{bx:[10,20],top:[150,20]},html:{top:'<h4 style="font-size:12px;color:var(--ink)">다음 단어 고르기</h4>'+bars([['John',100,'j'],['Matthew',30],['Luke',22]])}}],[4000,{html:{top:'<h4 style="font-size:12px;color:var(--ink)">다음 단어 고르기 (끈 뒤)</h4>'+bars([['John',40,'j'],['Matthew',34],['Luke',25]])}}],[5000,{show:{offq:[150,330]}}]]},
-  {cap:'같은 방법을 모든 작업자에게: 어떤 작업자는 정말 두 뜻을 붙인다',dur:7000,set:{show:{ms:[10,20]}},then:[[1800,{show:{mo:[10,150]}}]]},
+  {cap:'John 작업자는 스티커가 하나였다. 그럼 두 가지가 찍힌 작업자도 있을까?',dur:6000,set:{show:{g:[165,20],br1:[10,70]},cls:{g:'wk j'}},then:[[2400,{show:{br2:[10,210]}}]]},
+  {cap:'같은 방법(무슨 스티커를 붙이나)으로 다른 작업자를 보니, 있었다',dur:7600,set:{show:{belt:[20,100],L2:[72,340],L3:[72,260],L4:[72,170],mx:[10,455],a:[170,400],b:[215,400],c:[260,400],mw:[215,320],f:[260,320],g:[170,150],h:[215,150],i:[260,150]},html:{mx:box('일론 머스크가 세운 회사는 ___'),L2:'20층'}},
+   then:[[800,{show:{mx:[10,305],mlab:[150,290]}}],[2000,{cls:{mw:'wk m on'},html:{mx:box('일론 머스크가 세운 회사는 ___',[['sm','머스크 + 단백질 번역',1]])}}],[3600,{show:{mst:[160,10]}}]]},
+  {cap:'확인: 머스크 상자에서 이 작업자를 끄면, 단백질 단어까지 줄어든다',dur:8000,set:{show:{belt:[20,100],L2:[72,340],L4:[72,170],mx:[10,305],mw:[215,320],mlab:[150,290],mtop:[160,10]},cls:{mw:'wk z'},html:{mx:box('일론 머스크가 세운 회사는 ___'),L2:'20층'}},
+   then:[[900,{show:{zz:[230,360]}}],[1800,{show:{mx:[10,20,0]}}],[2600,{html:{mtop:'<h4 style="font-size:12px;color:var(--ink)">단백질 쪽 단어 확률</h4>'+bars([['끄기 전',90,'p'],['끈 뒤',40,'p']])}}],[4200,{show:{mq:[10,400]}}]]},
   {cap:'결과는 짧게: 진짜 뒤죽박죽(3형)은 드물었다',dur:6000,set:{show:{res:[10,20]}}},
   {cap:'아, 이거구나: 어디서 일했나가 아니라, 무슨 스티커를 붙이나를 봐야 했다',dur:6400,set:{show:{res:[10,20,.35],g:[165,210]},cls:{g:'wk j'}},then:[[700,{show:{aha:[10,270]}}]]}
  ]});
