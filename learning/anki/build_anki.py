@@ -60,6 +60,13 @@ for p in papers:
         media.append(img_path)
         img = f'<img src="{pid}.jpg">'
     tags = [p["track"], "d" + p["date"].replace("-", "")]
+    sheet_path = os.path.join(ROOT, "study", "onesheet", pid + ".jpg")
+    sheet = ""
+    if os.path.exists(sheet_path):
+        import shutil, tempfile
+        tmpd = os.path.join(tempfile.gettempdir(), "anki_media"); os.makedirs(tmpd, exist_ok=True)
+        dst = os.path.join(tmpd, pid + "-onesheet.jpg"); shutil.copy(sheet_path, dst); media.append(dst)
+        sheet = f'<hr><span class="k">한 장 그림: 장면을 순서대로 따라가며 내 이야기와 맞춰 보기</span><img src="{pid}-onesheet.jpg">'
     c = p["cards"]
     madi = p.get("seomun", {}).get("madi", [])
     hangye = p.get("seomun", {}).get("hangye", "")
@@ -81,7 +88,7 @@ for p in papers:
     add("whole", img, "빈 종이: 처음부터 끝까지 이야기해 보기",
         "왜 시작했나 → 무엇을 했나 → 무엇이 나왔나 → 어디까지만 말할 수 있나. 막힌 칸을 기억해 두기",
         flow + (f'<div class="row"><b>{esc(hangye)}</b></div>' if hangye else "")
-        + f'<hr><span class="k">한 줄 흐름</span>{esc(p.get("flow",""))}', "전체")
+        + f'<hr><span class="k">한 줄 흐름</span>{esc(p.get("flow",""))}' + sheet, "전체")
 
 out = os.path.join(ROOT, "learning", "anki", "moonki-papers.apkg")
 genanki.Package(deck, media_files=media).write_to_file(out)
