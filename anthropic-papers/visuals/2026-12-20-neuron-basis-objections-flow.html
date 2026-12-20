@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뉴런 기반 해석 part 1 흐름 그림</title>
+<meta name="claude:search" content="Returning to the neuron basis part 1의 문제·방법을 John 뉴런 하나를 따라가며 저절로 흐르는 그림으로 보여 주는 복습 페이지.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+<style>.grid{display:grid;grid-template-columns:repeat(18,1fr);gap:3px}.grid i{height:12px;border-radius:50%;background:var(--line);display:block}.grid i.k{background:var(--br)}
+.sen{font-size:13px}.sen u{text-decoration:none;border-bottom:2px solid var(--br);padding:0 6px}
+.nr{width:46px;height:46px;border-radius:50%;background:var(--br);color:#111;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;transition:left .9s,top .9s,opacity .6s,background .4s}
+.nr.off{background:#333;color:var(--mute)}
+.bl{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px;margin:3px 0}.bl b{width:58px;color:var(--ink);font-weight:400}.bl s{display:block;height:12px;border-radius:3px;background:var(--mute);text-decoration:none;transition:width 1s}.bl s.j{background:var(--ans)}
+.ty{font-size:12px;margin:4px 0}.ty b{display:inline-block;width:34px}</style>
+</head><body><script>
+const grid='<div class="grid">'+Array.from({length:108},(_,i)=>`<i class="${i===47?'k':''}"></i>`).join('')+'</div>';
+const bars=(j,o1,o2)=>`<div class="bl"><b>John</b><s class="j" style="width:${j}px"></s></div><div class="bl"><b>${o1}</b><s style="width:40px"></s></div><div class="bl"><b>${o2}</b><s style="width:30px"></s></div>`;
+FLOW({
+ title:'Returning to the neuron basis, part 1 (2026-11)',height:430,
+ src:'원문: alignment.anthropic.com/2026/neuron-basis-theory (2026-11-23) · John 뉴런은 그림 1의 실제 사례(Llama-3.1-8B, 28층 2760번) · 막대 길이와 John 말고 다른 후보 단어(Jack 등)는 지어낸 예시, 방향만 나타냄 · "끄면 덜 나온다"는 논문이 뉴런들에 쓴 확인 방법이며, 이 뉴런 하나의 끈 결과 수치는 글에 없음 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-20-neuron-basis-objections.md">노트</a>',
+ els:{
+  m:{cls:'box g',w:340,html:'<h4 style="color:var(--ink)">언어 모델 안의 뉴런 (수십만 개)</h4>'+grid},
+  old:{cls:'box g',w:340,html:'<h4>그동안의 생각</h4>"뉴런 하나는 여러 뜻이 뒤섞여 있어 읽기 어렵다"'},
+  sae:{cls:'box g',w:340,html:'→ 그래서 뉴런 대신 <b>따로 학습시킨 도구</b>(SAE 등)로 모델 속을 읽어 왔다'},
+  nr:{cls:'nr',html:'John<br>뉴런?'},
+  sa:{cls:'box',w:270,html:'<div class="sen">A. 비밀번호 해킹 도구 <u>&nbsp;</u> the Ripper</div>'},
+  sb:{cls:'box',w:270,html:'<div class="sen">B. 네 번째 복음서를 쓴 사람은 <u>&nbsp;</u></div>'},
+  q1:{cls:'box b',w:340,html:'<h4>예전 방법: 켜진 문장의 공통점 찾기</h4><span id="h1" class="hl">해킹</span> + <span id="h2" class="hl">성경</span> = 공통점 없음 → "뒤죽박죽 뉴런"<br><span style="font-size:11.5px;color:var(--mute)">실제로 켜진 문장으로 자동으로 붙인 설명엔 John이라는 말이 없었다</span>'},
+  q2:{cls:'box a',w:340,html:'<h4>이 논문: 켜졌을 때 다음 단어를 무엇으로 미나</h4>출력 벡터를 단어로 읽는다(J-lens)'},
+  ba:{cls:'box',w:160,html:'<h4 style="font-size:11.5px">A 다음 단어</h4>'+bars(20,'Jack','Zip')},
+  bb:{cls:'box',w:160,html:'<h4 style="font-size:11.5px">B 다음 단어</h4>'+bars(20,'Mark','Luke')},
+  same:{cls:'box p',w:340,html:'<h4>둘 다 "John"을 민다 → 뜻은 하나</h4>'},
+  off:{cls:'box c',w:340,html:'<h4>확인: 뉴런을 끈다</h4>끄면 John이 덜 나오면 → "이 뉴런은 John을 더한다"가 진짜'},
+  t1:{cls:'box',w:340,html:'<h4 style="color:var(--ink)">이 방법으로 "여러 뜻" 뉴런을 세 종류로 나눔</h4><div class="ty"><b id="k1" class="hl">1형</b>여러 곳에서 켜져도 미는 건 하나 (John 뉴런)</div><div class="ty"><b id="k2" class="hl">2형</b>+일 때 마스카라, −일 때 라디오 (동시엔 못 함)</div><div class="ty"><b id="k3" class="hl">3형</b>한 번에 <b style="width:auto">두 개 동시</b>: 일론 머스크 + 단백질 번역</div>'},
+  t3:{cls:'box d',w:340,html:'진짜 "뒤죽박죽"은 <b>3형뿐</b>. 얼마나 많은지 세어 보자'},
+  res:{cls:'box',w:340,html:'<h4 style="color:var(--ink)">결과 (짧게)</h4>① 3형은 뽑은 뉴런의 <b style="color:var(--ans)">약 1% 이하</b><br>② 미는 방향은 다른 층에 옮겨도 대체로 같은 뜻<br>③ 사실은 여러 길로 떠올려 지우기 어렵지만, 관련된 뉴런은 읽힌다'},
+  aha:{cls:'box p big',w:340,html:'"언제 켜지나"가 아니라<br><b>"무슨 단어를 미나"</b>를 보니<br>뉴런 대부분은 뜻이 하나였다'}
+ },
+ scenes:[
+  {cap:'모델 속을 읽고 싶은데, 뉴런은 "뒤죽박죽이라 못 읽는다"고 여겨졌다',dur:4600,set:{show:{m:[10,10]}},then:[[1000,{show:{old:[10,200]}}],[2200,{show:{sae:[10,280]}}]]},
+  {cap:'정말 그럴까? 뉴런 하나를 골라 끝까지 따라가 보자',dur:3800,set:{show:{m:[10,10,.4]}},then:[[700,{show:{nr:[157,200]}}]]},
+  {cap:'이 뉴런은 전혀 다른 두 문장에서 켜진다',dur:4400,set:{show:{nr:[10,30],sa:[80,22]}},then:[[1500,{show:{sb:[80,92]}}]]},
+  {cap:'예전 방법: 켜진 문장끼리 공통점을 찾는다 → 없다 → 뒤죽박죽',dur:5200,set:{show:{nr:[10,30],sa:[80,22,.6],sb:[80,92,.6],q1:[10,170]}},then:[[800,{hl:['h1']}],[1500,{hl:['h2']}]]},
+  {cap:'이 논문: 켜졌을 때 모델이 다음에 어떤 단어를 더 말하게 되는지 본다',dur:5400,set:{show:{nr:[10,30],sa:[80,22,.6],sb:[80,92,.6],q2:[10,170],ba:[10,250],bb:[190,250]}},then:[[1300,{html:{ba:'<h4 style="font-size:11.5px">A 다음 단어</h4>'+bars(110,'Jack','Zip'),bb:'<h4 style="font-size:11.5px">B 다음 단어</h4>'+bars(110,'Mark','Luke')}}],[2800,{show:{same:[10,370]}}]]},
+  {cap:'진짜인지 확인: 뉴런을 끄면 John이 덜 나오는가',dur:5000,set:{show:{nr:[10,30],sa:[80,22,.6],sb:[80,92,.6],ba:[10,250],bb:[190,250],off:[10,170]},html:{ba:'<h4 style="font-size:11.5px">A 다음 단어</h4>'+bars(110,'Jack','Zip'),bb:'<h4 style="font-size:11.5px">B 다음 단어</h4>'+bars(110,'Mark','Luke')}},then:[[1200,{cls:{nr:'nr off'},html:{ba:'<h4 style="font-size:11.5px">A 다음 단어 (끈 뒤)</h4>'+bars(25,'Jack','Zip'),bb:'<h4 style="font-size:11.5px">B 다음 단어 (끈 뒤)</h4>'+bars(25,'Mark','Luke')}}]]},
+  {cap:'이렇게 보면 "여러 뜻" 뉴런은 세 종류로 나뉜다',dur:5600,set:{show:{nr:[10,10],t1:[10,70]}},then:[[700,{hl:['k1']}],[1700,{hl:['k2']}],[2700,{pk:['k3']}],[3500,{show:{t3:[10,250]}}]]},
+  {cap:'결과는 짧게: 진짜 뒤죽박죽(3형)은 드물었다',dur:5200,set:{show:{res:[10,20]}}},
+  {cap:'아, 이거구나: 켜지는 곳이 아니라 미는 단어를 봐야 했다',dur:5600,set:{show:{res:[10,20,.4],nr:[157,170]}},then:[[700,{show:{aha:[10,240]}}]]}
+ ]});
+</script></body></html>
