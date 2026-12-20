@@ -6,6 +6,7 @@
 
 | 날짜 | 제목 | 링크 | 노트 파일 | 학습 분석 |
 |---|---|---|---|---|
+| 2026-12-20 | Returning to the neuron basis for interpretability, part 1: Answering three objections | [원문](https://alignment.anthropic.com/2026/neuron-basis-theory/) | [노트](./2026-12-20-neuron-basis-objections.md) · [시각 자료](./visuals/2026-12-20-neuron-basis-objections-flow.html) | [분석](../learning/2026-12-20-anthropic-neuron-basis-objections.md) |
 | 2026-12-19 | Progress on FlashProve: New features and improved efficiency | [원문](https://www.anthropic.com/research/progress-on-flashprove) | [노트](./2026-12-19-flashprove-progress.md) · [시각 자료](./visuals/2026-12-19-flashprove-progress-overview.html) | [분석](../learning/2026-12-19-anthropic-flashprove-progress.md) |
 | 2026-12-18 | Introducing Claude Conjectures | [원문](https://www.anthropic.com/conjectures) | [노트](./2026-12-18-claude-conjectures.md) | [분석](../learning/2026-12-18-anthropic-claude-conjectures.md) |
 | 2026-12-17 | Anthropic Economic Index report: Undercurrents | [원문](https://www.anthropic.com/research/economic-index-december-2026-report) | [노트](./2026-12-17-economic-index-undercurrents.md) | [분석](../learning/2026-12-17-anthropic-economic-index-undercurrents.md) |

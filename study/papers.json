@@ -546,5 +546,39 @@
       "label": "한 화면 그림",
       "href": "../anthropic-papers/visuals/2026-12-19-flashprove-progress-overview.html"
     }
+  },
+  {
+    "id": "2026-12-20-neuron-basis-objections",
+    "track": "anthropic",
+    "date": "2026-12-20",
+    "title": "Returning to the neuron basis for interpretability, part 1: Answering three objections",
+    "where": "Anthropic Alignment Blog · 2026-11-23",
+    "note": "anthropic-papers/2026-12-20-neuron-basis-objections.md",
+    "source": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+    "learning": "learning/2026-12-20-anthropic-neuron-basis-objections.md",
+    "kind": "뉴런을 읽는 새 도구를 만든 논문이 아니라, 뉴런을 버리게 한 세 반론을 다시 검사한 논문",
+    "line": "뉴런이 켜지는 곳이 아니라 켜지면 더하는 것을 읽고 꺼서 확인하니, 두 뜻을 동시에 더하는 뉴런은 1% 이하였다.",
+    "cards": [
+      "해석 연구가 뉴런을 버리게 한 세 근거(여러 뜻, 층마다 바뀜, 사실이 흩어짐)가 정말 맞나?",
+      "뉴런이 켜지면 무엇을 더하는지(출력 벡터)를 단어로 읽고, 끄기와 다른 층에 넣기로 확인했다. 8~32B 공개 모델 4개",
+      "한 번에 무관한 두 뜻을 더하는 뉴런(3형)은 약 1% 이하, 출력의 뜻은 층을 옮겨도 대체로 같고, 사실은 여러 길이라 지우기 어렵지만 관련 뉴런은 읽힌다",
+      "모든 뉴런을 이해했다는 것, 더 큰 모델에서도 그렇다는 것, 끈 뉴런만으로 사실이 만들어진다는 것(필요만 보임)은 말할 수 없다"
+    ],
+    "flow": "뉴런은 못 읽는다? → 켜지는 곳 말고 더하는 것을 읽기 → 꺼서 확인 → 두 뜻 동시는 1% 이하 · 층 넘어 같은 뜻 · 사실은 여러 길 → 세 반론 모두 약하다",
+    "seomun": {
+      "madi": [
+        "언어 모델 속을 들여다보는 연구는 뉴런 하나하나보다 따로 학습시킨 도구로 모델을 읽어 왔는데,",
+        "뉴런은 여러 뜻이 섞여 있고, 층마다 뜻이 바뀌고, 사실이 흩어져 있어 읽기 어렵다고 여겨졌기 때문이다.",
+        "Anthropic 연구진이 이 세 근거가 정말 맞는지 다시 따져 보고자,",
+        "뉴런이 언제 켜지는지가 아니라 켜지면 무엇을 더하는지를 단어로 읽고, 그 뉴런을 꺼서 확인하니,",
+        "한 번에 서로 무관한 두 뜻을 더하는 뉴런은 백에 하나도 안 되었다."
+      ],
+      "hangye": "다만 8~32B 모델 네 개에서 본 것이라 더 큰 모델은 모르고, 꺼서 줄었다는 것은 필요하다는 뜻일 뿐 그 뉴런만으로 충분하다는 뜻은 아니다."
+    },
+    "hannun": "두 뜻을 동시에 더하는 뉴런 · 약 1% 이하",
+    "extra": {
+      "label": "흐름 그림",
+      "href": "../anthropic-papers/visuals/2026-12-20-neuron-basis-objections-flow.html"
+    }
   }
 ]

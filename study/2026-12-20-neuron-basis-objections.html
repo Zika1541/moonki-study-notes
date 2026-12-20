@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Returning to the neuron basis for interpretability, part 1: Answering three objections</title>
+<meta name="description" content="언어 모델 속을 들여다보는 연구는 뉴런 하나하나보다 따로 학습시킨 도구로 모델을 읽어 왔는데,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#111111,#e8e8e8);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e2e2e2,#333333)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:680px;margin:0 auto;padding:56px 22px 80px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.meta{color:var(--mute);font-size:14px;margin:0}
+h1{font-size:30px;line-height:1.35;font-weight:700;margin:8px 0 0}
+.kind{color:var(--mute);font-size:15px;margin:6px 0 0}
+.line{font-size:19px;margin:28px 0 0}
+hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+dl{margin:0}
+dt{font-size:14px;font-weight:700;color:var(--mute);margin-top:24px}
+dt:first-child{margin-top:0}
+dd{margin:2px 0 0}
+.flow{font-weight:700}
+.links{font-size:15px;color:var(--mute)}
+.links a{margin-right:16px}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.ph{position:relative;display:block;margin:14px 0 0;text-decoration:none;color:#fff}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 14px;font-size:24px;line-height:1.35;font-weight:700;letter-spacing:-.01em;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+ol.list li.has-ph p.fl{font-size:15px;color:var(--mute);margin-top:10px}
+figure.photo{margin:30px 0 0}
+figure.photo img{display:block;width:100%;height:auto;filter:grayscale(1)}
+figure.photo figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+@media (max-width:560px){.ph span{font-size:18px;padding:36px 12px 10px}}
+.seomun{margin:36px 0 0}
+.seomun p{display:grid;grid-template-columns:4.2em 1fr;gap:0 12px;margin:0 0 10px;font-size:19px;line-height:1.75}
+.seomun p span{font-size:13px;color:var(--mute);padding-top:5px}
+.seomun p.last{margin-top:26px}
+ul.more{list-style:none;padding:0;margin:0}
+ul.more li{margin:0 0 8px}
+@media (max-width:480px){.seomun p{grid-template-columns:1fr}.seomun p span{padding-top:0}}
+ol.list{list-style:none;padding:0;margin:0}
+ol.list li{padding:22px 0;border-top:1px solid var(--rule)}
+ol.list li:last-child{border-bottom:1px solid var(--rule)}
+ol.list a{font-size:19px;font-weight:700;text-decoration:none}
+ol.list a:hover{text-decoration:underline}
+ol.list p{margin:4px 0 0}
+h2{font-size:20px;font-weight:700;margin:48px 0 12px}
+h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+.wide{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:0 56px;align-items:start}
+.wide main{max-width:none;margin:0;padding-left:0;padding-right:0}
+.side{position:sticky;top:24px;padding:56px 0 40px}
+.side p{font-size:13px;color:var(--mute);margin:0 0 8px}
+.side iframe{display:block;width:100%;height:min(860px,calc(100vh - 110px));border:0;border-radius:10px;background:#0c0f16}
+@media (max-width:1100px){.wide{display:block;max-width:680px}.side{position:static;padding:0 0 60px}.side iframe{height:820px}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← 논문 스터디</a>
+<p class="meta" style="margin-top:28px">2026-12-20 · Anthropic Alignment Blog · 2026-11-23</p>
+<h1>Returning to the neuron basis for interpretability, part 1: Answering three objections</h1>
+<p class="kind">뉴런을 읽는 새 도구를 만든 논문이 아니라, 뉴런을 버리게 한 세 반론을 다시 검사한 논문</p>
+
+<div class="seomun">
+<p><span>현실</span>언어 모델 속을 들여다보는 연구는 뉴런 하나하나보다 따로 학습시킨 도구로 모델을 읽어 왔는데,</p>
+<p><span>문제</span>뉴런은 여러 뜻이 섞여 있고, 층마다 뜻이 바뀌고, 사실이 흩어져 있어 읽기 어렵다고 여겨졌기 때문이다.</p>
+<p><span>까닭</span>Anthropic 연구진이 이 세 근거가 정말 맞는지 다시 따져 보고자,</p>
+<p><span>한 일</span>뉴런이 언제 켜지는지가 아니라 켜지면 무엇을 더하는지를 단어로 읽고, 그 뉴런을 꺼서 확인하니,</p>
+<p><span>결과</span>한 번에 서로 무관한 두 뜻을 더하는 뉴런은 백에 하나도 안 되었다.</p>
+<p class="last"><span>한계</span>다만 8~32B 모델 네 개에서 본 것이라 더 큰 모델은 모르고, 꺼서 줄었다는 것은 필요하다는 뜻일 뿐 그 뉴런만으로 충분하다는 뜻은 아니다.</p>
+</div>
+<hr>
+<p class="meta" style="margin-bottom:10px">더 보기</p>
+<ul class="more">
+<li><a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-20-neuron-basis-objections.md">정리 노트</a></li>
+<li><a href="../anthropic-papers/visuals/2026-12-20-neuron-basis-objections-flow.html">흐름 그림</a></li>
+<li><a href="https://github.com/Zika1541/moonki-study-notes/blob/main/learning/2026-12-20-anthropic-neuron-basis-objections.md">학습 과정 분석</a></li>
+<li><a href="https://alignment.anthropic.com/2026/neuron-basis-theory/">원문</a></li>
+</ul>
+<p class="meta" style="margin-top:40px">짜임: <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/study/SEOMUN.md">훈민정음 세종 서문 54자</a></p>
+</main>
+</body>
+</html>
