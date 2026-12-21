@@ -25,7 +25,7 @@
 | 태그 | 논문 |
 |---|---|
 | `AI가-연구를-돕나` | 12-09 Coding agents · 12-10 Dwarf planet · 12-11 Acceleration · 12-13 Read-Grep-Synthesize · 12-16 Scaling agents · 12-18 Claude Conjectures |
-| `AI-정렬·안전` | 12-08 Pacing the frontier · 12-12 Multi-agent governance · 12-13 Pretraining misalignment · 12-14 HHH Robots · 12-19 FlashProve · 12-20 Neuron basis |
+| `AI-정렬·안전` | 12-08 Pacing the frontier · 12-12 Multi-agent governance · 12-13 Pretraining misalignment · 12-14 HHH Robots · 12-19 FlashProve · 12-20 Neuron basis · 12-21 Neuron basis part 2 |
 | `AI와-사회` | 12-09 Coding agents · 12-11 Acceleration · 12-12 Multi-agent governance · 12-15 Wellbeing · 12-17 Undercurrents |
 
 ## 사람 태그
@@ -66,3 +66,4 @@
 5. 근거는 노트 내용만. 두 논문이 서로 인용했는지 같은 원문 사실은 확인하지 않았으면 쓰지 않는다.
 | 12-19 | 오전 | [FlashProve 업데이트](../anthropic-papers/2026-12-19-flashprove-progress.md) | 채점-믿을-수-있나 | AI-정렬·안전 |
 | 12-20 | 오전 | [Neuron basis part 1](../anthropic-papers/2026-12-20-neuron-basis-objections.md) | 인과-상관 · 채점-믿을-수-있나 | AI-정렬·안전 |
+| 12-21 | 오전 | [Neuron basis part 2](../anthropic-papers/2026-12-21-neuron-basis-applications.md) | 채점-믿을-수-있나 · 인과-상관 | AI-정렬·안전 |

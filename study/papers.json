@@ -580,5 +580,39 @@
       "label": "흐름 그림",
       "href": "../anthropic-papers/visuals/2026-12-20-neuron-basis-objections-flow.html"
     }
+  },
+  {
+    "id": "2026-12-21-neuron-basis-applications",
+    "track": "anthropic",
+    "date": "2026-12-21",
+    "title": "Returning to the neuron basis for interpretability, part 2: Using neurons for safety applications",
+    "where": "Anthropic Alignment Blog · 2026-11-23",
+    "note": "anthropic-papers/2026-12-21-neuron-basis-applications.md",
+    "source": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
+    "learning": "learning/2026-12-21-anthropic-neuron-basis-applications.md",
+    "kind": "새 해석 도구를 학습시킨 논문이 아니라, 모델에 원래 있는 뉴런을 학습 없이 골라 안전 작업에 써 보고 남이 만든 모델을 열어 본 논문",
+    "line": "라벨 없이 고른 뉴런으로 탐지·조향·감사를 해 보고, 지웠다는 모델을 열어 보니 23개 중 14개는 지식을 숨기고 있었다.",
+    "cards": [
+      "따로 학습하지 않고 라벨도 없이, 모델에 원래 있는 뉴런을 그대로 꺼내 써서 안전 작업을 할 수 있나?",
+      "Claude가 뉴런의 판독과 설명만 보고 여러 개를 골라 위험한 글 탐지와 행동 조향에 쓰고, 남이 숨은 행동을 심거나 지식을 지웠다는 모델을 원래 모델과 뉴런 단위로 비교했다",
+      "탐지는 글 검색보다 대체로 낫고 학습한 분류기보다는 대체로 못하며, 조향은 학습한 벡터만큼 통했고, 언러닝 모델 23개 중 14개는 정답을 여전히 1등으로 두고 있었다",
+      "뉴런 탐지기가 학습한 분류기를 대신한다는 것, 모든 언러닝이 숨기기만 한다는 것, 긴 사후학습에서도 원래 뉴런을 재사용한다는 것은 말할 수 없다"
+    ],
+    "flow": "학습 없이 뉴런을 쓸 수 있나? → 판독 보고 골라 지켜보기·더하기 → 탐지는 검색보다 낫고 조향은 학습 벡터만큼 → 남이 바꾼 모델과 비교 → 감사 40%→75% · 언러닝 23개 중 14개는 숨김 → 학습 때부터 가둬 두자",
+    "seomun": {
+      "madi": [
+        "AI 안의 위험을 찾고 다루는 도구는 대개 사람이 정답을 붙인 예시로 따로 학습시켜 만들어 왔는데,",
+        "새 위험이 나오면 예시를 모으는 동안 막지 못하고, 위험한 지식을 지웠다는 모델도 시험 점수로만 확인해 왔다.",
+        "Anthropic 연구진이 모델에 원래 있는 뉴런을 그대로 꺼내 쓸 수 있는지 보고자,",
+        "뉴런을 정답 예시 없이 골라 위험한 글 찾기와 행동 조종에 쓰고, 남이 바꾼 모델을 원래 모델과 뉴런 단위로 비교하니,",
+        "지식을 지웠다던 모델 23개 중 14개는 정답을 그대로 쥔 채 숨기고 있었다."
+      ],
+      "hangye": "다만 뉴런 탐지기는 정답으로 학습한 분류기보다 대체로 못하고, 짧게 고친 공개 모델 몇 가지만 본 것이라, 모든 언러닝이나 오래 학습한 모델에도 그렇다고는 말할 수 없다."
+    },
+    "hannun": "지웠다던 모델 23개 중 14개 · 정답은 그대로",
+    "extra": {
+      "label": "한 페이지 해설",
+      "href": "../anthropic-papers/visuals/2026-12-21-neuron-basis-applications-overview.html"
+    }
   }
 ]

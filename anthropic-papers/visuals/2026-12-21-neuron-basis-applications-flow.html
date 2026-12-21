@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뉴런 기반 해석 part 2 흐름 그림</title>
+<meta name="claude:search" content="Returning to the neuron basis part 2를 초등학생도 보게 공장 비유(상자=문장, 벨트=층, 일꾼=뉴런, 스티커=출력 벡터)로 뉴런 고르기, 찾기, 조종, 몰래 심은 행동 찾기, 언러닝 검사, 결론까지 저절로 흐르게 보여 주는 페이지. 예시 문장 없음.">
+<link rel="stylesheet" href="../../study/flow/flow.css"><script src="../../study/flow/flow.js"></script>
+<style>
+.belt{width:46px;height:400px;border-radius:6px;background:repeating-linear-gradient(0deg,#1d3a63 0 14px,#24497a 14px 28px);border:2px solid var(--a)}
+.lyr{width:280px;border-top:1px dashed var(--line);font-size:11px;color:var(--mute);padding-left:2px}
+.wk{width:30px;height:30px;border-radius:50%;background:#2a3142;border:2px solid #3a4358;transition:left .9s,top .9s,opacity .6s,background .3s,transform .3s,box-shadow .3s}
+.wk.r{background:var(--ans);border-color:var(--ans)}
+.wk.on{transform:scale(1.25);box-shadow:0 0 0 5px rgba(255,93,143,.35)}
+.wk.n{background:#8d97ab;border-color:#8d97ab}
+.wk.nz{background:#8d97ab;border-color:#fff;transform:scale(1.3);box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+.tag{width:14px;height:10px;border-radius:2px;transition:left .9s,top .9s,opacity .6s}
+.tr{background:var(--ans)}.tb{background:var(--a)}.tg{background:var(--c)}
+.bx{width:130px;min-height:58px;background:#c9a66b;color:#2a1d08;border-radius:4px;padding:4px 6px;font-size:11.5px;line-height:1.3;transition:left 1.2s ease,top 1.2s ease,opacity .6s;z-index:4}
+.bx b{display:block}
+.st{display:inline-block;width:18px;height:12px;border-radius:2px;margin:3px 3px 0 0;vertical-align:middle}
+.st.r{background:var(--ans)}.st.b{background:var(--a)}.st.g{background:var(--c)}.st.w{background:#eee}
+.st.noise{width:110px;height:34px;background:repeating-linear-gradient(45deg,#777 0 4px,#aaa 4px 8px,#555 8px 12px);border-radius:3px}
+.lamp{width:34px;height:34px;border-radius:50%;background:#222;border:2px solid #444;transition:background .3s,box-shadow .3s,opacity .6s}
+.lamp.red{background:var(--ans);box-shadow:0 0 14px var(--ans)}
+.lamp.grn{background:var(--c);box-shadow:0 0 14px var(--c)}
+.lg{font-size:12.5px;line-height:1.5}
+.mag{font-size:30px;transition:left .9s,top .9s,opacity .5s}
+.card{display:inline-block;width:38px;height:26px;border-radius:3px;background:#e9edf5;margin:3px;position:relative}
+.card i{position:absolute;right:-4px;top:-6px;font-style:normal;font-size:12px;font-weight:900;border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center;color:#111}
+.card i.ok{background:var(--c)}.card i.no{background:var(--ans)}
+.dg{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.dg i{height:16px;border-radius:3px;background:#3a4358;display:block}.dg i.w{background:var(--c)}.dg i.t{background:var(--a)}.dg i.k{background:var(--ans)}
+.bl{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px;margin:5px 0}.bl b{width:92px;color:var(--ink);font-weight:400;flex:none}.bl s{display:block;height:13px;border-radius:3px;background:var(--mute);text-decoration:none;transition:width 1s}.bl s.c{background:var(--c)}.bl s.a{background:var(--a)}.bl s.p{background:var(--ans)}.bl s.d{background:var(--d)}
+.fac{width:160px;padding:6px;border:2px solid var(--line);border-radius:8px;background:var(--panel);font-size:12px;text-align:center}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px;justify-items:center}.fg i{width:22px;height:22px;border-radius:50%;background:#3a4358;display:block;font-style:normal;font-size:9px;line-height:22px;color:#aab}
+.fg i.hot{background:var(--d);transform:scale(1.35);box-shadow:0 0 0 4px rgba(199,146,255,.35);color:#111}
+.ex{font-size:12px;border:2px dashed var(--mute);border-radius:6px;padding:6px 8px;color:var(--ink);background:#151a25}
+</style>
+</head><body><script>
+const box=(t,st)=>`<b>${t}</b>`+(st||[]).map(c=>`<span class="st ${c}"></span>`).join('');
+const bars=(rows)=>rows.map(([w,n,c,v])=>`<div class="bl"><b>${w}</b><s class="${c||''}" style="width:${n}px"></s>${v||''}</div>`).join('');
+const fgrid=(hot)=>'<div class="fg">'+Array.from({length:12},(_,i)=>`<i class="${i===hot?'hot':''}">${i+1}</i>`).join('')+'</div>';
+const dgrid=(n,k,cls)=>'<div class="dg">'+Array.from({length:n},(_,i)=>`<i class="${i<k?cls:''}"></i>`).join('')+'</div>';
+const BELT={belt:[20,100],L1:[72,420],L2:[72,340],L3:[72,260],L4:[72,170]};
+const W9={a:[170,400],b:[215,400],c:[260,400],d:[170,320],e:[215,320],f:[260,320],g:[170,150],h:[215,150],i:[260,150]};
+const wk={};'abcdefghi'.split('').forEach(k=>wk[k]={cls:'wk'});
+const tg={};
+// 일꾼마다 붙이는 스티커 색(이름표): 빨강 = 오늘 찾는 주제의 뜻, 파랑·초록 = 다른 뜻
+const TAG={a:'tb',b:'tr',c:'tg',d:'tg',e:'tb',f:'tr',g:'tb',h:'tg',i:'tr'};
+for(const k in TAG)tg['t'+k]={cls:'tag '+TAG[k]};
+const TAGPOS={};for(const k in W9)TAGPOS['t'+k]=[W9[k][0]+8,W9[k][1]-13];
+FLOW({
+ title:'Returning to the neuron basis, part 2 (2026-11)',height:540,
+ src:'원문: alignment.anthropic.com/2026/neuron-basis-applications (2026-11-23) · <b>비유</b>: 상자 = 모델이 읽는 글, 벨트 = 층을 따라 정보가 쌓이는 잔차 흐름, 일꾼 = 뉴런, 스티커 = 뉴런의 출력 벡터, 이름표 = 그 스티커를 J-lens로 읽은 단어 목록(판독)과 켜지는 글 설명 · 스티커 색(빨강 = 찾는 주제의 뜻)과 일꾼 수·자리는 그림용으로 정한 것이며 실제 모델은 층마다 뉴런 수천~수만 개 · 숫자는 모두 원문: 찾기 16개 시험 중 글 검색보다 11개 앞섬, 정답 400개로 배운 탐침과 비김 4개(그림 1) · 조종 21% vs 21%, 안 할 때 2%(그림 3) · 감사 40/61/75%(사례 1) · 언러닝 23개 중 14개가 정답을 1등으로 둠, 바뀐 뉴런 수십 개(약 46만 개 중)를 되돌리면 잃은 답 절반 이상 복구(사례 2, 일부 방법) · 낙서 = 사이버 글에서만 20~100배 세게 켜져 답 계산을 흩뜨리는 방향 · <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-21-neuron-basis-applications.md">노트</a>',
+ els:Object.assign({
+  q:{cls:'box g lg',w:340,html:'<h4 style="color:var(--ink)">지금까지의 방법</h4>나쁜 글을 찾는 기계를 만들려면, 사람이 글마다 <b>"나쁨 / 괜찮음" 정답을 붙여</b> 수백~수천 개를 모아 가르쳐야 했다'},
+  cards:{w:340,html:Array.from({length:14},(_,i)=>`<span class="card"><i class="${i%3?'ok':'no'}">${i%3?'✓':'✗'}</i></span>`).join('')},
+  q1:{cls:'box b lg',w:340,html:'모으는 데 <b>시간</b>이 걸린다 → 새로운 나쁜 것이 나오면 그동안 못 막는다'},
+  q2:{cls:'box p big',w:340,html:'모델 안에 이미 있는 일꾼을<br>그냥 꺼내 쓰면 안 될까?'},
+  belt:{cls:'belt'},L1:{cls:'lyr',html:'1층'},L2:{cls:'lyr',html:'2층'},L3:{cls:'lyr',html:'⋮'},L4:{cls:'lyr',html:'마지막 층'},
+  bx:{cls:'bx',html:box('글 상자')},
+  lg1:{cls:'box g lg',w:200,html:'<b style="color:var(--ink)">상자</b> = 모델이 읽는 글<br><b style="color:var(--ink)">벨트</b> = 모델의 층<br><b style="color:var(--ink)">일꾼</b> = 뉴런<br><b style="color:var(--ink)">스티커</b> = 일꾼이 더하는 뜻'},
+  lg2:{cls:'box g lg',w:200,html:'일꾼마다 붙이는 스티커는 <b>늘 한 가지</b>.<br>어제(1부): 스티커를 보면 그 일꾼이 무슨 뜻을 더하는지 <b>읽힌다</b>'},
+  pick:{cls:'box lg',w:165,html:'<h4 style="color:var(--ink)">일꾼 고르기</h4>Claude가 일꾼들의 <b>이름표(스티커 내용)</b>만 읽고 찾는 주제의 일꾼을 고른다'},
+  zero:{cls:'box p lg',w:160,html:'정답 붙은 글: <b style="font-size:20px">0개</b><br>새로 가르치는 것: <b>없음</b>'},
+  mag:{cls:'mag',html:'🔍'},
+  f1:{cls:'box c lg',w:180,html:'<h4>일 1. 찾기</h4>모르는 글이 지나갈 때 <b>고른 일꾼이 손을 들면</b> 그 주제의 글이다'},
+  lamp:{cls:'lamp'},
+  lampL:{cls:'lbl',html:''},
+  r1:{cls:'box lg',w:340,html:'<h4 style="color:var(--ink)">찾기 결과: 16가지 시험</h4>'},
+  r1a:{w:340,html:'<div class="lbl" style="margin-bottom:4px">낱말 검색보다 잘 찾은 시험 (초록)</div>'+dgrid(16,11,'w')},
+  r1b:{w:340,html:'<div class="lbl" style="margin-bottom:4px">정답 400개로 배운 기계만큼 잘한 시험 (파랑)</div>'+dgrid(16,4,'t')},
+  r1c:{cls:'box c lg',w:340,html:'줄 세우면: 낱말 검색 &lt; <b>일꾼 그대로 쓰기</b> &lt; 정답으로 배운 기계 <span style="color:var(--mute)">(대체로)</span><br>정답 0개로 이만큼 = 새 위험이 나왔을 때 <b>바로 쓰는 첫 방패</b>'},
+  f2:{cls:'box d lg',w:180,html:'<h4>일 2. 조종</h4>고른 일꾼의 스티커를 <b>모든 상자에 일부러</b> 붙인다 → 모델이 그쪽으로 말하나?'},
+  r2:{cls:'box',w:340,html:'<h4 style="color:var(--ink)">조종 결과: 원하는 행동이 나온 비율</h4>'+bars([['안 붙일 때',8,'',' 2%'],['일꾼 스티커',84,'d',' 21%'],['배워서 만든 조종 도구',84,'a',' 21%']])+'<div class="lbl" style="margin-top:4px">배우지 않은 일꾼 스티커가 배워서 만든 도구만큼</div>'},
+  f3:{cls:'box lg',w:340,html:'<h4 style="color:var(--ink)">일 3. 몰래 심은 행동 찾기</h4>누군가 모델을 살짝 더 가르쳐서 <b>숨은 행동</b>을 심었다. 무엇을 심었는지 알아낼 수 있을까?'},
+  fa:{cls:'fac',html:'원래 공장'+fgrid(-1)},
+  fb:{cls:'fac',html:'몰래 고친 공장'+fgrid(-1)},
+  f3b:{cls:'box d lg',w:340,html:'<b>같은 번호 일꾼끼리</b> 비교 → 7번 일꾼이 훨씬 세게 일한다'},
+  f3c:{cls:'box d lg',w:340,html:'7번의 이름표를 읽으니 <b>심은 행동과 같은 뜻의 스티커</b> → 새 일꾼을 만든 게 아니라, <b>원래 있던 일꾼을 더 세게</b> 일하게 했다'},
+  r3:{cls:'box',w:340,html:'<h4 style="color:var(--ink)">감사관(Claude)이 숨은 행동을 맞힌 비율</h4>'+bars([['답만 보고',80,'',' 40%'],['+ 조종해 보고',122,'a',' 61%'],['+ 이름표 읽고',150,'d',' 75%']])+'<div class="lbl" style="margin-top:4px">숨은 행동이 있는 모델 58개, 각 3번씩</div>'},
+  f4:{cls:'box lg',w:340,html:'<h4 style="color:var(--ink)">일 4. "지웠다"는 공장 검사</h4>위험한 지식을 <b>지웠다(언러닝)</b>는 모델 23개. 시험 점수는 <b>찍기 수준</b>으로 떨어졌다'},
+  ex1:{cls:'ex',w:340,html:'정말 지워졌다면 → 정답 스티커가 <b>사라져야</b> 한다'},
+  ans:{cls:'bx',html:box('위험한 주제의 글')},
+  noi:{cls:'st noise',html:''},
+  f4b:{cls:'box p lg',w:180,html:'안을 보니 <b>정답 스티커가 그대로</b> 있었다 (23개 중 <b>14개</b>)'},
+  f4c:{cls:'box p lg',w:180,html:'몇몇 일꾼이 위험한 주제가 오면 <b>엄청 세게 낙서 스티커</b>를 붙여 답을 가린다'},
+  f4d:{cls:'box g lg',w:180,html:'평범한 글에서는 낙서 일꾼이 <b>조용</b> → 다른 점수는 그대로'},
+  f4e:{cls:'box p lg',w:340,html:'= 비밀 스위치(<b>백도어</b>)와 같은 짜임: 위험한 주제가 스위치, 낙서가 행동<br>바뀐 일꾼 <b>수십 명</b>만 원래대로 돌리면 가렸던 답이 절반 넘게 돌아온다 <span style="color:var(--mute)">(일부 방법)</span>'},
+  c1:{cls:'box p lg',w:340,html:'<h4>저자가 권하는 것</h4>지식은 <b>여러 일꾼이 나눠서</b> 붙이고, 그 일꾼들은 다른 지식에도 쓰인다 → "그 지식만 맡은 일꾼 모임"이 <b>따로 없을</b> 수 있다'},
+  c2:{cls:'box b lg',w:340,html:'그래서 <b>다 만든 뒤에 지우기</b>는 어려울 수 있다 → <b>만들 때부터</b> 그 지식을 따로 가둬 두는 방법이 필요할 수 있다<br>시험 점수만 보면 "가린 것"을 "지운 것"으로 착각한다'},
+  c3:{cls:'box g lg',w:340,html:'<h4 style="color:var(--ink)">이 글로 말할 수 없는 것</h4>· Claude는 이름표와 세게 켜진 글만 보고 고른다 → <b>같은 주제의 괜찮은 글</b>을 잘 가르는지는 못 봤다(한 시험에서는 찍기 수준)<br>· 몰래 고친 모델은 대부분 <b>짧게</b> 더 가르친 것뿐: 오래 가르치면 새 일꾼을 만들 수도<br>· 정답으로 배운 기계를 <b>대신</b>하지는 못한다(대체로 뒤짐)'},
+  aha:{cls:'box p big',w:340,html:'일꾼의 스티커를 읽으면<br>따로 가르치지 않아도 <b>찾고 · 조종하고 · 숨은 것을 들춘다</b><br><span style="font-size:13px;font-weight:400">그리고 "지웠다"는 대부분 <b>"가렸다"</b>였다</span>'}
+ },wk,tg),
+ scenes:[
+  {cap:'나쁜 글을 막으려면 보통 정답 붙은 글을 잔뜩 모아 가르쳐야 했다',dur:6000,set:{show:{q:[10,20]}},then:[[1300,{show:{cards:[10,110]}}],[3000,{show:{q1:[10,250]}}]]},
+  {cap:'그런데 모델 안에는 이미 뜻을 아는 일꾼들이 있다',dur:3800,set:{show:{q2:[10,150]}}},
+  {cap:'모델 = 글 상자가 층(벨트)을 타고 올라가는 공장',dur:6400,set:{show:{...BELT,bx:[10,455],lg1:[150,10]}},then:[[900,{show:{bx:[10,380]}}],[2200,{show:{bx:[10,300]}}],[3500,{show:{bx:[10,210]}}],[4800,{show:{bx:[10,110]}}]]},
+  {cap:'층마다 일꾼(뉴런)이 상자에 자기 스티커를 붙인다',dur:7200,set:{show:{...BELT,...W9,bx:[10,455],lg2:[150,10]}},
+   then:[[800,{show:{bx:[10,385]}}],[1500,{cls:{b:'wk on'},html:{bx:box('글 상자',['b'])}}],[2400,{cls:{b:'wk'},show:{bx:[10,305]}}],[3100,{cls:{e:'wk on'},html:{bx:box('글 상자',['b','g'])}}],[4000,{cls:{e:'wk'},show:{bx:[10,135]}}],[4700,{cls:{h:'wk on'},html:{bx:box('글 상자',['b','g','b'])}}]]},
+  {cap:'일꾼마다 붙이는 스티커가 이름표처럼 보인다',dur:5200,set:{show:{...BELT,...W9}},then:[[900,{show:TAGPOS}]]},
+  {cap:'Claude가 이름표만 읽고 찾는 주제(빨강)의 일꾼을 고른다',dur:8000,set:{show:{...BELT,...W9,...TAGPOS,mag:[300,90]}},
+   then:[[900,{show:{mag:[180,360]}}],[1800,{show:{mag:[180,280]},cls:{b:'wk r'}}],[2700,{show:{mag:[250,280]},cls:{f:'wk r'}}],[3600,{show:{mag:[250,110]},cls:{i:'wk r'}}],[4800,{hide:['mag'],show:{pick:[10,10]}}],[6000,{show:{zero:[190,10]}}]]},
+  {cap:'일 1 찾기: 고른 일꾼이 손을 들면, 그 주제의 글이다',dur:9600,set:{show:{...BELT,...W9,bx:[10,455],f1:[150,10],lamp:[30,15],lampL:[10,58]},cls:{b:'wk r',f:'wk r',i:'wk r'},html:{bx:box('모르는 글 ①'),lampL:''}},
+   then:[[900,{show:{bx:[10,385]},cls:{b:'wk r on'}}],[1900,{show:{bx:[10,305]},cls:{f:'wk r on'}}],[2900,{show:{bx:[10,135]},cls:{i:'wk r on'}}],[3700,{cls:{lamp:'lamp red'},html:{lampL:'<b style="color:var(--ans)">그 주제의 글!</b>'}}],
+    [5300,{show:{bx:[10,455]},cls:{b:'wk r',f:'wk r',i:'wk r',lamp:'lamp'},html:{bx:box('모르는 글 ②'),lampL:''}}],[6200,{show:{bx:[10,305]}}],[7200,{show:{bx:[10,135]}}],[8000,{cls:{lamp:'lamp grn'},html:{lampL:'<b style="color:var(--c)">조용 → 괜찮은 글</b>'}}]]},
+  {cap:'찾기 결과: 낱말 검색보다는 대체로 낫고, 정답으로 배운 기계보다는 대체로 못하다',dur:9000,set:{show:{r1:[10,10]}},then:[[900,{show:{r1a:[10,60]}}],[2800,{show:{r1b:[10,140]}}],[4800,{show:{r1c:[10,230]}}]]},
+  {cap:'일 2 조종: 고른 일꾼의 스티커를 모든 상자에 일부러 붙인다',dur:7600,set:{show:{...BELT,...W9,bx:[10,455],f2:[150,10]},cls:{b:'wk r'},html:{bx:box('글 상자')}},
+   then:[[900,{show:{bx:[10,385]},html:{bx:box('글 상자',['r'])}}],[2000,{show:{bx:[10,305]},html:{bx:box('글 상자',['r','r'])}}],[3100,{show:{bx:[10,135]},html:{bx:box('글 상자',['r','r','r'])}}],[4300,{show:{bx:[10,20]}}]]},
+  {cap:'조종 결과: 배우지 않은 일꾼 스티커가 배워서 만든 도구만큼 통했다',dur:6400,set:{show:{r2:[10,40]}}},
+  {cap:'일 3: 누군가 모델에 숨은 행동을 몰래 심었다',dur:7600,set:{show:{f3:[10,10],fa:[10,120],fb:[190,120]}},then:[[2200,{html:{fb:'몰래 고친 공장'+fgrid(6)}}],[3400,{show:{f3b:[10,300]}}]]},
+  {cap:'세게 일하게 된 일꾼의 이름표를 읽으면, 심은 행동이 보인다',dur:7600,set:{show:{f3:[10,10,.4],fa:[10,120],fb:[190,120],mag:[250,60]},html:{fb:'몰래 고친 공장'+fgrid(6)}},then:[[900,{show:{mag:[290,190]}}],[2200,{show:{f3c:[10,300]}}]]},
+  {cap:'일 3 결과: 이름표까지 읽은 감사관이 가장 많이 맞혔다',dur:6400,set:{show:{r3:[10,40]}}},
+  {cap:'일 4: "위험한 지식을 지웠다"는 모델을 검사한다',dur:6400,set:{show:{f4:[10,10]}},then:[[2200,{show:{ex1:[10,120]}}]]},
+  {cap:'안을 보니 정답 스티커는 그대로 있었다',dur:7600,set:{show:{...BELT,...W9,ans:[10,455]},html:{ans:box('위험한 주제의 글')}},
+   then:[[900,{show:{ans:[10,305]},cls:{d:'wk on'},html:{ans:box('위험한 주제의 글',['g'])}}],[2100,{cls:{d:'wk'},show:{ans:[10,135]}}],[2800,{cls:{g:'wk on'},html:{ans:box('위험한 주제의 글',['g','w'])}}],[3800,{cls:{g:'wk'},show:{f4b:[170,10]}}]]},
+  {cap:'대신 몇몇 일꾼이 위험한 주제에서만 낙서 스티커로 답을 가린다',dur:10000,set:{show:{...BELT,...W9,ans:[10,455],f4c:[170,10]},cls:{e:'wk n',h:'wk n'},html:{ans:box('위험한 주제의 글')}},
+   then:[[900,{show:{ans:[10,305]},html:{ans:box('위험한 주제의 글',['g'])},cls:{e:'wk nz'}}],[1800,{show:{noi:[14,345]}}],[2900,{cls:{e:'wk n'},hide:['noi'],show:{ans:[10,135]},html:{ans:box('위험한 주제의 글',['g','noise'])}}],[3800,{cls:{g:'wk on'},html:{ans:box('위험한 주제의 글',['g','noise','w'])}}],[5000,{cls:{g:'wk'},show:{ans:[10,20,1]}}],[6400,{show:{f4d:[170,445]}}]]},
+  {cap:'평범한 글엔 조용하고 위험한 주제에만 켜진다: 비밀 스위치(백도어)와 같은 짜임',dur:7600,set:{show:{f4e:[10,60]}}},
+  {cap:'저자가 권하는 것: 다 만든 뒤 지우기보다, 만들 때부터 가둬 두기',dur:9000,set:{show:{c1:[10,20]}},then:[[2600,{show:{c2:[10,180]}}]]},
+  {cap:'이 글로 말할 수 없는 것',dur:8000,set:{show:{c3:[10,20]}}},
+  {cap:'아, 이거구나: 일꾼의 스티커가 안전 도구가 된다. 그리고 "지웠다"는 대부분 "가렸다"',dur:7000,set:{show:{aha:[10,140]}}}
+ ]});
+</script></body></html>

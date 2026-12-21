@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>머릿속 꼬마 친구들 그림책</title>
+<meta name="claude:search" content="AI 모델 속 뉴런을 색깔 모자를 쓴 꼬마 친구들로 그린 어린이용 그림책. 한 장씩 넘기며 친구 고르기, 손 들기, 스티커 붙이기, 몰래 바꾼 친구 찾기, 이불로 덮은 장난감 이야기를 본다. 'Returning to the neuron basis part 2' 논문을 다섯 살에게 설명하는 버전.">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#fff6dd;--ink:#3a2a1a;--red:#ff5a5a;--blue:#4aa3ff;--grn:#45c46b;--yel:#ffcc33;--pur:#a774ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:"Jua","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1{text-align:center;font-size:clamp(26px,6vw,40px);margin:18px 12px 4px;font-weight:400}
+.sub{text-align:center;margin:0 12px 10px;font-size:16px;opacity:.7}
+.book{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.book::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;padding:6px 14px 10px}
+.pg svg{width:min(100%,640px);height:auto;background:#fff;border-radius:28px;border:4px solid var(--ink)}
+.pg p{font-size:clamp(22px,5vw,32px);text-align:center;margin:14px 6px 0;line-height:1.35;max-width:640px}
+.pg small{display:block;font-size:15px;opacity:.55;margin-top:6px}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px 0 26px}
+button{font:inherit;font-size:22px;min-width:64px;min-height:56px;border-radius:20px;border:4px solid var(--ink);background:var(--yel);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+#n{font-size:20px;min-width:70px;text-align:center}
+svg text{font-family:"Jua",system-ui,sans-serif;fill:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.bob{animation:bob 1.2s ease-in-out infinite alternate}.wig{animation:wig .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}}
+@keyframes bob{to{transform:translateY(-8px)}}
+@keyframes wig{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+</style></head><body>
+<h1>머릿속 꼬마 친구들</h1>
+<p class="sub">옆으로 넘겨 보세요</p>
+<div class="book" id="book"></div>
+<div class="nav"><button id="pv" aria-label="앞 장">◀</button><span id="n"></span><button id="nx" aria-label="다음 장">▶</button></div>
+<script>
+{
+// 꼬마 친구 하나: 동그란 몸, 눈, 웃는 입, 색 모자
+const kid=(x,y,c,o={})=>{const r=o.r||26,s=o.sad;let g=`<g class="${o.cls||''}" transform="translate(${x} ${y})">`;
+ if(o.big)g+=`<circle r="${r+12}" fill="${c}" opacity=".25"/>`;
+ g+=`<circle r="${r}" fill="#ffe3c2" stroke="#3a2a1a" stroke-width="3"/>`;
+ g+=`<path d="M${-r*.85} ${-r*.35} Q0 ${-r*1.6} ${r*.85} ${-r*.35}Z" fill="${c}" stroke="#3a2a1a" stroke-width="3"/>`;
+ g+=`<circle cx="${-r*.33}" cy="${r*.05}" r="${r*.1}" fill="#3a2a1a"/><circle cx="${r*.33}" cy="${r*.05}" r="${r*.1}" fill="#3a2a1a"/>`;
+ g+=s?`<path d="M${-r*.3} ${r*.55} Q0 ${r*.3} ${r*.3} ${r*.55}" stroke="#3a2a1a" stroke-width="3" fill="none"/>`:`<path d="M${-r*.35} ${r*.35} Q0 ${r*.7} ${r*.35} ${r*.35}" stroke="#3a2a1a" stroke-width="3" fill="none"/>`;
+ if(o.hand)g+=`<g class="wig"><line x1="${r*.8}" y1="${-r*.2}" x2="${r*1.4}" y2="${-r*1.3}" stroke="#3a2a1a" stroke-width="4" stroke-linecap="round"/><circle cx="${r*1.45}" cy="${-r*1.4}" r="7" fill="#ffe3c2" stroke="#3a2a1a" stroke-width="3"/></g>`;
+ if(o.note)g+=`<text x="${r+4}" y="${-r}" font-size="30" class="bob">♪</text>`;
+ return g+'</g>'};
+const C=['#ff5a5a','#4aa3ff','#45c46b','#ffcc33','#a774ff'];
+const crowd=(x0,y0,cols,rows,gap,pick,o={})=>{let s='';let k=0;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const col=pick?pick(k):C[(k*7+r)%5];s+=kid(x0+c*gap,y0+r*gap,col,typeof o==='function'?o(k):o);k++}return s};
+const svg=b=>`<svg viewBox="0 0 640 420" role="img">${b}</svg>`;
+const red=k=>[2,7,11].includes(k)?'#ff5a5a':['#4aa3ff','#45c46b','#ffcc33','#a774ff'][k%4];
+const sticker=(x,y,c,w=46,h=30)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${c}" stroke="#3a2a1a" stroke-width="3"/>`;
+const head=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="40" fill="#fff9ee" stroke="#3a2a1a" stroke-width="4"/>`;
+const pages=[
+ [svg(`<ellipse cx="320" cy="220" rx="280" ry="180" fill="#ffe9f0" stroke="#3a2a1a" stroke-width="4"/>
+  <text x="320" y="70" text-anchor="middle" font-size="30">AI의 머릿속</text>${crowd(140,130,6,3,72,null)}`),
+  '똑똑한 AI의 머릿속에는<br>꼬마 친구가 아주아주 많아요.'],
+ [svg(`${crowd(110,110,4,1,140,k=>C[k])}
+  ${sticker(85,170,C[0])}${sticker(225,170,C[1])}${sticker(365,170,C[2])}${sticker(505,170,C[3])}
+  <text x="320" y="300" text-anchor="middle" font-size="26">모자 색 = 그 친구가 붙이는 스티커 색</text>
+  <text x="320" y="345" text-anchor="middle" font-size="22" opacity=".6">친구마다 늘 한 가지 색만 붙여요</text>`),
+  '친구들은 저마다 좋아하는 색이 하나씩 있어요.<br>늘 그 색 스티커만 붙여요.'],
+ [svg(`<g transform="translate(150 200)"><circle r="60" fill="#ffe3c2" stroke="#3a2a1a" stroke-width="3"/><rect x="-62" y="-80" width="124" height="36" rx="10" fill="#4aa3ff" stroke="#3a2a1a" stroke-width="3"/><circle cx="-20" cy="0" r="6"/><circle cx="20" cy="0" r="6"/><path d="M-20 30 Q0 22 20 30" stroke="#3a2a1a" stroke-width="3" fill="none"/></g>
+  <text x="150" y="310" text-anchor="middle" font-size="24">새 경찰 친구</text>
+  ${[0,1,2,3,4,5].map(i=>`<rect x="${300+(i%3)*95}" y="${110+Math.floor(i/3)*110}" width="80" height="90" rx="10" fill="#fff" stroke="#3a2a1a" stroke-width="3"/><text x="${340+(i%3)*95}" y="${170+Math.floor(i/3)*110}" text-anchor="middle" font-size="40" fill="${i%2?'#45c46b':'#ff5a5a'}">${i%2?'○':'✕'}</text>`).join('')}
+  <text x="440" y="370" text-anchor="middle" font-size="24">하나하나 가르쳐요… 오래 걸려요</text>`),
+  '예전에는 나쁜 걸 찾으려면<br>새 경찰 친구를 오래오래 가르쳐야 했어요.'],
+ [svg(`${crowd(130,130,6,3,76,red,k=>[2,7,11].includes(k)?{big:1,r:26}:{})}
+  <text x="320" y="390" text-anchor="middle" font-size="26">가르칠 필요 없어요!</text>`),
+  '이번에는 원래 있던 친구 중에서<br><b style="color:#ff5a5a">빨간 모자 친구들</b>만 쏙 골랐어요.'],
+ [svg(`<rect x="40" y="40" width="170" height="110" rx="14" fill="#fff" stroke="#3a2a1a" stroke-width="3"/><text x="125" y="105" text-anchor="middle" font-size="26">이야기 하나</text>
+  ${kid(330,120,'#ff5a5a',{hand:1})}${kid(430,120,'#ff5a5a',{hand:1})}${kid(530,120,'#ff5a5a',{hand:1})}
+  <text x="430" y="60" text-anchor="middle" font-size="26">"나야! 나야!"</text>
+  <circle cx="320" cy="300" r="50" fill="#ff5a5a" stroke="#3a2a1a" stroke-width="4" class="bob"/><text x="320" y="390" text-anchor="middle" font-size="26">조심해야 할 이야기예요!</text>`),
+  '빨간 친구들이 "나야!" 하고 손을 들면<br>조심해야 할 이야기예요.'],
+ [svg(`${kid(110,200,'#a774ff',{r:34})}
+  <path d="M160 200 L250 200" stroke="#3a2a1a" stroke-width="5" marker-end="url(#a)"/><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3a2a1a"/></marker></defs>
+  <rect x="270" y="90" width="320" height="230" rx="18" fill="#fff" stroke="#3a2a1a" stroke-width="3"/>
+  ${[0,1,2,3,4,5,6,7].map(i=>sticker(300+(i%4)*72,130+Math.floor(i/4)*80,'#a774ff',52,40)).join('')}
+  <text x="430" y="370" text-anchor="middle" font-size="26">AI가 보라색 쪽으로 말해요</text>`),
+  '보라 친구의 스티커를 잔뜩 붙이면<br>AI가 그쪽으로 말을 해요.'],
+ [svg(`<text x="165" y="50" text-anchor="middle" font-size="26">원래 집</text><text x="475" y="50" text-anchor="middle" font-size="26">누가 몰래 바꾼 집</text>
+  ${head(30,70,270,300)}${head(340,70,270,300)}
+  ${crowd(85,130,3,3,80,k=>k===4?'#ff9f43':C[k%5])}${crowd(395,130,3,3,80,k=>k===4?'#ff9f43':C[k%5],k=>k===4?{big:1,note:1,r:32}:{})}
+  <text x="475" y="400" text-anchor="middle" font-size="24">혼자 크게 노래해요!</text>`),
+  '다른 사람이 몰래 바꾼 집이 있어요. 뭘 바꿨는지는 몰라요.<br>원래 집과 나란히 보면 갑자기 크게 노래하는 친구가 보여요.<br>그 친구 색을 보면 <b>몰래 바꾼 게 뭔지</b> 알아요!'],
+ [svg(`<rect x="60" y="250" width="520" height="40" rx="10" fill="#c98a4b" stroke="#3a2a1a" stroke-width="3"/>
+  <path d="M90 250 Q120 120 320 130 Q520 120 550 250Z" fill="#9ec9ff" stroke="#3a2a1a" stroke-width="4"/>
+  ${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${140+i*48}" cy="${165+((i*37)%30)}" r="5" fill="#3a2a1a" opacity=".25"/>`).join('')}
+  <text x="320" y="90" text-anchor="middle" font-size="28">"장난감 버렸어요!"</text>
+  <text x="320" y="350" text-anchor="middle" font-size="26">…사실은 이불로 덮어 놓은 것</text>
+  <g class="bob"><rect x="300" y="200" width="40" height="40" rx="6" fill="#ffcc33" stroke="#3a2a1a" stroke-width="3"/></g>`),
+  '"무서운 지식을 지웠어요!" 했는데<br>사실은 <b>이불로 덮어 놓은 것</b>이었어요.<br><small>(지웠다던 AI 23개 중 14개)</small>'],
+ [svg(`<path d="M90 250 Q120 120 320 130 Q520 120 550 250Z" fill="#9ec9ff" stroke="#3a2a1a" stroke-width="4" transform="translate(-60 40) rotate(-12 320 200)" opacity=".85"/>
+  <rect x="60" y="250" width="520" height="40" rx="10" fill="#c98a4b" stroke="#3a2a1a" stroke-width="3"/>
+  <rect x="300" y="200" width="40" height="40" rx="6" fill="#ffcc33" stroke="#3a2a1a" stroke-width="3"/>
+  ${kid(470,170,'#ff5a5a',{hand:1})}<text x="470" y="90" text-anchor="middle" font-size="26">"짠! 그대로 있네"</text>
+  <text x="320" y="360" text-anchor="middle" font-size="24">이불만 걷으면 다시 나와요</text>`),
+  '이불을 살짝 걷으면<br>장난감은 그대로 있어요.'],
+ [svg(`<rect x="70" y="140" width="200" height="170" rx="14" fill="#ffd6a0" stroke="#3a2a1a" stroke-width="4"/><path d="M70 140 L170 90 L270 140" fill="#ffb366" stroke="#3a2a1a" stroke-width="4"/><text x="170" y="240" text-anchor="middle" font-size="24">장난감 방</text>
+  <rect x="370" y="160" width="190" height="150" rx="10" fill="#d9d9d9" stroke="#3a2a1a" stroke-width="4"/><rect x="445" y="140" width="40" height="30" rx="6" fill="#888" stroke="#3a2a1a" stroke-width="3"/><text x="465" y="250" text-anchor="middle" font-size="24">잠금 상자</text>
+  <text x="320" y="380" text-anchor="middle" font-size="26">처음부터 따로 넣어 두기</text>`),
+  '그래서 무서운 장난감은<br><b>처음부터 잠금 상자에</b> 따로 넣어 두자고 해요.'],
+ [svg(`${crowd(130,150,6,2,76,k=>C[k%5],k=>({hand:k%2===0}))}<text x="320" y="340" text-anchor="middle" font-size="30">친구들 색을 보면 많은 걸 알 수 있어요</text>`),
+  '끝! 꼬마 친구들의 색을 보면<br>찾고, 움직이고, 숨은 것도 찾을 수 있어요.<br><small>그래도 비슷한 색 친구는 헷갈릴 때가 있어요.</small>']
+];
+const book=document.getElementById('book');
+book.innerHTML=pages.map(([s,t],i)=>`<section class="pg" aria-label="${i+1}쪽">${s}<p>${t}</p></section>`).join('');
+const pg=[...book.children],n=document.getElementById('n');
+let cur=0;const go=i=>{cur=Math.max(0,Math.min(pg.length-1,i));pg[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){cur=pg.indexOf(e.target);n.textContent=`${cur+1} / ${pg.length}`}}),{root:book,threshold:[.6]});
+pg.forEach(p=>io.observe(p));n.textContent=`1 / ${pg.length}`;
+document.getElementById('pv').onclick=()=>go(cur-1);document.getElementById('nx').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+}
+</script>
+</body></html>
