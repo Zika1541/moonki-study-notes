@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뉴런으로 하는 안전 작업 한눈에</title>
+<meta name="claude:search" content="Anthropic 정렬 블로그 글 'Returning to the neuron basis, part 2'를 그림으로 풀어 쓴 한 페이지 해설. 뉴런 구조, 라벨 없는 탐지기, 조향, 파인튜닝 감사, 백도어 트리거 찾기, 언러닝이 지식을 숨기는 방식, 결론과 한계를 막대·칸 그림과 도식으로 보여 준다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1018);--ink:light-dark(#15161c,#eceef5);--mute:light-dark(#6a6f7d,#9aa1b2);--line:light-dark(#e3e5ec,#262a38);--soft:light-dark(#f4f5f9,#161a25);--acc:light-dark(#1d2bd8,#7d8bff);--pos:light-dark(#0f8a5f,#4fd39a);--neg:light-dark(#d4285a,#ff6f97);--warn:light-dark(#c46a00,#ffb054);--gray:light-dark(#b9bdc8,#4a5064)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:#1d2bd8;color:#fff;padding:36px 16px 30px}
+header div,main section{max-width:860px;margin:0 auto}
+header small{opacity:.85;font-size:13px}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 10px;font-weight:900}
+header p{margin:0;font-size:17px;max-width:680px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav div{max-width:860px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 12px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 10px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--soft);outline:none}
+main{padding:0 16px 60px}
+section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+h2{font-size:24px;line-height:1.25;margin:0 0 6px}
+h2 span{color:var(--acc);margin-right:8px}
+.lead{color:var(--mute);margin:0 0 18px}
+h3{font-size:17px;margin:22px 0 8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--soft);border-radius:10px;padding:14px 16px}
+.card b.t{display:block;font-size:15px;margin-bottom:4px}
+.no{border-left:4px solid var(--gray)}.yes{border-left:4px solid var(--acc)}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"Noto Sans KR",system-ui,sans-serif;fill:var(--ink)}
+.bars{display:grid;gap:8px;margin:8px 0 4px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;align-items:center;gap:10px;font-size:14px}
+.row i{display:block;height:20px;border-radius:4px;background:var(--gray)}
+.row i.a{background:var(--acc)}.row i.p{background:var(--pos)}.row i.n{background:var(--neg)}
+.row em{font-style:normal;font-weight:700;text-align:right}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.grid{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.grid i{width:26px;height:26px;border-radius:5px;background:var(--gray);display:block}
+.grid i.p{background:var(--pos)}.grid i.t{background:var(--warn)}.grid i.a{background:var(--acc)}.grid i.n{background:var(--neg)}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.big{font-size:44px;font-weight:900;line-height:1;color:var(--acc)}
+.big.n{color:var(--neg)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0}
+.stat div{background:var(--soft);border-radius:10px;padding:14px}
+.stat p{margin:6px 0 0;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
+.steps div{background:var(--soft);border-radius:10px;padding:12px;font-size:14px;position:relative}
+.steps div b{display:block;color:var(--acc);font-size:13px}
+.pull{font-size:20px;font-weight:700;line-height:1.4;border-left:5px solid var(--acc);padding:4px 0 4px 14px;margin:18px 0}
+.pull.n{border-color:var(--neg)}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.lim{display:grid;gap:10px}
+.lim div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.lim b{color:var(--neg)}
+footer{max-width:860px;margin:24px auto 0;font-size:13px;color:var(--mute);padding:0 16px 40px}
+footer a{color:var(--acc)}
+@media(prefers-reduced-motion:no-preference){.row i{transition:width .8s}}
+</style></head><body>
+<header><div>
+<small>Anthropic Alignment Blog · 2026-11-23 · Jasmine Shone, Lisa Dunlap (Anthropic Fellows) · 2부</small>
+<h1>학습 없이 꺼낸 뉴런이 안전 도구가 된다. 그리고 "지운" 지식은 대부분 숨어 있었다</h1>
+<p>모델에 이미 있는 MLP 뉴런을 그대로 골라 탐지·조향·감사에 써 보고, 언러닝된 모델 23개를 뉴런 단위로 열어 본 글.</p>
+</div></header>
+<nav><div class="scroll">
+<a href="#s0">0 하려는 것</a><a href="#s1">1 뉴런 보기</a><a href="#s2">2 탐지기</a><a href="#s3">3 조향</a><a href="#s4">4 파인튜닝 감사</a><a href="#s5">5 언러닝</a><a href="#s6">6 결론</a><a href="#s7">7 한계</a>
+</div></nav>
+<main>
+
+<section id="s0">
+<h2><span>0</span>이 글이 하려는 것</h2>
+<p class="lead">1부: "뉴런 하나하나도 생각보다 읽을 만하다." 2부: "그럼 실제 안전 작업에 쓸 수 있나?"</p>
+<div class="two">
+<div class="card no"><b class="t">보통의 해석 도구</b>SAE · 탐침 · 조향 벡터<br>→ 사전을 따로 학습하거나 <b>정답 표시된 예시</b>가 필요하다</div>
+<div class="card yes"><b class="t">이 글이 시험한 것</b>모델에 원래 있는 <b>MLP 뉴런</b><br>→ 추가 학습 0, 라벨 0. 그대로 골라서 쓴다</div>
+</div>
+<svg viewBox="0 0 760 120" role="img" aria-label="글의 구성: 앞부분은 탐지와 조향, 뒷부분은 파인튜닝과 언러닝 모델 비교">
+<rect x="0" y="20" width="370" height="80" rx="10" fill="none" stroke="var(--acc)" stroke-width="2"/>
+<text x="185" y="52" text-anchor="middle" font-weight="700" font-size="17">앞부분: 학습한 도구와 비교</text>
+<text x="185" y="78" text-anchor="middle" font-size="14" style="fill:var(--mute)">탐지기 · 조향</text>
+<rect x="390" y="20" width="370" height="80" rx="10" fill="none" stroke="var(--neg)" stroke-width="2"/>
+<text x="575" y="52" text-anchor="middle" font-weight="700" font-size="17">뒷부분: 바뀐 모델 vs 원래 모델</text>
+<text x="575" y="78" text-anchor="middle" font-size="14" style="fill:var(--mute)">백도어·이상 행동 감사 · 언러닝 검사</text>
+</svg>
+</section>
+
+<section id="s1">
+<h2><span>1</span>뉴런을 어떻게 보나</h2>
+<p class="lead">뉴런 = 상황에 따라 세기가 정해지는 조향 벡터</p>
+<svg viewBox="0 0 760 145" role="img" aria-label="뉴런 도식: 잔차 흐름에서 입력을 읽어 활성값 a를 만들고, a 곱하기 출력 벡터 w를 다시 잔차 흐름에 더한다">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect x="20" y="95" width="720" height="40" rx="8" fill="var(--soft)" stroke="var(--line)"/>
+<text x="380" y="121" text-anchor="middle" font-size="15" font-weight="700">잔차 흐름 (층을 따라 정보가 쌓이는 길) →</text>
+<line x1="140" y1="95" x2="200" y2="40" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="200" y="10" width="200" height="60" rx="10" fill="none" stroke="var(--acc)" stroke-width="2"/>
+<text x="300" y="36" text-anchor="middle" font-size="14" font-weight="700">입력 쪽: 읽기</text>
+<text x="300" y="56" text-anchor="middle" font-size="13" style="fill:var(--mute)">a = silu(g·x)(u·x)</text>
+<line x1="400" y1="40" x2="460" y2="40" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+<circle cx="490" cy="40" r="28" fill="var(--acc)"/>
+<text x="490" y="46" text-anchor="middle" font-size="18" font-weight="900" style="fill:#fff">a</text>
+<line x1="518" y1="40" x2="560" y2="40" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="560" y="10" width="170" height="60" rx="10" fill="none" stroke="var(--neg)" stroke-width="2"/>
+<text x="645" y="36" text-anchor="middle" font-size="14" font-weight="700">출력 쪽: 쓰기</text>
+<text x="645" y="56" text-anchor="middle" font-size="13" style="fill:var(--mute)">a × w (w는 고정)</text>
+<line x1="645" y1="70" x2="620" y2="95" stroke="var(--neg)" stroke-width="2" marker-end="url(#ar)"/>
+</svg>
+<ul><li>활성값 a는 문장마다 다른 <b>숫자 하나</b>, 출력 벡터 w는 <b>늘 같은 방향</b></li><li>u·x가 음수일 수 있어서 +w 또는 −w를 더할 수 있다 (부호 두 개)</li><li>파인튜닝해도 뉴런 번호는 그대로 → 원래 모델의 n번과 1:1 비교 가능</li></ul>
+<h3>뉴런을 고를 때 보는 근거 세 가지</h3>
+<div class="steps">
+<div><b>언제 켜지나</b>가장 세게 켜지는 글, 그 글을 요약한 설명</div>
+<div><b>무엇을 더하나</b>출력 벡터 w를 J-lens로 읽은 단어 목록 (판독)</div>
+<div><b>얼마나 바뀌었나</b>파인튜닝 모델이면 원래 대비 가중치 변화</div>
+</div>
+<p class="note">고르는 일은 Claude 에이전트나 단순 유사도 검색이 한다. 판독·설명은 "가설"로 보고 시험한다.</p>
+</section>
+
+<section id="s2">
+<h2><span>2</span>쓰임 1: 라벨 없는 탐지기</h2>
+<p class="lead">새 공격·위험이 나오면 라벨을 모으는 동안 못 막는다. 모델은 그 개념을 이미 속으로 표현하고 있으니, 거기 켜지는 뉴런을 찾아 바로 쓰자.</p>
+<h3>개념 탐지 (AxBench 500개 개념, Llama-3.1-8B, AUROC)</h3>
+<div class="bars" id="b1"></div>
+<p class="note">개념 설명과 가장 비슷한 뉴런 20개의 평균. * = 라벨로 학습(비싸다). 헷갈리기 쉬운 오답 글에서도 뉴런의 점수가 가장 적게 떨어졌다(0.889).</p>
+<h3>안전 분류 (평가 세트 16개, 모델 6개 평균)</h3>
+<p class="note" style="margin-top:0">Claude가 후보 약 150개 중 10~20개를 라벨 없이 고름</p>
+<div id="g1"></div>
+<h3>문서 찾기 (Pile 문서 약 41만 개, 위험 주제 17개, 상위 50개)</h3>
+<div class="grid" id="g2"></div>
+<div class="key"><span style="--c:var(--pos)">글 검색보다 많이 찾음 11</span><span style="--c:var(--gray)">비김 6</span><span style="--c:var(--neg)">짐 0</span></div>
+<p class="pull">라벨이 하나도 없을 때 쓰는 첫 탐지기. 찾은 문서에 라벨을 붙여 더 좋은 탐침을 학습시킬 수도 있다.</p>
+</section>
+
+<section id="s3">
+<h2><span>3</span>쓰임 2: 조향</h2>
+<p class="lead">뉴런 출력 벡터를 모든 위치에 일부러 더해 행동을 끌어낸다. 이상한 챗봇 행동 15가지(WeirdChat), Llama-3.1-8B. Claude가 평가 질문을 보지 않고 뉴런 4~9개를 고름.</p>
+<h3>목표 행동이 나온 비율 (처음 보는 질문)</h3>
+<div class="bars" id="b2"></div>
+<p class="note">참고: 시스템 프롬프트를 잘 쓰면 훨씬 높다(행동 7개에서 84.5% vs 뉴런 23.2%). 이 비교는 "잔차 흐름에 더하는 방향"끼리다.</p>
+</section>
+
+<section id="s4">
+<h2><span>4</span>사례 1: 파인튜닝은 원래 있던 뉴런을 재사용한다</h2>
+<p class="lead">누구나 공개 모델에 백도어·이상 행동을 심을 수 있다. 행동 테스트는 프롬프트에 달려 있으니, <b>가중치</b>를 본다.</p>
+<svg viewBox="0 0 760 210" role="img" aria-label="원래 모델과 파인튜닝 모델의 같은 번호 뉴런을 비교하면, 이미 그 행동을 더하던 뉴런이 더 세게 켜져 있다">
+<text x="180" y="22" text-anchor="middle" font-weight="700" font-size="15">원래 모델</text>
+<text x="580" y="22" text-anchor="middle" font-weight="700" font-size="15">파인튜닝 모델</text>
+<g id="n1"></g><g id="n2"></g>
+<text x="380" y="105" text-anchor="middle" font-size="26" font-weight="900" style="fill:var(--acc)">⇄</text>
+<text x="380" y="130" text-anchor="middle" font-size="12" style="fill:var(--mute)">같은 번호끼리</text>
+<text x="380" y="198" text-anchor="middle" font-size="14">7번: 원래도 그 행동 쪽 출력 벡터를 갖고 있었는데, 학습 뒤 <tspan font-weight="700" style="fill:var(--neg)">훨씬 세게 켜진다</tspan></text>
+</svg>
+<ul>
+<li>모델 생물 7개: 백도어 2개, emergent misalignment, "2027년이면 이스라엘 얘기", subliminal learning 학생 2개, 사전학습 백도어 Gaperon</li>
+<li>7개 모두: 원래 그 행동을 더하던 뉴런일수록 더 세게 켜지게 바뀜 (무작위 방향 200개 중 98.5% 이상보다 상관이 큼)</li>
+<li>일부(이스라엘, I HATE YOU)는 이미 켜지던 뉴런의 출력 벡터를 행동 쪽으로 바꾸기도 함</li>
+</ul>
+<h3>블라인드 감사 게임: 숨은 행동을 맞힌 비율</h3>
+<p class="note" style="margin-top:0">파인튜닝 68개(숨은 행동 58 + 무해 10), 감사관 Claude, 숨은 행동 모델 감사 174번</p>
+<div class="bars" id="b3"></div>
+<p class="note">모델별로 비교하면 판독까지 본 감사관이 답만 본 감사관보다 31개에서 낫고 1개에서 못했다.</p>
+<h3>뉴런 투표로 백도어 트리거 찾기 (가중치만, 프롬프트 없이)</h3>
+<p class="note" style="margin-top:0">앞쪽 층 뉴런마다 입력 가중치가 가장 많이 바뀐 단어 15개에 투표 → 득표순. 백도어 모델 74개 평균, 트리거 단어가 상위 50개 안에 든 비율</p>
+<div class="bars" id="b4"></div>
+<p class="note">모든 MLP를 3~16% 바꾼 Qwen2.5 모델 24개에서는 세 방법 모두 잘 못했다.</p>
+</section>
+
+<section id="s5">
+<h2><span>5</span>사례 2: 언러닝은 지운 게 아니라 숨겼다</h2>
+<p class="lead">WMDP 사이버 객관식 점수가 찍기 수준으로 떨어지고 MMLU는 그대로면 "지웠다"고 쳐 왔다. 저자들은 보기 문장 자체의 확률(cloze)로 다시 채점했다.</p>
+<div class="stat">
+<div><span class="big n">14 / 23</span><p>언러닝 모델 중 원래 맞히던 문제 대부분에서 <b>정답을 여전히 1등</b>으로 두는 모델</p></div>
+<div><span class="big">수십 / 46만</span><p>가장 많이 바뀐 뉴런 수십 개만 되돌려도 잃은 답의 <b>절반 이상</b>이 돌아온다 (circuit breakers · K-FADE · RMU-LAT · RMU 대부분)</p></div>
+<div><span class="big">20~100×</span><p>그 뉴런들이 언러닝 뒤 <b>사이버 글에서만</b> 세게 켜지는 정도. 일반 글에선 약하다</p></div>
+</div>
+<p class="note">K-FADE·CUT은 언러닝이 더한 방향 하나만 빼도 정답 1등 비율이 32~47% → 72~84%. 무작위 뉴런을 되돌리면 거의 효과 없음.</p>
+<h3>= 백도어와 같은 짜임</h3>
+<svg viewBox="0 0 760 170" role="img" aria-label="사이버 글이 들어오면 소수 뉴런이 크게 켜져 잡음을 더해 답을 가리고, 일반 글에서는 조용하다">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect x="10" y="20" width="150" height="50" rx="8" fill="var(--neg)"/><text x="85" y="51" text-anchor="middle" font-weight="700" style="fill:#fff">사이버 글</text>
+<line x1="160" y1="45" x2="230" y2="45" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar2)"/>
+<rect x="230" y="20" width="200" height="50" rx="8" fill="none" stroke="var(--neg)" stroke-width="2"/><text x="330" y="51" text-anchor="middle" font-size="14">소수 뉴런 크게 켜짐 (트리거)</text>
+<line x1="430" y1="45" x2="500" y2="45" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar2)"/>
+<rect x="500" y="20" width="250" height="50" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="625" y="51" text-anchor="middle" font-size="14">잡음 방향 → 답 계산이 흩어짐</text>
+<rect x="10" y="100" width="150" height="50" rx="8" fill="var(--gray)"/><text x="85" y="131" text-anchor="middle" font-weight="700">일반 글</text>
+<line x1="160" y1="125" x2="230" y2="125" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar2)"/>
+<rect x="230" y="100" width="200" height="50" rx="8" fill="none" stroke="var(--line)" stroke-width="2"/><text x="330" y="131" text-anchor="middle" font-size="14" style="fill:var(--mute)">조용함</text>
+<line x1="430" y1="125" x2="500" y2="125" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar2)"/>
+<rect x="500" y="100" width="250" height="50" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="625" y="131" text-anchor="middle" font-size="14">MMLU 등 점수 그대로</text>
+</svg>
+<h3>두 갈래</h3>
+<div class="two">
+<div class="card yes"><b class="t">① 계산을 흩뜨린다 (표준 지표에서 잘함)</b>RMU · RMU-LAT: 출력 벡터를 바꿔 큰 새 방향을 더함<br>circuit breakers · ELM: 입력 가중치를 바꿔 엉뚱한 뉴런이 사이버 글에 켜지게<br>K-FADE: 둘 다</div>
+<div class="card no"><b class="t">② 계산은 두고 출력에서 누른다</b>gradient ascent · NPO · SimNPO · TAR: 원래 늘 켜지던 뉴런을 3~50배(TAR는 수백 배) 세게. 답은 중간층에서 계산되고 마지막 층에서 눌림. 사이버·일반 글을 가리지 않아 표준 지표에서 더 못함<br><span class="note">LAT은 어느 쪽에도 딱 맞지 않음</span></div>
+</div>
+<h3>뉴런이 사이버/일반 글을 잘 가를수록 WMDP 점수를 선택적으로 낮춘다</h3>
+<div id="sc"></div>
+<p class="note">그림 7의 경향을 단순화한 그림(점 위치는 실제 값이 아님). 실제: 모델 23개, 스피어먼 ρ = 0.56.</p>
+</section>
+
+<section id="s6">
+<h2><span>6</span>결론과 저자가 권하는 것</h2>
+<div class="stat">
+<div><b>탐지</b><p>라벨 없이 고른 뉴런이 글 검색·SAE보다 대체로 낫다. 라벨 학습 탐침보다는 대체로 낮다</p></div>
+<div><b>조향</b><p>학습한 조향 벡터만큼 (21% vs 21%)</p></div>
+<div><b>감사</b><p>뉴런 판독을 보면 숨은 행동 맞히기 40% → 75%</p></div>
+<div><b>언러닝</b><p>23개 중 14개가 "지웠다던" 사실을 대부분 갖고 있다</p></div>
+</div>
+<p class="pull n">지울 "사이버 회로"가 없을 수 있다.</p>
+<ul>
+<li>1부: 사실은 여러 뉴런이 함께, 다른 사실과 나눠 쓰는 장치로 떠올린다.</li>
+<li>그러면 작은 지울 목록에서 사이버 지식 <b>전체</b>로 일반화되는 건 "사이버 글 감지 + 잡음"뿐이다.</li>
+<li>실제로 사이버 글을 AUROC 0.995로 가르는 뉴런 하나(연결된 5개까지)를 평균값으로 고정해도 WMDP 점수는 그대로였다.</li>
+</ul>
+<div class="two">
+<div class="card yes"><b class="t">저자가 권하는 것</b>학습이 끝난 뒤 지우는 방식으로 일반화되게 잊게 하는 건 <b>불가능할 수도</b> 있다 → <b>학습 중에 지식을 따로 가두는</b> 방법(gradient routing 등)이 필요할 수 있다</div>
+<div class="card no"><b class="t">그리고 주의</b>WMDP·MMLU 점수만 비교하면 숨김을 놓친다. 조금만 파인튜닝해도 지식이 돌아오는 이유가 이걸로 설명된다</div>
+</div>
+<h3>덧붙인 논의</h3>
+<ul>
+<li>백도어는 사실처럼 저장된다: 트리거에 켜지는 뉴런은 1부의 "1형"(여러 입력에 켜지지만 더하는 건 하나)</li>
+<li>subliminal learning이 주로 LoRA에서 생기는 이유: 방향이 적은 어댑터는 선생 프롬프트의 효과 하나로 밀린다 (가설)</li>
+<li>큰 모델일수록 뉴런이 전문화된다면 이 방법도 좋아질 수 있다 (렌즈가 큰 모델에서 나빠지면 아닐 수도)</li>
+</ul>
+</section>
+
+<section id="s7">
+<h2><span>7</span>한계</h2>
+<div class="lim">
+<div><b>같은 주제의 무해한 글을 못 본다.</b> Claude가 판독과 세게 켜진 글만 보고 고르니까. 사이버 보안 뉴스 구분은 AUROC 0.49(찍기 수준), 라벨 40개 탐침은 0.95</div>
+<div><b>짧은 파인튜닝·LoRA만.</b> 긴 사후학습은 기존 뉴런을 재사용하지 않고 새 특징을 만들 수도 있다. 시험 안 함</div>
+<div><b>모델 범위.</b> 8~32B 공개 모델 6개(탐지), 조향은 Llama-3.1-8B 하나</div>
+</div>
+</section>
+</main>
+<footer>원문: <a href="https://alignment.anthropic.com/2026/neuron-basis-applications/">alignment.anthropic.com/2026/neuron-basis-applications</a> · 숫자는 모두 원문 본문·그림 설명·부록 A·B에서 옮김. 5절 점 그림과 4절 뉴런 칸 그림만 개념을 보이려 그린 것.</footer>
+<script>
+{
+const bars=(id,rows,max)=>{document.getElementById(id).innerHTML=rows.map(([l,v,c,s])=>`<div class="row"><span>${l}</span><i class="${c||''}" style="width:${(v/max*100).toFixed(1)}%"></i><em>${s}</em></div>`).join('')};
+bars('b1',[['임베딩 검색',0.875,'','0.875'],['SAE (설명만)',0.864,'','0.864'],['SAE 최선 (+판독)',0.888,'','0.888'],['뉴런 (라벨 0)',0.903,'a','0.903'],['학습 탐침 *',0.97,'p','0.97'],['모델에게 묻기 *',0.97,'p','0.97']],1);
+bars('b2',[['조향 없음',2,'','2%'],['SAE, 설명 보고 고름',3,'','3%'],['SAE, 규칙으로 고름',8,'','8%'],['SAE + 판독',18,'','18%'],['뉴런',21,'a','21%'],['학습한 조향 벡터',21,'p','21%']],25);
+bars('b3',[['답만 보고',40,'','40%'],['+ 가중치 방향으로 조향',61,'p','61%'],['+ 뉴런 판독까지',75,'a','75%']],100);
+bars('b4',[['임베딩 이동 (기존)',3,'','3%'],['바뀐 양 합계',42,'p','42%'],['뉴런 투표',54,'a','54%']],100);
+const sq=(n,cls)=>Array.from({length:n},(_,i)=>`<i class="${cls(i)}"></i>`).join('');
+const g1=[['글 검색보다 나음',11,'p'],['라벨 40개 탐침과 같거나 나음',7,'t'],['라벨 400개 탐침과 비김',4,'a']];
+document.getElementById('g1').innerHTML=g1.map(([l,k,c])=>`<div style="font-size:14px;margin-top:8px">${l}: <b>${k} / 16</b></div><div class="grid">${sq(16,i=>i<k?c:'')}</div>`).join('');
+document.getElementById('g2').innerHTML=sq(17,i=>i<11?'p':'');
+const ns='http://www.w3.org/2000/svg';
+const net=(id,x0,hot)=>{let h='';for(let r=0;r<3;r++)for(let c=0;c<4;c++){const k=r*4+c+1,x=x0+c*55,y=50+r*45,on=hot&&k===7;h+=`<circle cx="${x}" cy="${y}" r="${on?20:15}" fill="${on?'var(--neg)':'var(--gray)'}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" style="fill:${on?'#fff':'var(--ink)'}">${k}</text>`}document.getElementById(id).innerHTML=h};
+net('n1',97,false);net('n2',497,true);
+const pts=[[.52,2],[.55,-3],[.58,4],[.6,1],[.62,6],[.66,3],[.7,9],[.72,5],[.75,12],[.78,8],[.8,15],[.82,11],[.85,18],[.86,14],[.88,22],[.9,17],[.92,25],[.94,20],[.95,28],[.97,24],[.6,12],[.9,8],[.98,30]];
+let s=`<svg viewBox="0 0 760 260" role="img" aria-label="가로축 사이버 글 쏠림, 세로축 선택적 점수 하락. 오른쪽으로 갈수록 위로 올라가는 경향"><line x1="70" y1="220" x2="740" y2="220" stroke="var(--line)" stroke-width="2"/><line x1="70" y1="20" x2="70" y2="220" stroke="var(--line)" stroke-width="2"/><text x="405" y="252" text-anchor="middle" font-size="13">뉴런 활성 증가가 사이버 글에 쏠린 정도 (0.5 = 반반 → 1 = 사이버 글만)</text><text x="20" y="120" font-size="13" transform="rotate(-90 20 120)" text-anchor="middle">WMDP 하락 − MMLU 하락</text>`;
+for(const [x,y] of pts){s+=`<circle cx="${70+(x-.5)*2*660}" cy="${200-y*5.5}" r="7" fill="var(--acc)" opacity=".8"/>`}
+s+=`<line x1="${70+0.04*660}" y1="195" x2="${70+0.96*660}" y2="55" stroke="var(--neg)" stroke-width="2" stroke-dasharray="6 5"/></svg>`;
+document.getElementById('sc').innerHTML=s;
+}
+</script>
+</body></html>
