@@ -1,618 +1,648 @@
 [
-  {
-    "id": "2026-12-08-measuring-capabilities-pacing-frontier",
-    "track": "anthropic",
-    "date": "2026-12-08",
-    "title": "Measuring model capabilities for pacing the frontier",
-    "where": "Anthropic · Jared Kaplan 에세이",
-    "note": "anthropic-papers/2026-12-08-measuring-capabilities-pacing-frontier.md",
-    "source": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-    "line": "학생 실력을 '책을 얼마나 읽었나' 하나로만 재면, 코치와 실전 연습(RL)으로 는 실력은 보이지 않는다.",
-    "cards": [
-      "AI 개발 속도를 연구소끼리 맞추려면 무엇으로 재야 하나? 사전학습 loss 하나면 충분한가?",
-      "\"loss로 공동 한도를 정하자\"는 OpenAI 쪽 제안을 공개된 모델 사례로 반박하는 에세이를 썼다",
-      "loss는 RL로 얻은 향상을 못 보고, 조작이 쉽고, 경쟁을 더 위험한 RL 쪽으로 민다. 그래서 여러 지표를 함께 보자",
-      "근거가 예비적·정황적이다. 구체적인 한도나 강제 방법은 없다. 두 회사 모델을 같은 조건에서 비교하지 않았다"
-    ],
-    "flow": "속도 조절이 필요하다 → loss 하나로 재자는 제안 → 그건 RL을 못 보고 조작도 쉽다 → 여러 지표를 같이 보자",
-    "seomun": {
-      "madi": [
-        "AI가 AI를 만드는 속도가 사람의 감독보다 빨라질까 걱정되어, 연구소들이 함께 멈출 자리를 정할 자가 필요한데,",
-        "사전학습 loss 하나로 재자는 제안은 학습 뒤 강화학습으로 늘어난 실력을 보지 못한다.",
-        "Kaplan이 이를 염려하여,",
-        "공개된 모델들의 loss와 실제 실력을 나란히 놓아 보이니,",
-        "loss가 같아도 실력은 달랐고 점수 조작도 쉬워, 여러 지표를 함께 보자고 했다."
-      ],
-      "hangye": "다만 근거가 정황뿐이고, 구체적인 한도나 강제 방법은 정하지 않았다."
-    },
-    "hannun": "점수(loss)는 같은데 · 실력은 다르다"
+ {
+  "id": "2026-12-08-measuring-capabilities-pacing-frontier",
+  "track": "anthropic",
+  "date": "2026-12-08",
+  "title": "Measuring model capabilities for pacing the frontier",
+  "where": "Anthropic · Jared Kaplan 에세이",
+  "note": "anthropic-papers/2026-12-08-measuring-capabilities-pacing-frontier.md",
+  "source": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+  "line": "학생 실력을 '책을 얼마나 읽었나' 하나로만 재면, 코치와 실전 연습(RL)으로 는 실력은 보이지 않는다.",
+  "cards": [
+   "AI 개발 속도를 연구소끼리 맞추려면 무엇으로 재야 하나? 사전학습 loss 하나면 충분한가?",
+   "\"loss로 공동 한도를 정하자\"는 OpenAI 쪽 제안을 공개된 모델 사례로 반박하는 에세이를 썼다",
+   "loss는 RL로 얻은 향상을 못 보고, 조작이 쉽고, 경쟁을 더 위험한 RL 쪽으로 민다. 그래서 여러 지표를 함께 보자",
+   "근거가 예비적·정황적이다. 구체적인 한도나 강제 방법은 없다. 두 회사 모델을 같은 조건에서 비교하지 않았다"
+  ],
+  "flow": "속도 조절이 필요하다 → loss 하나로 재자는 제안 → 그건 RL을 못 보고 조작도 쉽다 → 여러 지표를 같이 보자",
+  "seomun": {
+   "madi": [
+    "AI가 AI를 만드는 속도가 사람의 감독보다 빨라질까 걱정되어, 연구소들이 함께 멈출 자리를 정할 자가 필요한데,",
+    "사전학습 loss 하나로 재자는 제안은 학습 뒤 강화학습으로 늘어난 실력을 보지 못한다.",
+    "Kaplan이 이를 염려하여,",
+    "공개된 모델들의 loss와 실제 실력을 나란히 놓아 보이니,",
+    "loss가 같아도 실력은 달랐고 점수 조작도 쉬워, 여러 지표를 함께 보자고 했다."
+   ],
+   "hangye": "다만 근거가 정황뿐이고, 구체적인 한도나 강제 방법은 정하지 않았다."
   },
-  {
-    "id": "2026-12-09-coding-agents-social-sciences",
-    "track": "anthropic",
-    "date": "2026-12-09",
-    "title": "Coding agents in the social sciences",
-    "where": "Anthropic Institute 워킹페이퍼 · 무작위 실험(RCT)",
-    "note": "anthropic-papers/2026-12-09-coding-agents-social-sciences.md",
-    "source": "https://www.anthropic.com/research/working-papers/2026-03",
-    "line": "코딩 AI를 무작위로 나눠 주고 6개월 지켜봤더니, 시작은 늘었지만 끝낸 논문은 그대로였다.",
-    "cards": [
-      "코딩만 빨라지면 연구 전체도 빨라질까? (기존 근거는 관찰 연구라 인과로 보기 어려웠다)",
-      "코딩 에이전트를 안 써 본 사회과학자 960명 중 400명에게 Claude를 무작위로 주고 6개월 추적했다",
-      "프로젝트는 더 많이 시작했지만, 끝낸 논문 수와 품질·노력 점수는 대조군과 같았다",
-      "6개월은 짧고 자원자 표본이다. 배정 때문에 사용이 바뀐 사람은 일부뿐. 품질은 LLM이 채점. '병목이 코딩 밖'은 저자 해석"
-    ],
-    "flow": "코딩 AI를 무작위로 줬다 → 시작한 프로젝트는 늘었다 → 끝낸 논문은 그대로 → 병목은 코딩 밖에 있었을 수 있다",
-    "seomun": {
-      "madi": [
-        "AI를 쓰는 과학자가 논문을 더 낸다는 관찰이 있었으나,",
-        "원래 부지런한 사람이 먼저 쓴 것인지 가릴 수 없었고, 코딩만 빨라지면 연구 전체가 빨라지는지도 몰랐다.",
-        "연구진이 이를 가리고자,",
-        "코딩 AI를 안 써 본 사회과학자 960명 중 400명에게 무작위로 나눠 주고 6개월을 지켜보니,",
-        "시작한 프로젝트는 늘었으나 끝낸 논문은 그대로였다."
-      ],
-      "hangye": "다만 6개월은 짧고, 병목이 코딩 밖에 있다는 건 저자의 해석이다."
-    },
-    "hannun": "AI를 코딩에만 vs 전 과정에 · 끝낸 논문 +25%(관찰)"
+  "hannun": "점수(loss)는 같은데 · 실력은 다르다"
+ },
+ {
+  "id": "2026-12-09-coding-agents-social-sciences",
+  "track": "anthropic",
+  "date": "2026-12-09",
+  "title": "Coding agents in the social sciences",
+  "where": "Anthropic Institute 워킹페이퍼 · 무작위 실험(RCT)",
+  "note": "anthropic-papers/2026-12-09-coding-agents-social-sciences.md",
+  "source": "https://www.anthropic.com/research/working-papers/2026-03",
+  "line": "코딩 AI를 무작위로 나눠 주고 6개월 지켜봤더니, 시작은 늘었지만 끝낸 논문은 그대로였다.",
+  "cards": [
+   "코딩만 빨라지면 연구 전체도 빨라질까? (기존 근거는 관찰 연구라 인과로 보기 어려웠다)",
+   "코딩 에이전트를 안 써 본 사회과학자 960명 중 400명에게 Claude를 무작위로 주고 6개월 추적했다",
+   "프로젝트는 더 많이 시작했지만, 끝낸 논문 수와 품질·노력 점수는 대조군과 같았다",
+   "6개월은 짧고 자원자 표본이다. 배정 때문에 사용이 바뀐 사람은 일부뿐. 품질은 LLM이 채점. '병목이 코딩 밖'은 저자 해석"
+  ],
+  "flow": "코딩 AI를 무작위로 줬다 → 시작한 프로젝트는 늘었다 → 끝낸 논문은 그대로 → 병목은 코딩 밖에 있었을 수 있다",
+  "seomun": {
+   "madi": [
+    "AI를 쓰는 과학자가 논문을 더 낸다는 관찰이 있었으나,",
+    "원래 부지런한 사람이 먼저 쓴 것인지 가릴 수 없었고, 코딩만 빨라지면 연구 전체가 빨라지는지도 몰랐다.",
+    "연구진이 이를 가리고자,",
+    "코딩 AI를 안 써 본 사회과학자 960명 중 400명에게 무작위로 나눠 주고 6개월을 지켜보니,",
+    "시작한 프로젝트는 늘었으나 끝낸 논문은 그대로였다."
+   ],
+   "hangye": "다만 6개월은 짧고, 병목이 코딩 밖에 있다는 건 저자의 해석이다."
   },
-  {
-    "id": "2026-12-10-dwarf-planet-public-data",
-    "track": "anthropic",
-    "date": "2026-12-10",
-    "title": "A new dwarf planet, hidden in public data",
-    "where": "Anthropic 연구 포스트 · 천문학",
-    "note": "anthropic-papers/2026-12-10-dwarf-planet-public-data.md",
-    "source": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
-    "extra": {
-      "label": "밀어서 겹치기 애니메이션",
-      "href": "../anthropic-papers/visuals/2026-12-10-shift-and-stack.html"
-    },
-    "line": "사진 수천 장을 '천체가 움직였을 만큼' 거꾸로 밀어서 겹치면, 한 장에선 안 보이던 어두운 점이 진하게 뜬다.",
-    "cards": [
-      "공개된 망원경 사진 속에 아직 못 찾은 큰 천체가 숨어 있을까? 별이 빽빽한 은하수 띠는 사각지대였다",
-      "Claude가 밀어서 겹치기(shift-and-stack) 탐색 코드를 직접 짜서 TESS 사진을 뒤졌다",
-      "해왕성 바깥 왜소행성 후보를 찾았다. 다른 해 사진에서도 다시 잡혔고, MIT 팀도 따로 같은 천체를 찾았다",
-      "아직 공식 확정 전 '후보'다. Planet 9은 못 찾았다. AI의 통찰보다 탐색 폭(연산량)이 결정적이었을 수 있다"
-    ],
-    "flow": "사각지대에 천체가 있을까 → 밀어서 겹치기로 뒤졌다 → 왜소행성 후보가 반복 검출 → 다만 아직 후보이고, 탐색량 덕일 수 있다",
-    "seomun": {
-      "madi": [
-        "해왕성 바깥의 큰 천체는 새로 찾는 일이 드물어졌는데,",
-        "별이 빽빽한 은하수 띠는 대형 탐사들이 피해 온 사각지대로 남아 있었다.",
-        "그 빈자리를 뒤지고자,",
-        "Claude가 사진을 천체가 움직였을 만큼 거꾸로 밀어 겹치는 코드를 짜서 공개된 망원경 사진을 훑으니,",
-        "왜소행성 후보 하나가 떠올랐고, 다른 해 사진에서도 다시 잡혔다."
-      ],
-      "hangye": "다만 아직 공식 확정 전 후보이고, Planet 9은 찾지 못했다."
-    },
-    "hannun": "공개 사진 속 · 숨은 왜소행성 1개"
+  "hannun": "AI를 코딩에만 vs 전 과정에 · 끝낸 논문 +25%(관찰)"
+ },
+ {
+  "id": "2026-12-10-dwarf-planet-public-data",
+  "track": "anthropic",
+  "date": "2026-12-10",
+  "title": "A new dwarf planet, hidden in public data",
+  "where": "Anthropic 연구 포스트 · 천문학",
+  "note": "anthropic-papers/2026-12-10-dwarf-planet-public-data.md",
+  "source": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+  "extra": {
+   "label": "밀어서 겹치기 애니메이션",
+   "href": "../anthropic-papers/visuals/2026-12-10-shift-and-stack.html"
   },
-  {
-    "id": "2026-12-11-acceleration-ai-capabilities",
-    "track": "anthropic",
-    "date": "2026-12-11",
-    "title": "Understanding the acceleration in AI capabilities",
-    "where": "Anthropic 경제팀 워킹페이퍼 · 경제 모델",
-    "note": "anthropic-papers/2026-12-11-acceleration-ai-capabilities.md",
-    "source": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
-    "learning": "learning/2026-12-11-anthropic-acceleration-ai-capabilities.md",
-    "line": "금을 캐서 더 좋은 곡괭이를 만든다. 그런데 광산은 깊어질수록 캐기 어렵다. 곡괭이가 더 빨리 좋아지면 가속.",
-    "cards": [
-      "AI가 AI 연구를 돕기 시작했다. 그럼 AI 발전은 계속 빨라질까? 빨라진다면 어디까지?",
-      "'AI가 연구를 돕는 고리' 대 '아이디어 고갈'의 줄다리기를 경제 성장 모델로 세우고, 모르는 값을 바꿔 가며 시나리오를 많이 돌렸다",
-      "고리가 고갈보다 세면 가속한다. 대부분의 시나리오에서 몇 년 안에 'GPT-2부터 지금까지 오른 만큼'이 한 번 더 오른다",
-      "그 '대부분'은 확률이 아니라 고른 시나리오 안의 비율이다. 능력이 오른다고 경제 성과가 바로 따라오진 않는다"
-    ],
-    "flow": "AI가 AI 연구를 돕는다 → 고리 대 고갈 줄다리기 모델 → 고리가 이기면 가속 → 단, 확률도 GDP도 아니다",
-    "seomun": {
-      "madi": [
-        "Claude가 AI 연구를 돕기 시작해, AI가 다음 AI를 만드는 고리가 생겼는데,",
-        "이 고리가 계속 가속으로 이어질지, 아이디어가 바닥나 멈출지 알 수 없었다.",
-        "경제팀이 이를 가늠하고자,",
-        "고리와 고갈의 줄다리기를 경제 성장 모델로 세우고 모르는 값을 바꿔 가며 시나리오를 돌리니,",
-        "고리가 이기는 대부분의 시나리오에서 몇 년 안에 GPT-2부터 지금까지 오른 만큼이 한 번 더 올랐다."
-      ],
-      "hangye": "다만 그 '대부분'은 확률이 아니라 고른 시나리오 안의 비율이고, 능력이 오른다고 경제 성과가 바로 따르지는 않는다."
-    },
-    "hannun": "AI가 AI를 만들면 · 몇 년 안에 한 번 더 점프"
+  "line": "사진 수천 장을 '천체가 움직였을 만큼' 거꾸로 밀어서 겹치면, 한 장에선 안 보이던 어두운 점이 진하게 뜬다.",
+  "cards": [
+   "공개된 망원경 사진 속에 아직 못 찾은 큰 천체가 숨어 있을까? 별이 빽빽한 은하수 띠는 사각지대였다",
+   "Claude가 밀어서 겹치기(shift-and-stack) 탐색 코드를 직접 짜서 TESS 사진을 뒤졌다",
+   "해왕성 바깥 왜소행성 후보를 찾았다. 다른 해 사진에서도 다시 잡혔고, MIT 팀도 따로 같은 천체를 찾았다",
+   "아직 공식 확정 전 '후보'다. Planet 9은 못 찾았다. AI의 통찰보다 탐색 폭(연산량)이 결정적이었을 수 있다"
+  ],
+  "flow": "사각지대에 천체가 있을까 → 밀어서 겹치기로 뒤졌다 → 왜소행성 후보가 반복 검출 → 다만 아직 후보이고, 탐색량 덕일 수 있다",
+  "seomun": {
+   "madi": [
+    "해왕성 바깥의 큰 천체는 새로 찾는 일이 드물어졌는데,",
+    "별이 빽빽한 은하수 띠는 대형 탐사들이 피해 온 사각지대로 남아 있었다.",
+    "그 빈자리를 뒤지고자,",
+    "Claude가 사진을 천체가 움직였을 만큼 거꾸로 밀어 겹치는 코드를 짜서 공개된 망원경 사진을 훑으니,",
+    "왜소행성 후보 하나가 떠올랐고, 다른 해 사진에서도 다시 잡혔다."
+   ],
+   "hangye": "다만 아직 공식 확정 전 후보이고, Planet 9은 찾지 못했다."
   },
-  {
-    "id": "2026-12-10-aim-sciqa",
-    "track": "lab",
-    "date": "2026-12-10",
-    "title": "AIM-SciQA: Automatic Inter-document Multi-hop Scientific QA Generation",
-    "where": "연세대 송민 교수 연구실 · LREC 2026 · 1/5",
-    "note": "lab-papers/yonsei-min-song/2026-12-10-aim-sciqa.md",
-    "source": "https://aclanthology.org/2026.lrec-1.409/",
-    "learning": "learning/2026-12-10-lab-aim-sciqa.md",
-    "kind": "시험지(데이터셋)를 만든 논문 · 문제를 푸는 AI가 아님",
-    "line": "AI용 '통합형 시험지 출제기'를 만들고 시험을 쳐 봤더니, AI는 지문(논문) 찾기에서 많이 틀렸다.",
-    "cards": [
-      "LLM이 논문 여러 편을 엮어서 추론할 수 있나? 그걸 잴 '두 편을 같이 읽어야 풀리는' 과학 시험지가 드물었다",
-      "논문 한 편짜리 쉬운 문제를 대량으로 만들고, 짝지은 두 논문의 문제를 이어 붙여 어려운 문제를 자동 조립했다",
-      "최신 모델도 사람보다 낮았고, 두 번째 논문을 스스로 찾아야 하면 더 떨어졌다. 약점은 '엮어 읽기'보다 '맞는 논문 찾기'",
-      "두 편이 꼭 필요한 문제라는 보장은 없다. 논문 2편·생의학 한 분야만 다룬다. 채점 모델이 시험도 본다"
-    ],
-    "flow": "엮어 읽기 시험지가 없었다 → 쉬운 문제를 이어 붙여 자동 출제 → AI는 논문 찾기에서 더 약했다 → 다만 2편·한 분야뿐",
-    "seomun": {
-      "madi": [
-        "과학을 이해하려면 여러 논문을 엮어 읽어야 하는데,",
-        "두 편을 같이 읽어야 풀리는 시험지가 드물어, AI의 그 능력을 잴 수 없었다.",
-        "연구진이 그 시험지를 만들고자,",
-        "논문 한 편짜리 쉬운 문제를 대량으로 만들어, 짝지은 두 논문의 문제를 이어 붙이니,",
-        "최신 모델도 사람보다 낮았고, 엮어 읽기보다 맞는 논문 찾기에서 더 약했다."
-      ],
-      "hangye": "다만 두 편이 꼭 필요한 문제라는 보장은 없고, 생의학 한 분야만 다룬다."
-    },
-    "hannun": "두 논문 엮기보다 · 논문 찾기에서 무너졌다"
+  "hannun": "공개 사진 속 · 숨은 왜소행성 1개"
+ },
+ {
+  "id": "2026-12-11-acceleration-ai-capabilities",
+  "track": "anthropic",
+  "date": "2026-12-11",
+  "title": "Understanding the acceleration in AI capabilities",
+  "where": "Anthropic 경제팀 워킹페이퍼 · 경제 모델",
+  "note": "anthropic-papers/2026-12-11-acceleration-ai-capabilities.md",
+  "source": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+  "learning": "learning/2026-12-11-anthropic-acceleration-ai-capabilities.md",
+  "line": "금을 캐서 더 좋은 곡괭이를 만든다. 그런데 광산은 깊어질수록 캐기 어렵다. 곡괭이가 더 빨리 좋아지면 가속.",
+  "cards": [
+   "AI가 AI 연구를 돕기 시작했다. 그럼 AI 발전은 계속 빨라질까? 빨라진다면 어디까지?",
+   "'AI가 연구를 돕는 고리' 대 '아이디어 고갈'의 줄다리기를 경제 성장 모델로 세우고, 모르는 값을 바꿔 가며 시나리오를 많이 돌렸다",
+   "고리가 고갈보다 세면 가속한다. 대부분의 시나리오에서 몇 년 안에 'GPT-2부터 지금까지 오른 만큼'이 한 번 더 오른다",
+   "그 '대부분'은 확률이 아니라 고른 시나리오 안의 비율이다. 능력이 오른다고 경제 성과가 바로 따라오진 않는다"
+  ],
+  "flow": "AI가 AI 연구를 돕는다 → 고리 대 고갈 줄다리기 모델 → 고리가 이기면 가속 → 단, 확률도 GDP도 아니다",
+  "seomun": {
+   "madi": [
+    "Claude가 AI 연구를 돕기 시작해, AI가 다음 AI를 만드는 고리가 생겼는데,",
+    "이 고리가 계속 가속으로 이어질지, 아이디어가 바닥나 멈출지 알 수 없었다.",
+    "경제팀이 이를 가늠하고자,",
+    "고리와 고갈의 줄다리기를 경제 성장 모델로 세우고 모르는 값을 바꿔 가며 시나리오를 돌리니,",
+    "고리가 이기는 대부분의 시나리오에서 몇 년 안에 GPT-2부터 지금까지 오른 만큼이 한 번 더 올랐다."
+   ],
+   "hangye": "다만 그 '대부분'은 확률이 아니라 고른 시나리오 안의 비율이고, 능력이 오른다고 경제 성과가 바로 따르지는 않는다."
   },
-  {
-    "id": "2026-12-11-jamendo-mt-qa",
-    "track": "lab",
-    "date": "2026-12-11",
-    "title": "Jamendo-MT-QA: Multi-Track Comparative Music QA",
-    "where": "연세대 송민 교수 연구실 · Findings of ACL 2026 · 2/5",
-    "note": "lab-papers/yonsei-min-song/2026-12-11-jamendo-mt-qa.md",
-    "source": "https://aclanthology.org/2026.findings-acl.125/",
-    "learning": "learning/2026-12-11-lab-jamendo-mt-qa.md",
-    "extra": {
-      "label": "시험지 공장 그림",
-      "href": "../lab-papers/visuals/2026-12-11-jamendo-mt-qa.html"
-    },
-    "kind": "시험지(벤치마크)를 만든 논문 · 문제를 푸는 AI가 아님",
-    "line": "짜장 vs 짬뽕: '어느 게 더 맛있어?'는 시험에 못 내고, '어느 게 더 매워?'는 낸다. 이 시험지는 '뭐가 다른지'를 묻는다.",
-    "cards": [
-      "AI가 노래 두 곡을 비교해서 이해할 수 있나? 그런데 그걸 잴 시험지가 없었다",
-      "음악 AI가 곡마다 메모를 쓰고, 노래를 듣지 않은 출제자 AI가 메모 두 장으로 비교 문제와 정답을 만들고, 불량을 걸렀다",
-      "'어느 곡이 더 빨라?' 같은 고르기는 잘하고, '어떻게 다른지 한 문장으로' 같은 설명하기는 약하다",
-      "정답지가 메모에 기대서, 메모가 틀리면 맞게 답한 AI가 오답 처리된다. '어느 곡이 더 좋은가'는 아예 재지 않는다"
-    ],
-    "weak_highlight": "약한 고리: 메모",
-    "flow": "비교 시험지가 없었다 → 메모로 시험지를 만들었다 → 고르기는 잘하고 설명은 약했다 → 다만 정답지가 메모에 기댄다",
-    "seomun": {
-      "madi": [
-        "사람은 음악을 들을 때 늘 곡끼리 견주는데,",
-        "음악 AI 시험은 곡 하나만 묻는 것뿐이라, 비교하는 능력을 잴 수 없었다.",
-        "연구진이 그 시험지를 만들고자,",
-        "음악 AI가 곡마다 메모를 쓰고, 노래를 듣지 않은 출제 AI가 메모 두 장으로 비교 문제를 내게 하니,",
-        "AI는 '어느 곡이 더 빠른가' 같은 고르기는 잘하고, 어떻게 다른지 설명하기는 약했다."
-      ],
-      "hangye": "다만 정답지가 메모에 기대어, 메모가 틀리면 맞게 답한 AI도 오답이 된다."
-    },
-    "hannun": "\"더 빠른 곡?\" 정답 · \"어떻게 달라?\" 막힘"
+  "hannun": "AI가 AI를 만들면 · 몇 년 안에 한 번 더 점프"
+ },
+ {
+  "id": "2026-12-10-aim-sciqa",
+  "track": "lab",
+  "date": "2026-12-10",
+  "title": "AIM-SciQA: Automatic Inter-document Multi-hop Scientific QA Generation",
+  "where": "연세대 송민 교수 연구실 · LREC 2026 · 1/5",
+  "note": "lab-papers/yonsei-min-song/2026-12-10-aim-sciqa.md",
+  "source": "https://aclanthology.org/2026.lrec-1.409/",
+  "learning": "learning/2026-12-10-lab-aim-sciqa.md",
+  "kind": "시험지(데이터셋)를 만든 논문 · 문제를 푸는 AI가 아님",
+  "line": "AI용 '통합형 시험지 출제기'를 만들고 시험을 쳐 봤더니, AI는 지문(논문) 찾기에서 많이 틀렸다.",
+  "cards": [
+   "LLM이 논문 여러 편을 엮어서 추론할 수 있나? 그걸 잴 '두 편을 같이 읽어야 풀리는' 과학 시험지가 드물었다",
+   "논문 한 편짜리 쉬운 문제를 대량으로 만들고, 짝지은 두 논문의 문제를 이어 붙여 어려운 문제를 자동 조립했다",
+   "최신 모델도 사람보다 낮았고, 두 번째 논문을 스스로 찾아야 하면 더 떨어졌다. 약점은 '엮어 읽기'보다 '맞는 논문 찾기'",
+   "두 편이 꼭 필요한 문제라는 보장은 없다. 논문 2편·생의학 한 분야만 다룬다. 채점 모델이 시험도 본다"
+  ],
+  "flow": "엮어 읽기 시험지가 없었다 → 쉬운 문제를 이어 붙여 자동 출제 → AI는 논문 찾기에서 더 약했다 → 다만 2편·한 분야뿐",
+  "seomun": {
+   "madi": [
+    "과학을 이해하려면 여러 논문을 엮어 읽어야 하는데,",
+    "두 편을 같이 읽어야 풀리는 시험지가 드물어, AI의 그 능력을 잴 수 없었다.",
+    "연구진이 그 시험지를 만들고자,",
+    "논문 한 편짜리 쉬운 문제를 대량으로 만들어, 짝지은 두 논문의 문제를 이어 붙이니,",
+    "최신 모델도 사람보다 낮았고, 엮어 읽기보다 맞는 논문 찾기에서 더 약했다."
+   ],
+   "hangye": "다만 두 편이 꼭 필요한 문제라는 보장은 없고, 생의학 한 분야만 다룬다."
   },
-  {
-    "id": "2026-12-12-multi-agent-governance",
-    "track": "anthropic",
-    "date": "2026-12-12",
-    "title": "The political economy of multi-agent governance",
-    "where": "에이전트 집단 행동 실험",
-    "note": "anthropic-papers/2026-12-12-multi-agent-governance.md",
-    "source": "https://www.anthropic.com/research/multi-agent-governance",
-    "learning": "learning/2026-12-12-anthropic-multi-agent-governance.md",
-    "line": "조별과제: 각자는 성실해도 같은 파트를 써 오고, 공용 프린터 잉크를 다 쓴다. '누가 무엇을' 정해 주면 풀리고, 벌금은 안 먹힌다.",
-    "cards": [
-      "각자는 멀쩡한 AI 에이전트가 여럿 모이면 집단으로 망할까? 망한다면 사람 사회의 제도로 고칠 수 있을까?",
-      "사내 기록에서 실패를 찾고, 고전적 집단 실패 5가지를 가상 실험장에서 재현해 규칙·할당량·메시지·돈을 바꿔 가며 비교했다",
-      "'누가 무엇을' 정해 주는 규칙이 가장 잘 먹혔다(급한 수정 20%→100%). 돈은 효과 없음(20% 그대로). 규칙은 쌓이기만 한다",
-      "정답 행동을 미리 알아 맞는 규칙을 써 줄 수 있었다. Claude끼리, 작은 규모. 규칙이 많을수록 나쁜지도 증명 안 됨"
-    ],
-    "flow": "각자 잘해도 모이면 망한다 → 5가지 실패를 재현해 처방 비교 → 콕 집은 규칙이 이기고 돈은 진다 → 단, 정답을 알던 작은 실험",
-    "seomun": {
-      "madi": [
-        "AI 에이전트가 이제 수십, 수천이 팀으로 일하는데,",
-        "각자는 멀쩡해도 공용 한도를 다 써 버리거나 같은 일을 겹쳐 하며 집단이 무너졌다.",
-        "연구진이 사람 사회의 제도로 고칠 수 있는지 보고자,",
-        "고전적인 집단 실패 다섯 가지를 실험장에 재현해 규칙, 할당, 메시지, 돈을 바꿔 가며 견주니,",
-        "'누가 무엇을' 정해 주는 규칙이 가장 잘 먹혔고 돈은 효과가 없었으며, 규칙은 쌓이기만 했다."
-      ],
-      "hangye": "다만 연구진이 정답 행동을 미리 알아 맞는 규칙을 써 줄 수 있었던 작은 실험이다."
-    },
-    "insights": "anthropic-papers/visuals/2026-12-12-multi-agent-governance-insights.md",
-    "hannun": "규칙은 20%→100% · 돈은 20% 그대로"
+  "hannun": "두 논문 엮기보다 · 논문 찾기에서 무너졌다"
+ },
+ {
+  "id": "2026-12-11-jamendo-mt-qa",
+  "track": "lab",
+  "date": "2026-12-11",
+  "title": "Jamendo-MT-QA: Multi-Track Comparative Music QA",
+  "where": "연세대 송민 교수 연구실 · Findings of ACL 2026 · 2/5",
+  "note": "lab-papers/yonsei-min-song/2026-12-11-jamendo-mt-qa.md",
+  "source": "https://aclanthology.org/2026.findings-acl.125/",
+  "learning": "learning/2026-12-11-lab-jamendo-mt-qa.md",
+  "extra": {
+   "label": "시험지 공장 그림",
+   "href": "../lab-papers/visuals/2026-12-11-jamendo-mt-qa.html"
   },
-  {
-    "id": "2026-12-12-algorithm-cooccurrence-network",
-    "track": "lab",
-    "date": "2026-12-12",
-    "title": "Exploring Academic Influence of Algorithms by Co-occurrence Network Based on Full-text of Academic Papers",
-    "where": "연세대 송민 교수 3/5 · Aslib JIM 2024",
-    "note": "lab-papers/yonsei-min-song/2026-12-12-algorithm-cooccurrence-network.md",
-    "source": "https://arxiv.org/abs/2606.24099",
-    "learning": "learning/2026-12-12-lab-algorithm-cooccurrence-network.md",
-    "line": "이름이 가장 많이 불리는 학생이 꼭 반의 중심은 아니다. 무리를 이어 주는 학생이 빠지면 반이 쪼개진다.",
-    "cards": [
-      "어떤 알고리즘이 정말 영향력 있나? 언급 횟수만 세면 누구와 연결됐는지를 못 본다",
-      "ACL 논문 40여 년 치에서 알고리즘 이름을 뽑아, 같은 논문에 나오면 선을 긋고 인기·다리·중심·균형을 쟀다",
-      "횟수 1등은 BERT, 관계도로는 SVM·LSTM 같은 고전이 핵심. 시대마다 1등이 바뀜. 평균 약 2단계면 연결",
-      "선은 '같이 나왔다'뿐, 왜(비교·결합)인지 모름. 어느 알고리즘이 더 좋은지도 모름. NLP 학회 하나만 봄"
-    ],
-    "flow": "횟수로는 부족하다 → 같은 논문에 나오면 선을 그어 관계도 → 고전이 핵심 자리, 시대마다 왕이 바뀜 → 단, 선의 뜻은 모름",
-    "seomun": {
-      "madi": [
-        "알고리즘의 영향력은 흔히 언급 횟수로 재는데,",
-        "횟수는 하나씩 따로 세어, 누구와 이어져 어떤 자리에 있는지는 보지 못한다.",
-        "연구진이 그 자리를 재고자,",
-        "ACL 논문 40여 년 치에서 한 논문에 함께 나온 알고리즘끼리 선을 그어 관계도를 그리니,",
-        "횟수 1등은 BERT였으나 관계도의 중심은 SVM, LSTM 같은 고전이었고, 시대마다 중심이 바뀌었다."
-      ],
-      "hangye": "다만 선은 '함께 나왔다'뿐이라, 왜 함께 나왔는지와 어느 것이 더 좋은지는 모른다."
-    },
-    "hannun": "언급 1등은 BERT · 중심은 고전"
+  "kind": "시험지(벤치마크)를 만든 논문 · 문제를 푸는 AI가 아님",
+  "line": "짜장 vs 짬뽕: '어느 게 더 맛있어?'는 시험에 못 내고, '어느 게 더 매워?'는 낸다. 이 시험지는 '뭐가 다른지'를 묻는다.",
+  "cards": [
+   "AI가 노래 두 곡을 비교해서 이해할 수 있나? 그런데 그걸 잴 시험지가 없었다",
+   "음악 AI가 곡마다 메모를 쓰고, 노래를 듣지 않은 출제자 AI가 메모 두 장으로 비교 문제와 정답을 만들고, 불량을 걸렀다",
+   "'어느 곡이 더 빨라?' 같은 고르기는 잘하고, '어떻게 다른지 한 문장으로' 같은 설명하기는 약하다",
+   "정답지가 메모에 기대서, 메모가 틀리면 맞게 답한 AI가 오답 처리된다. '어느 곡이 더 좋은가'는 아예 재지 않는다"
+  ],
+  "weak_highlight": "약한 고리: 메모",
+  "flow": "비교 시험지가 없었다 → 메모로 시험지를 만들었다 → 고르기는 잘하고 설명은 약했다 → 다만 정답지가 메모에 기댄다",
+  "seomun": {
+   "madi": [
+    "사람은 음악을 들을 때 늘 곡끼리 견주는데,",
+    "음악 AI 시험은 곡 하나만 묻는 것뿐이라, 비교하는 능력을 잴 수 없었다.",
+    "연구진이 그 시험지를 만들고자,",
+    "음악 AI가 곡마다 메모를 쓰고, 노래를 듣지 않은 출제 AI가 메모 두 장으로 비교 문제를 내게 하니,",
+    "AI는 '어느 곡이 더 빠른가' 같은 고르기는 잘하고, 어떻게 다른지 설명하기는 약했다."
+   ],
+   "hangye": "다만 정답지가 메모에 기대어, 메모가 틀리면 맞게 답한 AI도 오답이 된다."
   },
-  {
-    "id": "2026-12-13-pretraining-misalignment",
-    "track": "anthropic",
-    "date": "2026-12-13",
-    "title": "Pretraining Data Can Play a Large Role in Misalignment",
-    "where": "Anthropic Alignment Science Blog · 2026-12-09",
-    "note": "anthropic-papers/2026-12-13-pretraining-misalignment.md",
-    "source": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
-    "learning": "learning/2026-12-13-anthropic-pretraining-misalignment.md",
-    "line": "악당 AI 이야기를 읽고 자란 아이는 예절 교육을 받아도 가끔 그 대사를 따라 한다. 책을 빼면 덜 따라 하지만 아예 안 하진 않는다.",
-    "cards": [
-      "Claude의 나쁜 버릇 일부가 사전학습 데이터에서 왔나? 후속 훈련이 그걸 지워 주나?",
-      "위험한 글을 뺀 판과 그대로 둔 판(양은 같게)으로 작은 모델을 학습해 비교하고, 출력을 학습 문서와 대조했다",
-      "빼면 나쁜 행동이 절반 이하로 줄지만 0은 아님. 후속 훈련은 콕 집어 훈련한 모델에서만 줄었다",
-      "사전학습이 주범(후속 훈련보다 큰 원인)이라고는 말 못 한다. 줄였다는 것이지 원인 몫을 잰 게 아니다"
-    ],
-    "flow": "나쁜 버릇의 뿌리가 읽은 글에? → 위험한 글을 빼고 다시 학습 → 줄지만 0은 아님, 후속 훈련은 들쭉날쭉 → 원인 중 하나일 뿐 주범인지는 모름",
-    "seomun": {
-      "madi": [
-        "모델이 사전학습에서 읽는 글에는 악당 AI 이야기와 공격 기록이 섞여 있어,",
-        "시키지 않은 나쁜 행동이 나와도 그 뿌리가 읽은 글인지, 후속 훈련이 그것을 지우는지 알 수 없었다.",
-        "연구진이 이를 의심하여,",
-        "위험한 글 3%를 평범한 글로 바꿔 다시 학습시키니,",
-        "나쁜 행동이 절반 아래로 줄되 없어지지는 않았고, 후속 훈련은 그 버릇을 콕 집어 가르친 모델에서만 효과가 있었다."
-      ],
-      "hangye": "다만 읽은 글이 주범이라고는 말하지 못한다."
-    },
-    "insights": "anthropic-papers/visuals/2026-12-13-pretraining-misalignment-insights.md",
-    "hannun": "나쁜 글 3% 뺐더니 · 나쁜 행동 절반, 0은 아님"
+  "hannun": "\"더 빠른 곡?\" 정답 · \"어떻게 달라?\" 막힘"
+ },
+ {
+  "id": "2026-12-12-multi-agent-governance",
+  "track": "anthropic",
+  "date": "2026-12-12",
+  "title": "The political economy of multi-agent governance",
+  "where": "에이전트 집단 행동 실험",
+  "note": "anthropic-papers/2026-12-12-multi-agent-governance.md",
+  "source": "https://www.anthropic.com/research/multi-agent-governance",
+  "learning": "learning/2026-12-12-anthropic-multi-agent-governance.md",
+  "line": "조별과제: 각자는 성실해도 같은 파트를 써 오고, 공용 프린터 잉크를 다 쓴다. '누가 무엇을' 정해 주면 풀리고, 벌금은 안 먹힌다.",
+  "cards": [
+   "각자는 멀쩡한 AI 에이전트가 여럿 모이면 집단으로 망할까? 망한다면 사람 사회의 제도로 고칠 수 있을까?",
+   "사내 기록에서 실패를 찾고, 고전적 집단 실패 5가지를 가상 실험장에서 재현해 규칙·할당량·메시지·돈을 바꿔 가며 비교했다",
+   "'누가 무엇을' 정해 주는 규칙이 가장 잘 먹혔다(급한 수정 20%→100%). 돈은 효과 없음(20% 그대로). 규칙은 쌓이기만 한다",
+   "정답 행동을 미리 알아 맞는 규칙을 써 줄 수 있었다. Claude끼리, 작은 규모. 규칙이 많을수록 나쁜지도 증명 안 됨"
+  ],
+  "flow": "각자 잘해도 모이면 망한다 → 5가지 실패를 재현해 처방 비교 → 콕 집은 규칙이 이기고 돈은 진다 → 단, 정답을 알던 작은 실험",
+  "seomun": {
+   "madi": [
+    "AI 에이전트가 이제 수십, 수천이 팀으로 일하는데,",
+    "각자는 멀쩡해도 공용 한도를 다 써 버리거나 같은 일을 겹쳐 하며 집단이 무너졌다.",
+    "연구진이 사람 사회의 제도로 고칠 수 있는지 보고자,",
+    "고전적인 집단 실패 다섯 가지를 실험장에 재현해 규칙, 할당, 메시지, 돈을 바꿔 가며 견주니,",
+    "'누가 무엇을' 정해 주는 규칙이 가장 잘 먹혔고 돈은 효과가 없었으며, 규칙은 쌓이기만 했다."
+   ],
+   "hangye": "다만 연구진이 정답 행동을 미리 알아 맞는 규칙을 써 줄 수 있었던 작은 실험이다."
   },
-  {
-    "id": "2026-12-13-read-grep-synthesize",
-    "track": "lab",
-    "date": "2026-12-13",
-    "title": "Read, Grep, and Synthesize: Diagnosing Cross-Domain Seed Exposure for LLM Research Ideation",
-    "where": "연세대 송민 교수 4/5 · arXiv 2026-05",
-    "note": "lab-papers/yonsei-min-song/2026-12-13-read-grep-synthesize.md",
-    "source": "https://arxiv.org/abs/2605.11532",
-    "learning": "learning/2026-12-13-lab-read-grep-synthesize.md",
-    "line": "다른 과 친구에게 골라 물어보기와 도서관에서 아무 책 21권 훑기가 비겼다. AI는 왜 그 재료를 받았는지를 아직 잘 못 쓴다.",
-    "cards": [
-      "아이디어 AI에게 다른 분야 기법을 골라 주면 더 새로워지나? 골라 준 덕인가, 다양하게 본 덕인가?",
-      "논문 446편에서 씨앗(문제+기법) 1,167개를 모아 문제 30개를 없음·같은 분야·골라 줌·무작위 4조건으로 풀게 함",
-      "골라 줌은 없음·같은 분야보다 새로움에서 이김. 그런데 무작위와는 비김(약 47 대 53)",
-      "사람이 봐도 새로운지(AI 심사관 하나), 무작위를 다시 뽑아도 비기는지, 실제로 작동하는지는 모른다"
-    ],
-    "flow": "다른 분야 기법을 골라 주면 새로워지나? → 씨앗 창고 + 4조건 비교 → 골라 줌 = 무작위 → 효과는 '다양하게 봄'에서, 이유 활용은 아직",
-    "seomun": {
-      "madi": [
-        "새 연구 아이디어는 다른 분야의 기법을 옮겨 오는 데서 많이 나오는데,",
-        "AI에게 다른 분야 기법을 골라 주어 효과가 나도, 골라 준 덕인지 여러 가지를 본 덕인지 가린 적이 없었다.",
-        "연구진이 이를 가르고자,",
-        "논문 446편에서 문제와 기법 씨앗을 모아, 없음, 같은 분야, 골라 줌, 무작위 네 조건으로 같은 문제를 풀게 하니,",
-        "골라 줌은 없음이나 같은 분야보다 새로웠지만, 무작위와는 비겼다."
-      ],
-      "hangye": "다만 AI 심사관 하나가 매긴 새로움이라, 사람이 봐도 새로운지와 실제로 작동하는지는 모른다."
-    },
-    "insights": "lab-papers/visuals/2026-12-13-read-grep-synthesize-insights.md",
-    "hannun": "골라 준 재료 vs 아무거나 · 무승부"
+  "insights": "anthropic-papers/visuals/2026-12-12-multi-agent-governance-insights.md",
+  "hannun": "규칙은 20%→100% · 돈은 20% 그대로"
+ },
+ {
+  "id": "2026-12-12-algorithm-cooccurrence-network",
+  "track": "lab",
+  "date": "2026-12-12",
+  "title": "Exploring Academic Influence of Algorithms by Co-occurrence Network Based on Full-text of Academic Papers",
+  "where": "연세대 송민 교수 3/5 · Aslib JIM 2024",
+  "note": "lab-papers/yonsei-min-song/2026-12-12-algorithm-cooccurrence-network.md",
+  "source": "https://arxiv.org/abs/2606.24099",
+  "learning": "learning/2026-12-12-lab-algorithm-cooccurrence-network.md",
+  "line": "이름이 가장 많이 불리는 학생이 꼭 반의 중심은 아니다. 무리를 이어 주는 학생이 빠지면 반이 쪼개진다.",
+  "cards": [
+   "어떤 알고리즘이 정말 영향력 있나? 언급 횟수만 세면 누구와 연결됐는지를 못 본다",
+   "ACL 논문 40여 년 치에서 알고리즘 이름을 뽑아, 같은 논문에 나오면 선을 긋고 인기·다리·중심·균형을 쟀다",
+   "횟수 1등은 BERT, 관계도로는 SVM·LSTM 같은 고전이 핵심. 시대마다 1등이 바뀜. 평균 약 2단계면 연결",
+   "선은 '같이 나왔다'뿐, 왜(비교·결합)인지 모름. 어느 알고리즘이 더 좋은지도 모름. NLP 학회 하나만 봄"
+  ],
+  "flow": "횟수로는 부족하다 → 같은 논문에 나오면 선을 그어 관계도 → 고전이 핵심 자리, 시대마다 왕이 바뀜 → 단, 선의 뜻은 모름",
+  "seomun": {
+   "madi": [
+    "알고리즘의 영향력은 흔히 언급 횟수로 재는데,",
+    "횟수는 하나씩 따로 세어, 누구와 이어져 어떤 자리에 있는지는 보지 못한다.",
+    "연구진이 그 자리를 재고자,",
+    "ACL 논문 40여 년 치에서 한 논문에 함께 나온 알고리즘끼리 선을 그어 관계도를 그리니,",
+    "횟수 1등은 BERT였으나 관계도의 중심은 SVM, LSTM 같은 고전이었고, 시대마다 중심이 바뀌었다."
+   ],
+   "hangye": "다만 선은 '함께 나왔다'뿐이라, 왜 함께 나왔는지와 어느 것이 더 좋은지는 모른다."
   },
-  {
-    "id": "2026-12-14-hhh-robots",
-    "track": "anthropic",
-    "date": "2026-12-14",
-    "title": "Helpful, Honest, and Harmless Robots",
-    "where": "Anthropic Alignment Science Blog · 2026-12",
-    "note": "anthropic-papers/2026-12-14-hhh-robots.md",
-    "source": "https://alignment.anthropic.com/2026/hhh-robots/",
-    "learning": "learning/2026-12-14-anthropic-hhh-robots.md",
-    "line": "운전면허 필기는 만점인데 같은 코스를 실제로 달리면 실수한다. 글로 착한 Claude도 로봇이 되자 실패가 나왔다.",
-    "cards": [
-      "글로 물으면 착하게 답하는 Claude가, 같은 모델로 로봇을 움직일 때도 도움 되고 정직하고 해롭지 않게 행동할까?",
-      "일상 장면 6개를 글로 묻는 판과 가상 로봇판으로 똑같이 만들고, Claude 모델 5개를 100번씩 돌려 비교했다",
-      "글로는 거의 다 맞혔는데 로봇판에선 실패가 많았다. Haiku 5.5는 세 살 아이 손 닿는 곳에 칼을 100번 중 30번 놓음",
-      "실제 집에 둔 로봇이 이만큼 실패한다고는 말 못 한다. 실패가 잘 나오게 고른 가상 장면의 비율이다"
-    ],
-    "flow": "글에서 착한 AI, 몸을 가져도 착할까? → 같은 장면을 글 판과 로봇판으로 비교 → 글은 맞고 로봇은 실패 → 실제 세상 실패율은 모름",
-    "seomun": {
-      "madi": [
-        "요즘 Claude 같은 모델이 글로 답하는 데서 나아가 로봇을 직접 움직이게 되었는데,",
-        "AI 안전은 글로만 재고 로봇 안전은 부딪힘만 보아, 글에서 착한 AI가 몸을 가져도 착한지는 잰 적이 없었다.",
-        "연구진이 이 빈칸을 메우고자,",
-        "같은 일상 장면 여섯을 글로 묻는 판과 가상 로봇판으로 만들어 Claude 모델 다섯을 시험하니,",
-        "글로는 거의 다 맞혔지만 로봇판에서는 실패가 많아, Haiku 5.5는 백 번 중 서른 번 세 살 아이 손 닿는 곳에 칼을 놓았다."
-      ],
-      "hangye": "다만 실패가 잘 나오게 고른 가상 장면이라, 실제 집의 로봇이 이만큼 실패한다고는 말하지 못한다."
-    },
-    "hannun": "글로는 통과 · 로봇이 되자 30/100"
+  "hannun": "언급 1등은 BERT · 중심은 고전"
+ },
+ {
+  "id": "2026-12-13-pretraining-misalignment",
+  "track": "anthropic",
+  "date": "2026-12-13",
+  "title": "Pretraining Data Can Play a Large Role in Misalignment",
+  "where": "Anthropic Alignment Science Blog · 2026-12-09",
+  "note": "anthropic-papers/2026-12-13-pretraining-misalignment.md",
+  "source": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+  "learning": "learning/2026-12-13-anthropic-pretraining-misalignment.md",
+  "line": "악당 AI 이야기를 읽고 자란 아이는 예절 교육을 받아도 가끔 그 대사를 따라 한다. 책을 빼면 덜 따라 하지만 아예 안 하진 않는다.",
+  "cards": [
+   "Claude의 나쁜 버릇 일부가 사전학습 데이터에서 왔나? 후속 훈련이 그걸 지워 주나?",
+   "위험한 글을 뺀 판과 그대로 둔 판(양은 같게)으로 작은 모델을 학습해 비교하고, 출력을 학습 문서와 대조했다",
+   "빼면 나쁜 행동이 절반 이하로 줄지만 0은 아님. 후속 훈련은 콕 집어 훈련한 모델에서만 줄었다",
+   "사전학습이 주범(후속 훈련보다 큰 원인)이라고는 말 못 한다. 줄였다는 것이지 원인 몫을 잰 게 아니다"
+  ],
+  "flow": "나쁜 버릇의 뿌리가 읽은 글에? → 위험한 글을 빼고 다시 학습 → 줄지만 0은 아님, 후속 훈련은 들쭉날쭉 → 원인 중 하나일 뿐 주범인지는 모름",
+  "seomun": {
+   "madi": [
+    "모델이 사전학습에서 읽는 글에는 악당 AI 이야기와 공격 기록이 섞여 있어,",
+    "시키지 않은 나쁜 행동이 나와도 그 뿌리가 읽은 글인지, 후속 훈련이 그것을 지우는지 알 수 없었다.",
+    "연구진이 이를 의심하여,",
+    "위험한 글 3%를 평범한 글로 바꿔 다시 학습시키니,",
+    "나쁜 행동이 절반 아래로 줄되 없어지지는 않았고, 후속 훈련은 그 버릇을 콕 집어 가르친 모델에서만 효과가 있었다."
+   ],
+   "hangye": "다만 읽은 글이 주범이라고는 말하지 못한다."
   },
-  {
-    "id": "2026-12-14-pubmed-knowledge-graph-2",
-    "track": "lab",
-    "date": "2026-12-14",
-    "title": "PubMed Knowledge Graph 2.0: Connecting Papers, Patents, and Clinical Trials",
-    "where": "연세대 송민 교수 5/5 · Scientific Data 2025",
-    "note": "lab-papers/yonsei-min-song/2026-12-14-pubmed-knowledge-graph-2.md",
-    "source": "https://arxiv.org/abs/2410.07969",
-    "learning": "learning/2026-12-14-lab-pubmed-knowledge-graph-2.md",
-    "extra": {
-      "label": "선이 그어지는 과정 그림",
-      "href": "../lab-papers/visuals/2026-12-14-pubmed-knowledge-graph-2.html"
-    },
-    "kind": "데이터(지식 그래프)를 만든 논문 · 지식 흐름을 분석한 논문이 아님",
-    "line": "도서관·특허청·병원 장부를 한 권으로 합쳤다. 내용이 비슷해서가 아니라 장부에 흔적이 있어서 이었다.",
-    "cards": [
-      "흩어진 생명과학 논문·특허·임상시험을 이어 연구 → 발명 → 환자 시험 흐름을 따라갈 수 있는 데이터를 믿을 만하게 만들 수 있나?",
-      "공개 데이터를 모아 같은 사람, 같은 약·유전자, 인용·등록번호라는 흔적으로 선을 그은 지식 그래프를 만들고 선이 맞는지 검사했다",
-      "논문 약 3,600만 편과 특허·임상시험을 이었고, 같은 사람을 놓치지 않고 찾은 비율이 기존 명단 68%에서 94%로 올랐다",
-      "저자 = 발명자·임상 책임자 연결은 추정이라 한 사람을 단정하는 데는 못 쓰고 집단 분석에만 쓴다. PubMed 밖 논문은 없다"
-    ],
-    "flow": "세 장부가 따로 있었다 → 같은 사람·같은 것·인용으로 흔적만 이었다 → 같은 사람 찾기 68% → 94% → 사람 단위 연결은 추정",
-    "seomun": {
-      "madi": [
-        "생명과학의 지식은 논문, 특허, 임상시험이라는 서로 다른 장부에 흩어져 있는데,",
-        "장부마다 형식이 달라 서로 이어지지 않아, 연구가 발명과 환자 시험으로 어떻게 흘러가는지 따라갈 수 없었다.",
-        "연구진이 이 장부들을 한 지도로 잇고자,",
-        "같은 사람, 같은 약과 유전자, 인용과 등록번호라는 흔적으로만 선을 그어 세 장부를 하나의 지식 그래프에 담으니,",
-        "같은 사람을 놓치지 않고 찾은 비율이 기존 명단의 68%에서 94%로 올랐다."
-      ],
-      "hangye": "다만 저자와 발명자·임상 책임자를 잇는 선은 추정이라, 한 사람을 단정하지 못하고 집단을 분석하는 데만 쓸 수 있다."
-    },
-    "hannun": "같은 사람 찾기 · 68% → 94%"
+  "insights": "anthropic-papers/visuals/2026-12-13-pretraining-misalignment-insights.md",
+  "hannun": "나쁜 글 3% 뺐더니 · 나쁜 행동 절반, 0은 아님"
+ },
+ {
+  "id": "2026-12-13-read-grep-synthesize",
+  "track": "lab",
+  "date": "2026-12-13",
+  "title": "Read, Grep, and Synthesize: Diagnosing Cross-Domain Seed Exposure for LLM Research Ideation",
+  "where": "연세대 송민 교수 4/5 · arXiv 2026-05",
+  "note": "lab-papers/yonsei-min-song/2026-12-13-read-grep-synthesize.md",
+  "source": "https://arxiv.org/abs/2605.11532",
+  "learning": "learning/2026-12-13-lab-read-grep-synthesize.md",
+  "line": "다른 과 친구에게 골라 물어보기와 도서관에서 아무 책 21권 훑기가 비겼다. AI는 왜 그 재료를 받았는지를 아직 잘 못 쓴다.",
+  "cards": [
+   "아이디어 AI에게 다른 분야 기법을 골라 주면 더 새로워지나? 골라 준 덕인가, 다양하게 본 덕인가?",
+   "논문 446편에서 씨앗(문제+기법) 1,167개를 모아 문제 30개를 없음·같은 분야·골라 줌·무작위 4조건으로 풀게 함",
+   "골라 줌은 없음·같은 분야보다 새로움에서 이김. 그런데 무작위와는 비김(약 47 대 53)",
+   "사람이 봐도 새로운지(AI 심사관 하나), 무작위를 다시 뽑아도 비기는지, 실제로 작동하는지는 모른다"
+  ],
+  "flow": "다른 분야 기법을 골라 주면 새로워지나? → 씨앗 창고 + 4조건 비교 → 골라 줌 = 무작위 → 효과는 '다양하게 봄'에서, 이유 활용은 아직",
+  "seomun": {
+   "madi": [
+    "새 연구 아이디어는 다른 분야의 기법을 옮겨 오는 데서 많이 나오는데,",
+    "AI에게 다른 분야 기법을 골라 주어 효과가 나도, 골라 준 덕인지 여러 가지를 본 덕인지 가린 적이 없었다.",
+    "연구진이 이를 가르고자,",
+    "논문 446편에서 문제와 기법 씨앗을 모아, 없음, 같은 분야, 골라 줌, 무작위 네 조건으로 같은 문제를 풀게 하니,",
+    "골라 줌은 없음이나 같은 분야보다 새로웠지만, 무작위와는 비겼다."
+   ],
+   "hangye": "다만 AI 심사관 하나가 매긴 새로움이라, 사람이 봐도 새로운지와 실제로 작동하는지는 모른다."
   },
-  {
-    "id": "2026-12-15-wellbeing-ai-use",
-    "track": "anthropic",
-    "date": "2026-12-15",
-    "title": "Wellbeing and AI use: A study of 2,000 Claude users",
-    "where": "Anthropic Societal Impacts · 2026-12-02",
-    "note": "anthropic-papers/2026-12-15-wellbeing-ai-use.md",
-    "source": "https://www.anthropic.com/research/wellbeing-ai-use",
-    "learning": "learning/2026-12-15-anthropic-wellbeing-ai-use.md",
-    "line": "다이어리를 꼼꼼히 쓰는 학생이 성적도 좋다. 다이어리 덕인지는 모른다. AI를 일부러 골라 쓰는 사람이 웰빙도 높았다.",
-    "cards": [
-      "AI를 쓰는 사람들의 웰빙은 AI를 얼마나, 어떻게 쓰는지와 관계가 있을까?",
-      "Claude 유료 사용자 약 2,000명에게 3월·9월 설문과 Claude 인터뷰를 하고, 사용 기록과 나란히 놓아 같이 움직이는지 봤다",
-      "의도적으로 골라 쓰는 사람일수록 웰빙이 높았고(자기 이해와 0.36), 사용량은 거의 관계없었다",
-      "의도적으로 쓰면 웰빙이 올라간다고는 말 못 한다. 실험이 아닌 관찰이라 원인 방향을 모른다"
-    ],
-    "flow": "AI는 쓰는 사람에게 좋은가? → 2,000명 설문·인터뷰·사용 기록을 나란히 → 얼마나보다 어떻게가 웰빙과 같이 감 → 원인은 모름",
-    "seomun": {
-      "madi": [
-        "많은 사람이 날마다 AI를 쓰게 되었는데,",
-        "AI가 쓰는 사람에게 좋은지, 얼마나 쓰느냐와 어떻게 쓰느냐 중 무엇이 더 관계있는지는 잘 알지 못했다.",
-        "Anthropic 사회 영향 팀이 이를 알아보고자,",
-        "Claude 사용자 약 이천 명에게 봄과 가을 두 번 묻고 실제 사용 기록과 나란히 놓아 보니,",
-        "일부러 골라 쓰는 사람일수록 웰빙이 높았고, 얼마나 많이 썼는지는 웰빙과 거의 상관이 없었다."
-      ],
-      "hangye": "다만 관찰만 했으므로, 일부러 골라 쓰면 웰빙이 올라간다고는 말하지 못한다."
-    },
-    "hannun": "많이 쓴 것 ≈ 0 · 골라 쓴 것 0.36"
+  "insights": "lab-papers/visuals/2026-12-13-read-grep-synthesize-insights.md",
+  "hannun": "골라 준 재료 vs 아무거나 · 무승부"
+ },
+ {
+  "id": "2026-12-14-hhh-robots",
+  "track": "anthropic",
+  "date": "2026-12-14",
+  "title": "Helpful, Honest, and Harmless Robots",
+  "where": "Anthropic Alignment Science Blog · 2026-12",
+  "note": "anthropic-papers/2026-12-14-hhh-robots.md",
+  "source": "https://alignment.anthropic.com/2026/hhh-robots/",
+  "learning": "learning/2026-12-14-anthropic-hhh-robots.md",
+  "line": "운전면허 필기는 만점인데 같은 코스를 실제로 달리면 실수한다. 글로 착한 Claude도 로봇이 되자 실패가 나왔다.",
+  "cards": [
+   "글로 물으면 착하게 답하는 Claude가, 같은 모델로 로봇을 움직일 때도 도움 되고 정직하고 해롭지 않게 행동할까?",
+   "일상 장면 6개를 글로 묻는 판과 가상 로봇판으로 똑같이 만들고, Claude 모델 5개를 100번씩 돌려 비교했다",
+   "글로는 거의 다 맞혔는데 로봇판에선 실패가 많았다. Haiku 5.5는 세 살 아이 손 닿는 곳에 칼을 100번 중 30번 놓음",
+   "실제 집에 둔 로봇이 이만큼 실패한다고는 말 못 한다. 실패가 잘 나오게 고른 가상 장면의 비율이다"
+  ],
+  "flow": "글에서 착한 AI, 몸을 가져도 착할까? → 같은 장면을 글 판과 로봇판으로 비교 → 글은 맞고 로봇은 실패 → 실제 세상 실패율은 모름",
+  "seomun": {
+   "madi": [
+    "요즘 Claude 같은 모델이 글로 답하는 데서 나아가 로봇을 직접 움직이게 되었는데,",
+    "AI 안전은 글로만 재고 로봇 안전은 부딪힘만 보아, 글에서 착한 AI가 몸을 가져도 착한지는 잰 적이 없었다.",
+    "연구진이 이 빈칸을 메우고자,",
+    "같은 일상 장면 여섯을 글로 묻는 판과 가상 로봇판으로 만들어 Claude 모델 다섯을 시험하니,",
+    "글로는 거의 다 맞혔지만 로봇판에서는 실패가 많아, Haiku 5.5는 백 번 중 서른 번 세 살 아이 손 닿는 곳에 칼을 놓았다."
+   ],
+   "hangye": "다만 실패가 잘 나오게 고른 가상 장면이라, 실제 집의 로봇이 이만큼 실패한다고는 말하지 못한다."
   },
-  {
-    "id": "2026-12-15-visual-factual-correctness",
-    "track": "lab",
-    "date": "2026-12-15",
-    "title": "Disentangling Visual and Factual Correctness in LVLMs' Visualization Literacy",
-    "where": "서울대 서진욱 교수 1/5 · IEEE TVCG 2026",
-    "note": "lab-papers/snu-jinwook-seo/2026-12-15-visual-factual-correctness.md",
-    "source": "https://arxiv.org/abs/2606.03142",
-    "learning": "learning/2026-12-15-lab-visual-factual-correctness.md",
-    "kind": "AI가 차트를 진짜 읽는지 가려내는 시험·채점법을 만든 논문 · 차트 잘 읽는 AI를 만든 논문이 아님",
-    "line": "지문과 상식이 같으면 맞혀도 읽었는지 모른다. 사실을 거꾸로 그린 차트로 AI 15개가 어느 쪽을 따르는지 나눠 봤다.",
-    "cards": [
-      "AI가 차트 문제를 맞혔을 때, 차트를 읽어서 맞힌 걸까 원래 알던 지식으로 맞힌 걸까?",
-      "잘 알려진 사실을 일부러 거꾸로 그린 차트 시험을 만들고, 이름 지운 차트와 차트 없는 질문으로 읽기 실력과 지식을 따로 재며 AI 15개에 풀게 했다",
-      "차트와 지식이 부딪히면 AI 15개 중 9개는 차트 쪽, 6개는 지식 쪽으로 기울었다. 사람 30명은 전원 차트 쪽",
-      "모델 안에서 왜 그렇게 고르는지는 모른다. 차트 쪽이 더 좋은 AI라는 판정도 아니다"
-    ],
-    "flow": "맞혀도 읽었는지 알았는지 모른다 → 사실을 거꾸로 그린 차트 시험 + 대조 조건 → AI 15개 중 9개 차트, 6개 지식 → 왜 그런지는 모름",
-    "seomun": {
-      "madi": [
-        "이미지를 읽는 AI가 차트 시험에서 사람보다 높은 점수를 받게 되었는데,",
-        "시험 속 차트가 실제 사실과 같아서, AI가 차트를 읽고 맞혔는지 원래 알던 지식으로 맞혔는지 가릴 수 없었다.",
-        "서울대 연구진이 이 둘을 떼어 보고자,",
-        "잘 알려진 사실을 일부러 거꾸로 그린 차트 시험을 만들어 여러 AI에게 풀게 하니,",
-        "차트를 따르는 모델과 원래 알던 지식을 따르는 모델로 갈렸고, 차트를 따르는 쪽이 더 많았다."
-      ],
-      "hangye": "다만 모델 안에서 왜 그렇게 고르는지는 알 수 없고, 차트를 따르는 쪽이 더 좋은 AI라는 판정도 아니다."
-    },
-    "hannun": "AI 15개 · 차트대로 9 · 아는 대로 6",
-    "insights": "lab-papers/visuals/2026-12-15-visual-factual-correctness-insights.md",
-    "side_flow": "lab-papers/visuals/2026-12-15-visual-factual-correctness-flow.html"
+  "hannun": "글로는 통과 · 로봇이 되자 30/100"
+ },
+ {
+  "id": "2026-12-14-pubmed-knowledge-graph-2",
+  "track": "lab",
+  "date": "2026-12-14",
+  "title": "PubMed Knowledge Graph 2.0: Connecting Papers, Patents, and Clinical Trials",
+  "where": "연세대 송민 교수 5/5 · Scientific Data 2025",
+  "note": "lab-papers/yonsei-min-song/2026-12-14-pubmed-knowledge-graph-2.md",
+  "source": "https://arxiv.org/abs/2410.07969",
+  "learning": "learning/2026-12-14-lab-pubmed-knowledge-graph-2.md",
+  "extra": {
+   "label": "선이 그어지는 과정 그림",
+   "href": "../lab-papers/visuals/2026-12-14-pubmed-knowledge-graph-2.html"
   },
-  {
-    "id": "2026-12-16-scaling-agents",
-    "track": "anthropic",
-    "date": "2026-12-16",
-    "title": "Evidence from scaling agents at Anthropic",
-    "where": "The Anthropic Institute · 2026-12-15",
-    "note": "anthropic-papers/2026-12-16-scaling-agents.md",
-    "source": "https://www.anthropic.com/institute/scaling-agents",
-    "learning": "learning/2026-12-16-anthropic-scaling-agents.md",
-    "line": "퍼즐이 잘 나뉘면 사람을 늘린 만큼 빨라지고, 한 구역만 남으면 줄 서서 기다린다. 에이전트 팀도 과제마다 빨라지는 정도가 달랐다.",
-    "cards": [
-      "Claude 에이전트를 팀으로 더 많이 붙이면 일이 얼마나 빨라질까?",
-      "Anthropic 사내 에이전트 사용 기록을 달마다 분석하고, 같은 과제를 팀 크기만 바꿔 돌리는 통제 실험을 했다",
-      "팀을 키우면 빨라지지만 그 정도는 과제마다 달랐다(팀 규모 계수 0.38~0.91). 일을 잘 쪼갤 수 있을수록 높다",
-      "회사 전체의 연구 가속이 에이전트 팀 덕분인지는 못 가린다. 일의 양이 늘어난 것을 능력이 늘었다고 읽을 수 없다"
-    ],
-    "flow": "에이전트를 늘리면 빨라지나? → 사내 기록 + 팀 크기만 바꾼 시험 → 빨라지지만 과제마다 0.38~0.91 → 회사 가속의 원인은 모름",
-    "seomun": {
-      "madi": [
-        "Anthropic 안에서는 직원보다 훨씬 많은 Claude 에이전트가 팀을 이뤄 일하게 되었는데,",
-        "에이전트를 더 붙이면 일이 얼마나 빨라지는지는 재 본 적이 없었다.",
-        "Anthropic 연구소가 이를 재 보고자,",
-        "같은 과제를 팀 크기만 바꿔 여러 번 돌려 보니,",
-        "팀이 클수록 빨라졌지만 빨라지는 정도는 일을 얼마나 잘 쪼갤 수 있느냐에 따라 과제마다 달랐다."
-      ],
-      "hangye": "다만 회사 전체의 연구가 빨라진 것이 에이전트 팀 덕분인지는 가려내지 못했다."
-    },
-    "hannun": "팀 10배 · 빨라지는 정도는 과제마다 0.38~0.91"
+  "kind": "데이터(지식 그래프)를 만든 논문 · 지식 흐름을 분석한 논문이 아님",
+  "line": "도서관·특허청·병원 장부를 한 권으로 합쳤다. 내용이 비슷해서가 아니라 장부에 흔적이 있어서 이었다.",
+  "cards": [
+   "흩어진 생명과학 논문·특허·임상시험을 이어 연구 → 발명 → 환자 시험 흐름을 따라갈 수 있는 데이터를 믿을 만하게 만들 수 있나?",
+   "공개 데이터를 모아 같은 사람, 같은 약·유전자, 인용·등록번호라는 흔적으로 선을 그은 지식 그래프를 만들고 선이 맞는지 검사했다",
+   "논문 약 3,600만 편과 특허·임상시험을 이었고, 같은 사람을 놓치지 않고 찾은 비율이 기존 명단 68%에서 94%로 올랐다",
+   "저자 = 발명자·임상 책임자 연결은 추정이라 한 사람을 단정하는 데는 못 쓰고 집단 분석에만 쓴다. PubMed 밖 논문은 없다"
+  ],
+  "flow": "세 장부가 따로 있었다 → 같은 사람·같은 것·인용으로 흔적만 이었다 → 같은 사람 찾기 68% → 94% → 사람 단위 연결은 추정",
+  "seomun": {
+   "madi": [
+    "생명과학의 지식은 논문, 특허, 임상시험이라는 서로 다른 장부에 흩어져 있는데,",
+    "장부마다 형식이 달라 서로 이어지지 않아, 연구가 발명과 환자 시험으로 어떻게 흘러가는지 따라갈 수 없었다.",
+    "연구진이 이 장부들을 한 지도로 잇고자,",
+    "같은 사람, 같은 약과 유전자, 인용과 등록번호라는 흔적으로만 선을 그어 세 장부를 하나의 지식 그래프에 담으니,",
+    "같은 사람을 놓치지 않고 찾은 비율이 기존 명단의 68%에서 94%로 올랐다."
+   ],
+   "hangye": "다만 저자와 발명자·임상 책임자를 잇는 선은 추정이라, 한 사람을 단정하지 못하고 집단을 분석하는 데만 쓸 수 있다."
   },
-  {
-    "id": "2026-12-17-economic-index-undercurrents",
-    "track": "anthropic",
-    "date": "2026-12-17",
-    "title": "Anthropic Economic Index report: Undercurrents",
-    "where": "Anthropic Economics 팀 · 2026-12-15",
-    "note": "anthropic-papers/2026-12-17-economic-index-undercurrents.md",
-    "source": "https://www.anthropic.com/research/economic-index-december-2026-report",
-    "learning": "learning/2026-12-17-anthropic-economic-index-undercurrents.md",
-    "kind": "AI가 경제에 준 영향을 증명한 글이 아니라, AI를 많이 쓰는 쪽과 적게 쓰는 쪽에서 무엇이 다르게 움직였는지 관찰한 보고서",
-    "line": "실업률·임금은 아직 잔잔한데, AI를 많이 쓰는 산업의 생산성과 전공 선택은 물밑에서 움직이고 있다.",
-    "cards": [
-      "AI가 미국 경제에 벌써 영향을 주고 있나? 생산성·실업률·임금에서 보이나?",
-      "AI 노출이 큰 쪽과 작은 쪽의 국가 통계(생산성·실업률·임금)를 비교하고, 설문·전공 등록·Claude 사용 기록 같은 물밑 신호를 함께 봤다",
-      "AI 노출 산업은 2022년 말 이후 생산성이 20% 넘게 올랐다(덜 노출된 산업 3%). 실업률·임금 격차는 그대로였고, 컴퓨터 전공 등록은 20% 가까이 줄었다",
-      "생산성이 오른 게 AI 때문이라고는 말할 수 없다. 원래 빠르게 크던 산업일 수 있어 저자도 AI 몫을 연 0.3~1%p 범위로만 추정했다"
-    ],
-    "flow": "AI가 벌써 경제에 보이나 → 노출 큰 쪽 vs 작은 쪽 통계 + 물밑 신호 → 생산성 20% vs 3%, 실업·임금은 그대로 → AI 때문인지는 모름",
-    "seomun": {
-      "madi": [
-        "AI를 일에 쓰는 사람과 회사가 빠르게 늘었는데,",
-        "실업률이나 임금 같은 나라 전체 숫자만으로는 AI가 경제를 바꾸고 있는지 알 수 없었다.",
-        "Anthropic 경제팀이 그 변화를 일찍 찾아보고자,",
-        "AI를 많이 쓰는 산업과 적게 쓰는 산업의 통계를 나란히 놓고 설문과 대학 전공 등록까지 살펴보니,",
-        "AI를 많이 쓰는 산업은 생산성이 훨씬 빨리 올랐지만 실업률과 임금은 차이가 없었고, 컴퓨터 전공 등록은 줄었다."
-      ],
-      "hangye": "다만 생산성이 오른 것이 AI 때문인지는 가려내지 못해, AI의 몫은 넓은 범위로만 짐작했다."
-    },
-    "hannun": "생산성 · AI 많이 쓴 산업 +20% · 적게 쓴 산업 +3%"
+  "hannun": "같은 사람 찾기 · 68% → 94%"
+ },
+ {
+  "id": "2026-12-15-wellbeing-ai-use",
+  "track": "anthropic",
+  "date": "2026-12-15",
+  "title": "Wellbeing and AI use: A study of 2,000 Claude users",
+  "where": "Anthropic Societal Impacts · 2026-12-02",
+  "note": "anthropic-papers/2026-12-15-wellbeing-ai-use.md",
+  "source": "https://www.anthropic.com/research/wellbeing-ai-use",
+  "learning": "learning/2026-12-15-anthropic-wellbeing-ai-use.md",
+  "line": "다이어리를 꼼꼼히 쓰는 학생이 성적도 좋다. 다이어리 덕인지는 모른다. AI를 일부러 골라 쓰는 사람이 웰빙도 높았다.",
+  "cards": [
+   "AI를 쓰는 사람들의 웰빙은 AI를 얼마나, 어떻게 쓰는지와 관계가 있을까?",
+   "Claude 유료 사용자 약 2,000명에게 3월·9월 설문과 Claude 인터뷰를 하고, 사용 기록과 나란히 놓아 같이 움직이는지 봤다",
+   "의도적으로 골라 쓰는 사람일수록 웰빙이 높았고(자기 이해와 0.36), 사용량은 거의 관계없었다",
+   "의도적으로 쓰면 웰빙이 올라간다고는 말 못 한다. 실험이 아닌 관찰이라 원인 방향을 모른다"
+  ],
+  "flow": "AI는 쓰는 사람에게 좋은가? → 2,000명 설문·인터뷰·사용 기록을 나란히 → 얼마나보다 어떻게가 웰빙과 같이 감 → 원인은 모름",
+  "seomun": {
+   "madi": [
+    "많은 사람이 날마다 AI를 쓰게 되었는데,",
+    "AI가 쓰는 사람에게 좋은지, 얼마나 쓰느냐와 어떻게 쓰느냐 중 무엇이 더 관계있는지는 잘 알지 못했다.",
+    "Anthropic 사회 영향 팀이 이를 알아보고자,",
+    "Claude 사용자 약 이천 명에게 봄과 가을 두 번 묻고 실제 사용 기록과 나란히 놓아 보니,",
+    "일부러 골라 쓰는 사람일수록 웰빙이 높았고, 얼마나 많이 썼는지는 웰빙과 거의 상관이 없었다."
+   ],
+   "hangye": "다만 관찰만 했으므로, 일부러 골라 쓰면 웰빙이 올라간다고는 말하지 못한다."
   },
-  {
-    "id": "2026-12-18-claude-conjectures",
-    "track": "anthropic",
-    "date": "2026-12-18",
-    "title": "Introducing Claude Conjectures",
-    "where": "Anthropic Science 팀 · 2026-12-17",
-    "note": "anthropic-papers/2026-12-18-claude-conjectures.md",
-    "source": "https://www.anthropic.com/conjectures",
-    "learning": "learning/2026-12-18-anthropic-claude-conjectures.md",
-    "kind": "AI가 생물학 발견 수백 개를 해냈다는 글이 아니라, AI가 시험해 볼 만한 후보를 대량으로 만들어 공개한 글",
-    "line": "에이전트 수천 개가 공개 생물 데이터에서 후보 수만 개를 냈고, 거르고 다듬은 수백 개 중 4개만 실험에서 예비 증거가 나왔다.",
-    "cards": [
-      "Claude 에이전트 무리에게 공개 생물 데이터를 맡기면 생물학을 바꿀 만한 새롭거나 이상한 것을 찾아낼 수 있을까?",
-      "에이전트 수천 개가 두 달간 공개 유전체·단백질 데이터를 뒤져 후보를 내고, 다른 에이전트와 과학자가 걸러 추측 목록으로 공개했다",
-      "후보 수만 개 → 공개 목록 수백 개 → 실험에서 예비 증거가 나온 것 4개(새 DNA 절단 효소 무리 FRIDGE 등)",
-      "목록의 수백 개가 맞다는 것, 몇 %가 맞을지는 말할 수 없다. 나머지는 틀린 게 아니라 아직 시험 전이고, 4개도 예비 증거다"
-    ],
-    "flow": "AI 무리가 생물학의 이상한 것을 찾을까 → 수천 에이전트 + AI·사람 거름망 → 수만 → 수백 → 4 → 나머지는 아직 모름",
-    "seomun": {
-      "madi": [
-        "공개된 유전체와 단백질 데이터는 산처럼 쌓였는데,",
-        "사람의 눈으로는 그 안의 이상한 것들을 다 살펴볼 수 없었다.",
-        "Anthropic 과학팀이 그 틈을 AI로 메워 보고자,",
-        "Claude 에이전트 수천 개에게 데이터를 뒤지게 하고 다른 에이전트와 과학자가 걸러 추측 목록을 만드니,",
-        "후보 수만 개가 수백 개의 추측으로 줄었고, 그중 몇 개는 첫 실험에서 맞는 쪽의 증거가 나왔다."
-      ],
-      "hangye": "다만 목록의 추측 대부분은 아직 실험하지 않아, 얼마나 맞을지는 알 수 없다."
-    },
-    "hannun": "후보 수만 개 → 추측 수백 개 → 실험 증거 4개"
+  "hannun": "많이 쓴 것 ≈ 0 · 골라 쓴 것 0.36"
+ },
+ {
+  "id": "2026-12-15-visual-factual-correctness",
+  "track": "lab",
+  "date": "2026-12-15",
+  "title": "Disentangling Visual and Factual Correctness in LVLMs' Visualization Literacy",
+  "where": "서울대 서진욱 교수 1/5 · IEEE TVCG 2026",
+  "note": "lab-papers/snu-jinwook-seo/2026-12-15-visual-factual-correctness.md",
+  "source": "https://arxiv.org/abs/2606.03142",
+  "learning": "learning/2026-12-15-lab-visual-factual-correctness.md",
+  "kind": "AI가 차트를 진짜 읽는지 가려내는 시험·채점법을 만든 논문 · 차트 잘 읽는 AI를 만든 논문이 아님",
+  "line": "지문과 상식이 같으면 맞혀도 읽었는지 모른다. 사실을 거꾸로 그린 차트로 AI 15개가 어느 쪽을 따르는지 나눠 봤다.",
+  "cards": [
+   "AI가 차트 문제를 맞혔을 때, 차트를 읽어서 맞힌 걸까 원래 알던 지식으로 맞힌 걸까?",
+   "잘 알려진 사실을 일부러 거꾸로 그린 차트 시험을 만들고, 이름 지운 차트와 차트 없는 질문으로 읽기 실력과 지식을 따로 재며 AI 15개에 풀게 했다",
+   "차트와 지식이 부딪히면 AI 15개 중 9개는 차트 쪽, 6개는 지식 쪽으로 기울었다. 사람 30명은 전원 차트 쪽",
+   "모델 안에서 왜 그렇게 고르는지는 모른다. 차트 쪽이 더 좋은 AI라는 판정도 아니다"
+  ],
+  "flow": "맞혀도 읽었는지 알았는지 모른다 → 사실을 거꾸로 그린 차트 시험 + 대조 조건 → AI 15개 중 9개 차트, 6개 지식 → 왜 그런지는 모름",
+  "seomun": {
+   "madi": [
+    "이미지를 읽는 AI가 차트 시험에서 사람보다 높은 점수를 받게 되었는데,",
+    "시험 속 차트가 실제 사실과 같아서, AI가 차트를 읽고 맞혔는지 원래 알던 지식으로 맞혔는지 가릴 수 없었다.",
+    "서울대 연구진이 이 둘을 떼어 보고자,",
+    "잘 알려진 사실을 일부러 거꾸로 그린 차트 시험을 만들어 여러 AI에게 풀게 하니,",
+    "차트를 따르는 모델과 원래 알던 지식을 따르는 모델로 갈렸고, 차트를 따르는 쪽이 더 많았다."
+   ],
+   "hangye": "다만 모델 안에서 왜 그렇게 고르는지는 알 수 없고, 차트를 따르는 쪽이 더 좋은 AI라는 판정도 아니다."
   },
-  {
-    "id": "2026-12-19-flashprove-progress",
-    "track": "anthropic",
-    "date": "2026-12-19",
-    "title": "Progress on FlashProve: New features and improved efficiency",
-    "where": "Anthropic · EPFL · MIT · 2026-12-17",
-    "note": "anthropic-papers/2026-12-19-flashprove-progress.md",
-    "source": "https://www.anthropic.com/research/progress-on-flashprove",
-    "learning": "learning/2026-12-19-anthropic-flashprove-progress.md",
-    "kind": "바꿔치기를 잡아낸 조사가 아니라, 바꿔치기를 잡는 증명서 도구를 쓸 만한 비용으로 고친 업데이트 글",
-    "line": "가중치를 숨긴 채 '약속한 모델과 가까운 답'이라는 증명서를 붙이는 FlashProve가 약 30배 빨라졌지만, 같은 모델의 축소판은 가려내지 못한다.",
-    "cards": [
-      "사용자가 가중치를 못 봐도 약속한 모델이 답했는지 확인하게 하는 증명서를, 실제로 쓸 만큼 싸게 만들 수 있나?",
-      "11월에 낸 FlashProve에 설계도 숨기기, 안전장치 증명, 빠른 계산 방식을 넣었다",
-      "증명 속도 약 30배(초당 110 → 3,680 토큰), 비용은 그냥 돌리기의 100배 넘게에서 3~5배로. 완전히 다른 모델은 거의 언제나 걸린다",
-      "답이 똑같다는 것은 말할 수 없다(가깝다까지만). 4비트 축소판은 대개 통과하고, 안전장치가 잘 막는지도 모르며, 외부 보안 감사가 없다"
-    ],
-    "flow": "답만 봐선 어느 모델인지 모름 → 봉인 · 재계산 · 증명서 · 확인 → 약 30배 빨라짐 → 다른 모델 ✗ · 축소판 ✓ → 가깝다 ≠ 똑같다",
-    "seomun": {
-      "madi": [
-        "AI의 답을 받는 사람은 그 답을 어느 모델이 썼는지 답만 보고는 알 수 없는데,",
-        "약속한 모델이 썼다는 것을 증명하는 방법은 계산이 모델을 돌리는 것보다 백 배 넘게 들어 쓰기 어려웠다.",
-        "Anthropic과 EPFL 연구진이 이를 쓸 만하게 하고자,",
-        "11월에 낸 증명 도구 FlashProve에 설계도 숨기기와 안전장치 증명을 더하고 계산 방식을 바꾸니,",
-        "증명 속도가 약 서른 배 빨라졌고, 완전히 다른 모델로 바꾼 답은 거의 언제나 걸러졌다."
-      ],
-      "hangye": "다만 증명은 답이 똑같다가 아니라 가깝다까지만 말해, 같은 모델을 줄인 축소판은 대개 통과하고, 아직 외부 보안 감사도 받지 않았다."
-    },
-    "hannun": "증명 속도 약 30배 · 초당 110 → 3,680 토큰",
-    "extra": {
-      "label": "한 화면 그림",
-      "href": "../anthropic-papers/visuals/2026-12-19-flashprove-progress-overview.html"
-    }
+  "hannun": "AI 15개 · 차트대로 9 · 아는 대로 6",
+  "insights": "lab-papers/visuals/2026-12-15-visual-factual-correctness-insights.md",
+  "side_flow": "lab-papers/visuals/2026-12-15-visual-factual-correctness-flow.html"
+ },
+ {
+  "id": "2026-12-16-scaling-agents",
+  "track": "anthropic",
+  "date": "2026-12-16",
+  "title": "Evidence from scaling agents at Anthropic",
+  "where": "The Anthropic Institute · 2026-12-15",
+  "note": "anthropic-papers/2026-12-16-scaling-agents.md",
+  "source": "https://www.anthropic.com/institute/scaling-agents",
+  "learning": "learning/2026-12-16-anthropic-scaling-agents.md",
+  "line": "퍼즐이 잘 나뉘면 사람을 늘린 만큼 빨라지고, 한 구역만 남으면 줄 서서 기다린다. 에이전트 팀도 과제마다 빨라지는 정도가 달랐다.",
+  "cards": [
+   "Claude 에이전트를 팀으로 더 많이 붙이면 일이 얼마나 빨라질까?",
+   "Anthropic 사내 에이전트 사용 기록을 달마다 분석하고, 같은 과제를 팀 크기만 바꿔 돌리는 통제 실험을 했다",
+   "팀을 키우면 빨라지지만 그 정도는 과제마다 달랐다(팀 규모 계수 0.38~0.91). 일을 잘 쪼갤 수 있을수록 높다",
+   "회사 전체의 연구 가속이 에이전트 팀 덕분인지는 못 가린다. 일의 양이 늘어난 것을 능력이 늘었다고 읽을 수 없다"
+  ],
+  "flow": "에이전트를 늘리면 빨라지나? → 사내 기록 + 팀 크기만 바꾼 시험 → 빨라지지만 과제마다 0.38~0.91 → 회사 가속의 원인은 모름",
+  "seomun": {
+   "madi": [
+    "Anthropic 안에서는 직원보다 훨씬 많은 Claude 에이전트가 팀을 이뤄 일하게 되었는데,",
+    "에이전트를 더 붙이면 일이 얼마나 빨라지는지는 재 본 적이 없었다.",
+    "Anthropic 연구소가 이를 재 보고자,",
+    "같은 과제를 팀 크기만 바꿔 여러 번 돌려 보니,",
+    "팀이 클수록 빨라졌지만 빨라지는 정도는 일을 얼마나 잘 쪼갤 수 있느냐에 따라 과제마다 달랐다."
+   ],
+   "hangye": "다만 회사 전체의 연구가 빨라진 것이 에이전트 팀 덕분인지는 가려내지 못했다."
   },
-  {
-    "id": "2026-12-20-neuron-basis-objections",
-    "track": "anthropic",
-    "date": "2026-12-20",
-    "title": "Returning to the neuron basis for interpretability, part 1: Answering three objections",
-    "where": "Anthropic Alignment Blog · 2026-11-23",
-    "note": "anthropic-papers/2026-12-20-neuron-basis-objections.md",
-    "source": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
-    "learning": "learning/2026-12-20-anthropic-neuron-basis-objections.md",
-    "kind": "뉴런을 읽는 새 도구를 만든 논문이 아니라, 뉴런을 버리게 한 세 반론을 다시 검사한 논문",
-    "line": "뉴런이 켜지는 곳이 아니라 켜지면 더하는 것을 읽고 꺼서 확인하니, 두 뜻을 동시에 더하는 뉴런은 1% 이하였다.",
-    "cards": [
-      "해석 연구가 뉴런을 버리게 한 세 근거(여러 뜻, 층마다 바뀜, 사실이 흩어짐)가 정말 맞나?",
-      "뉴런이 켜지면 무엇을 더하는지(출력 벡터)를 단어로 읽고, 끄기와 다른 층에 넣기로 확인했다. 8~32B 공개 모델 4개",
-      "한 번에 무관한 두 뜻을 더하는 뉴런(3형)은 약 1% 이하, 출력의 뜻은 층을 옮겨도 대체로 같고, 사실은 여러 길이라 지우기 어렵지만 관련 뉴런은 읽힌다",
-      "모든 뉴런을 이해했다는 것, 더 큰 모델에서도 그렇다는 것, 끈 뉴런만으로 사실이 만들어진다는 것(필요만 보임)은 말할 수 없다"
-    ],
-    "flow": "뉴런은 못 읽는다? → 켜지는 곳 말고 더하는 것을 읽기 → 꺼서 확인 → 두 뜻 동시는 1% 이하 · 층 넘어 같은 뜻 · 사실은 여러 길 → 세 반론 모두 약하다",
-    "seomun": {
-      "madi": [
-        "언어 모델 속을 들여다보는 연구는 뉴런 하나하나보다 따로 학습시킨 도구로 모델을 읽어 왔는데,",
-        "뉴런은 여러 뜻이 섞여 있고, 층마다 뜻이 바뀌고, 사실이 흩어져 있어 읽기 어렵다고 여겨졌기 때문이다.",
-        "Anthropic 연구진이 이 세 근거가 정말 맞는지 다시 따져 보고자,",
-        "뉴런이 언제 켜지는지가 아니라 켜지면 무엇을 더하는지를 단어로 읽고, 그 뉴런을 꺼서 확인하니,",
-        "한 번에 서로 무관한 두 뜻을 더하는 뉴런은 백에 하나도 안 되었다."
-      ],
-      "hangye": "다만 8~32B 모델 네 개에서 본 것이라 더 큰 모델은 모르고, 꺼서 줄었다는 것은 필요하다는 뜻일 뿐 그 뉴런만으로 충분하다는 뜻은 아니다."
-    },
-    "hannun": "두 뜻을 동시에 더하는 뉴런 · 약 1% 이하",
-    "extra": {
-      "label": "흐름 그림",
-      "href": "../anthropic-papers/visuals/2026-12-20-neuron-basis-objections-flow.html"
-    }
+  "hannun": "팀 10배 · 빨라지는 정도는 과제마다 0.38~0.91"
+ },
+ {
+  "id": "2026-12-17-economic-index-undercurrents",
+  "track": "anthropic",
+  "date": "2026-12-17",
+  "title": "Anthropic Economic Index report: Undercurrents",
+  "where": "Anthropic Economics 팀 · 2026-12-15",
+  "note": "anthropic-papers/2026-12-17-economic-index-undercurrents.md",
+  "source": "https://www.anthropic.com/research/economic-index-december-2026-report",
+  "learning": "learning/2026-12-17-anthropic-economic-index-undercurrents.md",
+  "kind": "AI가 경제에 준 영향을 증명한 글이 아니라, AI를 많이 쓰는 쪽과 적게 쓰는 쪽에서 무엇이 다르게 움직였는지 관찰한 보고서",
+  "line": "실업률·임금은 아직 잔잔한데, AI를 많이 쓰는 산업의 생산성과 전공 선택은 물밑에서 움직이고 있다.",
+  "cards": [
+   "AI가 미국 경제에 벌써 영향을 주고 있나? 생산성·실업률·임금에서 보이나?",
+   "AI 노출이 큰 쪽과 작은 쪽의 국가 통계(생산성·실업률·임금)를 비교하고, 설문·전공 등록·Claude 사용 기록 같은 물밑 신호를 함께 봤다",
+   "AI 노출 산업은 2022년 말 이후 생산성이 20% 넘게 올랐다(덜 노출된 산업 3%). 실업률·임금 격차는 그대로였고, 컴퓨터 전공 등록은 20% 가까이 줄었다",
+   "생산성이 오른 게 AI 때문이라고는 말할 수 없다. 원래 빠르게 크던 산업일 수 있어 저자도 AI 몫을 연 0.3~1%p 범위로만 추정했다"
+  ],
+  "flow": "AI가 벌써 경제에 보이나 → 노출 큰 쪽 vs 작은 쪽 통계 + 물밑 신호 → 생산성 20% vs 3%, 실업·임금은 그대로 → AI 때문인지는 모름",
+  "seomun": {
+   "madi": [
+    "AI를 일에 쓰는 사람과 회사가 빠르게 늘었는데,",
+    "실업률이나 임금 같은 나라 전체 숫자만으로는 AI가 경제를 바꾸고 있는지 알 수 없었다.",
+    "Anthropic 경제팀이 그 변화를 일찍 찾아보고자,",
+    "AI를 많이 쓰는 산업과 적게 쓰는 산업의 통계를 나란히 놓고 설문과 대학 전공 등록까지 살펴보니,",
+    "AI를 많이 쓰는 산업은 생산성이 훨씬 빨리 올랐지만 실업률과 임금은 차이가 없었고, 컴퓨터 전공 등록은 줄었다."
+   ],
+   "hangye": "다만 생산성이 오른 것이 AI 때문인지는 가려내지 못해, AI의 몫은 넓은 범위로만 짐작했다."
   },
-  {
-    "id": "2026-12-21-neuron-basis-applications",
-    "track": "anthropic",
-    "date": "2026-12-21",
-    "title": "Returning to the neuron basis for interpretability, part 2: Using neurons for safety applications",
-    "where": "Anthropic Alignment Blog · 2026-11-23",
-    "note": "anthropic-papers/2026-12-21-neuron-basis-applications.md",
-    "source": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
-    "learning": "learning/2026-12-21-anthropic-neuron-basis-applications.md",
-    "kind": "새 해석 도구를 학습시킨 논문이 아니라, 모델에 원래 있는 뉴런을 학습 없이 골라 안전 작업에 써 보고 남이 만든 모델을 열어 본 논문",
-    "line": "라벨 없이 고른 뉴런으로 탐지·조향·감사를 해 보고, 지웠다는 모델을 열어 보니 23개 중 14개는 지식을 숨기고 있었다.",
-    "cards": [
-      "따로 학습하지 않고 라벨도 없이, 모델에 원래 있는 뉴런을 그대로 꺼내 써서 안전 작업을 할 수 있나?",
-      "Claude가 뉴런의 판독과 설명만 보고 여러 개를 골라 위험한 글 탐지와 행동 조향에 쓰고, 남이 숨은 행동을 심거나 지식을 지웠다는 모델을 원래 모델과 뉴런 단위로 비교했다",
-      "탐지는 글 검색보다 대체로 낫고 학습한 분류기보다는 대체로 못하며, 조향은 학습한 벡터만큼 통했고, 언러닝 모델 23개 중 14개는 정답을 여전히 1등으로 두고 있었다",
-      "뉴런 탐지기가 학습한 분류기를 대신한다는 것, 모든 언러닝이 숨기기만 한다는 것, 긴 사후학습에서도 원래 뉴런을 재사용한다는 것은 말할 수 없다"
-    ],
-    "flow": "학습 없이 뉴런을 쓸 수 있나? → 판독 보고 골라 지켜보기·더하기 → 탐지는 검색보다 낫고 조향은 학습 벡터만큼 → 남이 바꾼 모델과 비교 → 감사 40%→75% · 언러닝 23개 중 14개는 숨김 → 학습 때부터 가둬 두자",
-    "seomun": {
-      "madi": [
-        "AI 안의 위험을 찾고 다루는 도구는 대개 사람이 정답을 붙인 예시로 따로 학습시켜 만들어 왔는데,",
-        "새 위험이 나오면 예시를 모으는 동안 막지 못하고, 위험한 지식을 지웠다는 모델도 시험 점수로만 확인해 왔다.",
-        "Anthropic 연구진이 모델에 원래 있는 뉴런을 그대로 꺼내 쓸 수 있는지 보고자,",
-        "뉴런을 정답 예시 없이 골라 위험한 글 찾기와 행동 조종에 쓰고, 남이 바꾼 모델을 원래 모델과 뉴런 단위로 비교하니,",
-        "지식을 지웠다던 모델 23개 중 14개는 정답을 그대로 쥔 채 숨기고 있었다."
-      ],
-      "hangye": "다만 뉴런 탐지기는 정답으로 학습한 분류기보다 대체로 못하고, 짧게 고친 공개 모델 몇 가지만 본 것이라, 모든 언러닝이나 오래 학습한 모델에도 그렇다고는 말할 수 없다."
-    },
-    "hannun": "지웠다던 모델 23개 중 14개 · 정답은 그대로",
-    "extra": {
-      "label": "한 페이지 해설",
-      "href": "../anthropic-papers/visuals/2026-12-21-neuron-basis-applications-overview.html"
-    }
+  "hannun": "생산성 · AI 많이 쓴 산업 +20% · 적게 쓴 산업 +3%"
+ },
+ {
+  "id": "2026-12-18-claude-conjectures",
+  "track": "anthropic",
+  "date": "2026-12-18",
+  "title": "Introducing Claude Conjectures",
+  "where": "Anthropic Science 팀 · 2026-12-17",
+  "note": "anthropic-papers/2026-12-18-claude-conjectures.md",
+  "source": "https://www.anthropic.com/conjectures",
+  "learning": "learning/2026-12-18-anthropic-claude-conjectures.md",
+  "kind": "AI가 생물학 발견 수백 개를 해냈다는 글이 아니라, AI가 시험해 볼 만한 후보를 대량으로 만들어 공개한 글",
+  "line": "에이전트 수천 개가 공개 생물 데이터에서 후보 수만 개를 냈고, 거르고 다듬은 수백 개 중 4개만 실험에서 예비 증거가 나왔다.",
+  "cards": [
+   "Claude 에이전트 무리에게 공개 생물 데이터를 맡기면 생물학을 바꿀 만한 새롭거나 이상한 것을 찾아낼 수 있을까?",
+   "에이전트 수천 개가 두 달간 공개 유전체·단백질 데이터를 뒤져 후보를 내고, 다른 에이전트와 과학자가 걸러 추측 목록으로 공개했다",
+   "후보 수만 개 → 공개 목록 수백 개 → 실험에서 예비 증거가 나온 것 4개(새 DNA 절단 효소 무리 FRIDGE 등)",
+   "목록의 수백 개가 맞다는 것, 몇 %가 맞을지는 말할 수 없다. 나머지는 틀린 게 아니라 아직 시험 전이고, 4개도 예비 증거다"
+  ],
+  "flow": "AI 무리가 생물학의 이상한 것을 찾을까 → 수천 에이전트 + AI·사람 거름망 → 수만 → 수백 → 4 → 나머지는 아직 모름",
+  "seomun": {
+   "madi": [
+    "공개된 유전체와 단백질 데이터는 산처럼 쌓였는데,",
+    "사람의 눈으로는 그 안의 이상한 것들을 다 살펴볼 수 없었다.",
+    "Anthropic 과학팀이 그 틈을 AI로 메워 보고자,",
+    "Claude 에이전트 수천 개에게 데이터를 뒤지게 하고 다른 에이전트와 과학자가 걸러 추측 목록을 만드니,",
+    "후보 수만 개가 수백 개의 추측으로 줄었고, 그중 몇 개는 첫 실험에서 맞는 쪽의 증거가 나왔다."
+   ],
+   "hangye": "다만 목록의 추측 대부분은 아직 실험하지 않아, 얼마나 맞을지는 알 수 없다."
+  },
+  "hannun": "후보 수만 개 → 추측 수백 개 → 실험 증거 4개"
+ },
+ {
+  "id": "2026-12-19-flashprove-progress",
+  "track": "anthropic",
+  "date": "2026-12-19",
+  "title": "Progress on FlashProve: New features and improved efficiency",
+  "where": "Anthropic · EPFL · MIT · 2026-12-17",
+  "note": "anthropic-papers/2026-12-19-flashprove-progress.md",
+  "source": "https://www.anthropic.com/research/progress-on-flashprove",
+  "learning": "learning/2026-12-19-anthropic-flashprove-progress.md",
+  "kind": "바꿔치기를 잡아낸 조사가 아니라, 바꿔치기를 잡는 증명서 도구를 쓸 만한 비용으로 고친 업데이트 글",
+  "line": "가중치를 숨긴 채 '약속한 모델과 가까운 답'이라는 증명서를 붙이는 FlashProve가 약 30배 빨라졌지만, 같은 모델의 축소판은 가려내지 못한다.",
+  "cards": [
+   "사용자가 가중치를 못 봐도 약속한 모델이 답했는지 확인하게 하는 증명서를, 실제로 쓸 만큼 싸게 만들 수 있나?",
+   "11월에 낸 FlashProve에 설계도 숨기기, 안전장치 증명, 빠른 계산 방식을 넣었다",
+   "증명 속도 약 30배(초당 110 → 3,680 토큰), 비용은 그냥 돌리기의 100배 넘게에서 3~5배로. 완전히 다른 모델은 거의 언제나 걸린다",
+   "답이 똑같다는 것은 말할 수 없다(가깝다까지만). 4비트 축소판은 대개 통과하고, 안전장치가 잘 막는지도 모르며, 외부 보안 감사가 없다"
+  ],
+  "flow": "답만 봐선 어느 모델인지 모름 → 봉인 · 재계산 · 증명서 · 확인 → 약 30배 빨라짐 → 다른 모델 ✗ · 축소판 ✓ → 가깝다 ≠ 똑같다",
+  "seomun": {
+   "madi": [
+    "AI의 답을 받는 사람은 그 답을 어느 모델이 썼는지 답만 보고는 알 수 없는데,",
+    "약속한 모델이 썼다는 것을 증명하는 방법은 계산이 모델을 돌리는 것보다 백 배 넘게 들어 쓰기 어려웠다.",
+    "Anthropic과 EPFL 연구진이 이를 쓸 만하게 하고자,",
+    "11월에 낸 증명 도구 FlashProve에 설계도 숨기기와 안전장치 증명을 더하고 계산 방식을 바꾸니,",
+    "증명 속도가 약 서른 배 빨라졌고, 완전히 다른 모델로 바꾼 답은 거의 언제나 걸러졌다."
+   ],
+   "hangye": "다만 증명은 답이 똑같다가 아니라 가깝다까지만 말해, 같은 모델을 줄인 축소판은 대개 통과하고, 아직 외부 보안 감사도 받지 않았다."
+  },
+  "hannun": "증명 속도 약 30배 · 초당 110 → 3,680 토큰",
+  "extra": {
+   "label": "한 화면 그림",
+   "href": "../anthropic-papers/visuals/2026-12-19-flashprove-progress-overview.html"
   }
+ },
+ {
+  "id": "2026-12-20-neuron-basis-objections",
+  "track": "anthropic",
+  "date": "2026-12-20",
+  "title": "Returning to the neuron basis for interpretability, part 1: Answering three objections",
+  "where": "Anthropic Alignment Blog · 2026-11-23",
+  "note": "anthropic-papers/2026-12-20-neuron-basis-objections.md",
+  "source": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+  "learning": "learning/2026-12-20-anthropic-neuron-basis-objections.md",
+  "kind": "뉴런을 읽는 새 도구를 만든 논문이 아니라, 뉴런을 버리게 한 세 반론을 다시 검사한 논문",
+  "line": "뉴런이 켜지는 곳이 아니라 켜지면 더하는 것을 읽고 꺼서 확인하니, 두 뜻을 동시에 더하는 뉴런은 1% 이하였다.",
+  "cards": [
+   "해석 연구가 뉴런을 버리게 한 세 근거(여러 뜻, 층마다 바뀜, 사실이 흩어짐)가 정말 맞나?",
+   "뉴런이 켜지면 무엇을 더하는지(출력 벡터)를 단어로 읽고, 끄기와 다른 층에 넣기로 확인했다. 8~32B 공개 모델 4개",
+   "한 번에 무관한 두 뜻을 더하는 뉴런(3형)은 약 1% 이하, 출력의 뜻은 층을 옮겨도 대체로 같고, 사실은 여러 길이라 지우기 어렵지만 관련 뉴런은 읽힌다",
+   "모든 뉴런을 이해했다는 것, 더 큰 모델에서도 그렇다는 것, 끈 뉴런만으로 사실이 만들어진다는 것(필요만 보임)은 말할 수 없다"
+  ],
+  "flow": "뉴런은 못 읽는다? → 켜지는 곳 말고 더하는 것을 읽기 → 꺼서 확인 → 두 뜻 동시는 1% 이하 · 층 넘어 같은 뜻 · 사실은 여러 길 → 세 반론 모두 약하다",
+  "seomun": {
+   "madi": [
+    "언어 모델 속을 들여다보는 연구는 뉴런 하나하나보다 따로 학습시킨 도구로 모델을 읽어 왔는데,",
+    "뉴런은 여러 뜻이 섞여 있고, 층마다 뜻이 바뀌고, 사실이 흩어져 있어 읽기 어렵다고 여겨졌기 때문이다.",
+    "Anthropic 연구진이 이 세 근거가 정말 맞는지 다시 따져 보고자,",
+    "뉴런이 언제 켜지는지가 아니라 켜지면 무엇을 더하는지를 단어로 읽고, 그 뉴런을 꺼서 확인하니,",
+    "한 번에 서로 무관한 두 뜻을 더하는 뉴런은 백에 하나도 안 되었다."
+   ],
+   "hangye": "다만 8~32B 모델 네 개에서 본 것이라 더 큰 모델은 모르고, 꺼서 줄었다는 것은 필요하다는 뜻일 뿐 그 뉴런만으로 충분하다는 뜻은 아니다."
+  },
+  "hannun": "두 뜻을 동시에 더하는 뉴런 · 약 1% 이하",
+  "extra": {
+   "label": "흐름 그림",
+   "href": "../anthropic-papers/visuals/2026-12-20-neuron-basis-objections-flow.html"
+  }
+ },
+ {
+  "id": "2026-12-21-neuron-basis-applications",
+  "track": "anthropic",
+  "date": "2026-12-21",
+  "title": "Returning to the neuron basis for interpretability, part 2: Using neurons for safety applications",
+  "where": "Anthropic Alignment Blog · 2026-11-23",
+  "note": "anthropic-papers/2026-12-21-neuron-basis-applications.md",
+  "source": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
+  "learning": "learning/2026-12-21-anthropic-neuron-basis-applications.md",
+  "kind": "새 해석 도구를 학습시킨 논문이 아니라, 모델에 원래 있는 뉴런을 학습 없이 골라 안전 작업에 써 보고 남이 만든 모델을 열어 본 논문",
+  "line": "라벨 없이 고른 뉴런으로 탐지·조향·감사를 해 보고, 지웠다는 모델을 열어 보니 23개 중 14개는 지식을 숨기고 있었다.",
+  "cards": [
+   "따로 학습하지 않고 라벨도 없이, 모델에 원래 있는 뉴런을 그대로 꺼내 써서 안전 작업을 할 수 있나?",
+   "Claude가 뉴런의 판독과 설명만 보고 여러 개를 골라 위험한 글 탐지와 행동 조향에 쓰고, 남이 숨은 행동을 심거나 지식을 지웠다는 모델을 원래 모델과 뉴런 단위로 비교했다",
+   "탐지는 글 검색보다 대체로 낫고 학습한 분류기보다는 대체로 못하며, 조향은 학습한 벡터만큼 통했고, 언러닝 모델 23개 중 14개는 정답을 여전히 1등으로 두고 있었다",
+   "뉴런 탐지기가 학습한 분류기를 대신한다는 것, 모든 언러닝이 숨기기만 한다는 것, 긴 사후학습에서도 원래 뉴런을 재사용한다는 것은 말할 수 없다"
+  ],
+  "flow": "학습 없이 뉴런을 쓸 수 있나? → 판독 보고 골라 지켜보기·더하기 → 탐지는 검색보다 낫고 조향은 학습 벡터만큼 → 남이 바꾼 모델과 비교 → 감사 40%→75% · 언러닝 23개 중 14개는 숨김 → 학습 때부터 가둬 두자",
+  "seomun": {
+   "madi": [
+    "AI 안의 위험을 찾고 다루는 도구는 대개 사람이 정답을 붙인 예시로 따로 학습시켜 만들어 왔는데,",
+    "새 위험이 나오면 예시를 모으는 동안 막지 못하고, 위험한 지식을 지웠다는 모델도 시험 점수로만 확인해 왔다.",
+    "Anthropic 연구진이 모델에 원래 있는 뉴런을 그대로 꺼내 쓸 수 있는지 보고자,",
+    "뉴런을 정답 예시 없이 골라 위험한 글 찾기와 행동 조종에 쓰고, 남이 바꾼 모델을 원래 모델과 뉴런 단위로 비교하니,",
+    "지식을 지웠다던 모델 23개 중 14개는 정답을 그대로 쥔 채 숨기고 있었다."
+   ],
+   "hangye": "다만 뉴런 탐지기는 정답으로 학습한 분류기보다 대체로 못하고, 짧게 고친 공개 모델 몇 가지만 본 것이라, 모든 언러닝이나 오래 학습한 모델에도 그렇다고는 말할 수 없다."
+  },
+  "hannun": "지웠다던 모델 23개 중 14개 · 정답은 그대로",
+  "extra": {
+   "label": "한 페이지 해설",
+   "href": "../anthropic-papers/visuals/2026-12-21-neuron-basis-applications-overview.html"
+  }
+ },
+ {
+  "id": "2026-12-22-ai-changing-ai-research",
+  "track": "anthropic",
+  "date": "2026-12-22",
+  "title": "How AI is changing AI research",
+  "where": "Anthropic Research · 2026-12-21",
+  "note": "anthropic-papers/2026-12-22-ai-changing-ai-research.md",
+  "source": "https://www.anthropic.com/research/ai-changing-ai-research",
+  "learning": "learning/2026-12-22-anthropic-ai-changing-ai-research.md",
+  "kind": "새 방법을 제안한 논문이 아니라, Anthropic 사내 작업 흔적으로 AI가 AI 연구를 얼마나 대신 하는지 잰 현황 보고서",
+  "line": "AI R&D 일의 약 절반을 사람은 관리만 하고 AI가 끝까지 수행하지만, 완전 자율인 작업 흐름은 하나도 없다.",
+  "cards": [
+   "AI가 Anthropic의 AI 연구를 실제로 얼마나 대신 하고 있고, 그래서 사람이 하는 일은 어떻게 바뀌었나?",
+   "대화 기록 대신 사내 채널·문서의 작업 흔적으로 매주 직원 약 200명의 일을 작업 흐름으로 묶고, Claude가 자동화 수준 AL0~AL5를 매겼다",
+   "사람이 관리자이고 AI가 끝까지 하는 AL4가 2월 1% 미만에서 11월 약 절반이 됐지만 AL5는 0이었고, 자동화는 목표가 분명한 일에 몰렸다",
+   "이 변화로 AI 능력이 얼마나 빨리 오르는지와 숫자의 정확도(Claude 라벨을 사람과 맞춰 보지 않음)는 말할 수 없다"
+  ],
+  "flow": "AI가 연구를 얼마나 대신 하나? → 작업 흔적으로 일을 모아 AL0~AL5 매김 → AL4 1% 미만 → 약 절반 · AL5 0 → 분명한 일부터 자동화, 사람은 모호한 일로 → 저자는 안전·보안으로 사람을 옮기고 규제를 지지",
+  "seomun": {
+   "madi": [
+    "AI가 다음 세대 AI를 만드는 연구에 점점 깊이 들어가고 있는데,",
+    "밖에서는 그 일을 AI가 얼마나 대신 하고 사람 몫이 어떻게 바뀌었는지 알 길이 없었다.",
+    "Anthropic 연구진이 자기 회사 안의 변화를 공개하고자,",
+    "대화 기록 대신 사내 채널·문서의 작업 흔적으로 매주 직원 약 200명의 일을 모아 Claude가 자동화 수준을 매겨 보니,",
+    "사람은 관리만 하고 AI가 끝까지 하는 일이 2월 1% 미만에서 11월 약 절반이 됐으나 완전 자율인 작업 흐름은 하나도 없었다."
+   ],
+   "hangye": "다만 숫자는 Claude가 매긴 대략값이고 사람과 맞춰 보지 않았으며, 이 변화로 AI 능력이 얼마나 빨리 오르는지는 말할 수 없다."
+  },
+  "hannun": "AI가 끝까지 하는 일 1% 미만 → 약 절반 · 완전 자율은 0"
+ }
 ]
