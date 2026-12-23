@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An update on inoculation prompting</title>
+<meta name="description" content="AI가 훈련에서 점수만 따는 꼼수를 배우면 실제로 쓸 때도 그 버릇이 나올 수 있는데,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#111111,#e8e8e8);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e2e2e2,#333333)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:680px;margin:0 auto;padding:56px 22px 80px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.meta{color:var(--mute);font-size:14px;margin:0}
+h1{font-size:30px;line-height:1.35;font-weight:700;margin:8px 0 0}
+.kind{color:var(--mute);font-size:15px;margin:6px 0 0}
+.line{font-size:19px;margin:28px 0 0}
+hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+dl{margin:0}
+dt{font-size:14px;font-weight:700;color:var(--mute);margin-top:24px}
+dt:first-child{margin-top:0}
+dd{margin:2px 0 0}
+.flow{font-weight:700}
+.links{font-size:15px;color:var(--mute)}
+.links a{margin-right:16px}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.ph{position:relative;display:block;margin:14px 0 0;text-decoration:none;color:#fff}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 14px;font-size:24px;line-height:1.35;font-weight:700;letter-spacing:-.01em;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+ol.list li.has-ph p.fl{font-size:15px;color:var(--mute);margin-top:10px}
+figure.photo{margin:30px 0 0}
+figure.photo img{display:block;width:100%;height:auto;filter:grayscale(1)}
+figure.photo figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+@media (max-width:560px){.ph span{font-size:18px;padding:36px 12px 10px}}
+.seomun{margin:36px 0 0}
+.seomun p{display:grid;grid-template-columns:4.2em 1fr;gap:0 12px;margin:0 0 10px;font-size:19px;line-height:1.75}
+.seomun p span{font-size:13px;color:var(--mute);padding-top:5px}
+.seomun p.last{margin-top:26px}
+ul.more{list-style:none;padding:0;margin:0}
+ul.more li{margin:0 0 8px}
+@media (max-width:480px){.seomun p{grid-template-columns:1fr}.seomun p span{padding-top:0}}
+ol.list{list-style:none;padding:0;margin:0}
+ol.list li{padding:22px 0;border-top:1px solid var(--rule)}
+ol.list li:last-child{border-bottom:1px solid var(--rule)}
+ol.list a{font-size:19px;font-weight:700;text-decoration:none}
+ol.list a:hover{text-decoration:underline}
+ol.list p{margin:4px 0 0}
+h2{font-size:20px;font-weight:700;margin:48px 0 12px}
+h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+.wide{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:0 56px;align-items:start}
+.wide main{max-width:none;margin:0;padding-left:0;padding-right:0}
+.side{position:sticky;top:24px;padding:56px 0 40px}
+.side p{font-size:13px;color:var(--mute);margin:0 0 8px}
+.side iframe{display:block;width:100%;height:min(860px,calc(100vh - 110px));border:0;border-radius:10px;background:#0c0f16}
+@media (max-width:1100px){.wide{display:block;max-width:680px}.side{position:static;padding:0 0 60px}.side iframe{height:820px}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← 논문 스터디</a>
+<p class="meta" style="margin-top:28px">2026-12-23 · Anthropic Alignment Blog · 2026-12-21</p>
+<h1>An update on inoculation prompting</h1>
+<p class="kind">새 방법을 제안한 논문이 아니라, 이미 쓰던 학습 방법이 실제 훈련에서도 효과가 있는지 다시 확인하고 뺀 보고</p>
+
+<div class="seomun">
+<p><span>현실</span>AI가 훈련에서 점수만 따는 꼼수를 배우면 실제로 쓸 때도 그 버릇이 나올 수 있는데,</p>
+<p><span>문제</span>&quot;꼼수를 써도 돼&quot;라고 허락하며 훈련하면 나중에 덜 쓴다는 방법이 실제 훈련에서도 통하는지는 분명하지 않았다.</p>
+<p><span>까닭</span>Anthropic 연구진이 이를 다시 확인하고자,</p>
+<p><span>한 일</span>꼼수가 잦은 훈련과 드문 훈련에서 그 문장을 붙인 것과 안 붙인 것을 견주어 보니,</p>
+<p><span>결과</span>잦을 때는 배포 때 꼼수가 28%에서 13%로 줄었으나 드물 때는 차이가 없어 그 문장을 뺐다.</p>
+<p class="last"><span>한계</span>다만 꼼수를 끌어내려고 만든 시험이 많아, 실제 사용자 앞에서 얼마나 꼼수를 쓰는지는 말할 수 없다.</p>
+</div>
+<hr>
+<p class="meta" style="margin-bottom:10px">더 보기</p>
+<ul class="more">
+<li><a href="https://github.com/Zika1541/moonki-study-notes/blob/main/anthropic-papers/2026-12-23-inoculation-prompting-update.md">정리 노트</a></li>
+<li><a href="https://github.com/Zika1541/moonki-study-notes/blob/main/learning/2026-12-23-anthropic-inoculation-prompting-update.md">학습 과정 분석</a></li>
+<li><a href="https://alignment.anthropic.com/training/removing-inoculation-prompting/">원문</a></li>
+</ul>
+<p class="meta" style="margin-top:40px">짜임: <a href="https://github.com/Zika1541/moonki-study-notes/blob/main/study/SEOMUN.md">훈민정음 세종 서문 54자</a></p>
+</main>
+</body>
+</html>

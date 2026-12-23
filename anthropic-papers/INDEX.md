@@ -6,6 +6,7 @@
 
 | 날짜 | 제목 | 링크 | 노트 파일 | 학습 분석 |
 |---|---|---|---|---|
+| 2026-12-23 | An update on inoculation prompting | [원문](https://alignment.anthropic.com/training/removing-inoculation-prompting/) | [노트](./2026-12-23-inoculation-prompting-update.md) | [분석](../learning/2026-12-23-anthropic-inoculation-prompting-update.md) |
 | 2026-12-22 | How AI is changing AI research | [원문](https://www.anthropic.com/research/ai-changing-ai-research) | [노트](./2026-12-22-ai-changing-ai-research.md) | [분석](../learning/2026-12-22-anthropic-ai-changing-ai-research.md) |
 | 2026-12-21 | Returning to the neuron basis for interpretability, part 2: Using neurons for safety applications | [원문](https://alignment.anthropic.com/2026/neuron-basis-applications/) | [노트](./2026-12-21-neuron-basis-applications.md) · [시각 자료](./visuals/2026-12-21-neuron-basis-applications-overview.html) | [분석](../learning/2026-12-21-anthropic-neuron-basis-applications.md) |
 | 2026-12-20 | Returning to the neuron basis for interpretability, part 1: Answering three objections | [원문](https://alignment.anthropic.com/2026/neuron-basis-theory/) | [노트](./2026-12-20-neuron-basis-objections.md) · [시각 자료](./visuals/2026-12-20-neuron-basis-objections-flow.html) | [분석](../learning/2026-12-20-anthropic-neuron-basis-objections.md) |
