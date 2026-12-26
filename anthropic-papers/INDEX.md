@@ -6,6 +6,7 @@
 
 | 날짜 | 제목 | 링크 | 노트 파일 | 학습 분석 |
 |---|---|---|---|---|
+| 2026-12-25 | Tools for building a golden library for all of mathematics | [원문](https://www.anthropic.com/research/tools-for-a-golden-library) | [노트](./2026-12-25-golden-library.md) | [분석](../learning/2026-12-25-anthropic-golden-library.md) |
 | 2026-12-24 | Anthropic's alignment evaluations | [원문](https://alignment.anthropic.com/training/evaluations/) | [노트](./2026-12-24-alignment-evaluations.md) | [분석](../learning/2026-12-24-anthropic-alignment-evaluations.md) |
 | 2026-12-23 | An update on inoculation prompting | [원문](https://alignment.anthropic.com/training/removing-inoculation-prompting/) | [노트](./2026-12-23-inoculation-prompting-update.md) | [분석](../learning/2026-12-23-anthropic-inoculation-prompting-update.md) |
 | 2026-12-22 | How AI is changing AI research | [원문](https://www.anthropic.com/research/ai-changing-ai-research) | [노트](./2026-12-22-ai-changing-ai-research.md) | [분석](../learning/2026-12-22-anthropic-ai-changing-ai-research.md) |
