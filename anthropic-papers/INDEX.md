@@ -6,6 +6,7 @@
 
 | 날짜 | 제목 | 링크 | 노트 파일 | 학습 분석 |
 |---|---|---|---|---|
+| 2026-12-27 | Anthropic's alignment training interventions | [원문](https://alignment.anthropic.com/training/interventions/) | [노트](./2026-12-27-alignment-training-interventions.md) | [분석](../learning/2026-12-27-anthropic-alignment-training-interventions.md) |
 | 2026-12-26 | Will Claude discover dark matter? No, but it can help (a lot) | [원문](https://www.anthropic.com/research/will-claude-discover-dark-matter) | [노트](./2026-12-26-claude-dark-matter.md) | [분석](../learning/2026-12-26-anthropic-claude-dark-matter.md) |
 | 2026-12-25 | Tools for building a golden library for all of mathematics | [원문](https://www.anthropic.com/research/tools-for-a-golden-library) | [노트](./2026-12-25-golden-library.md) | [분석](../learning/2026-12-25-anthropic-golden-library.md) |
 | 2026-12-24 | Anthropic's alignment evaluations | [원문](https://alignment.anthropic.com/training/evaluations/) | [노트](./2026-12-24-alignment-evaluations.md) | [분석](../learning/2026-12-24-anthropic-alignment-evaluations.md) |

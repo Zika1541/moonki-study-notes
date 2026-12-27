@@ -764,5 +764,35 @@
    "hangye": "다만 Claude는 요청하지 않은 가정을 말없이 넣었고, 이 설계가 실제로 작동하는지와 액시온이 있는지는 실험을 해 봐야 안다."
   },
   "hannun": "암흑물질 검출기 설계비, AI로 약 절반"
+ },
+ {
+  "id": "2026-12-27-alignment-training-interventions",
+  "track": "anthropic",
+  "date": "2026-12-27",
+  "title": "Anthropic's alignment training interventions",
+  "where": "Anthropic Alignment Blog · 2026-12-21",
+  "note": "anthropic-papers/2026-12-27-alignment-training-interventions.md",
+  "source": "https://alignment.anthropic.com/training/interventions/",
+  "learning": "learning/2026-12-27-anthropic-alignment-training-interventions.md",
+  "kind": "새 실험 논문이 아니라, Anthropic이 지금 Claude에 쓰는 정렬 훈련 전체를 공개한 현황 보고",
+  "line": "사전학습·SFT·RL 1·2단계 4곳 모두에 정렬 장치를 넣고 합치면 정렬 점수가 좋아지지만, 장치별 효과는 따로 재지 않았고 안 통한 장치는 빼며 계속 바꾼다.",
+  "cards": [
+   "정렬 기법들이 Claude 훈련 안에서 어떻게 맞물리는지 전체 그림을 공개하면 어떻게 생겼나?",
+   "훈련 4칸(사전학습·SFT·RL 1단계·RL 2단계) 모두에 넣은 정렬 장치를 정리하고, 효과가 없어 뺀 장치까지 공개했다",
+   "장치를 합치면 측정하는 정렬 성질 여러 개가 좋아지고, RL 2단계(태도 훈련)는 정렬 평가를 대체로 좋게 하거나 영향이 없다",
+   "장치마다 따로 잰 효과, 평가가 미묘하고 드문 실패까지 잡는지는 모르며, 따라 할 처방도 아니다"
+  ],
+  "flow": "장치를 따로따로 발표해 왔다 → 훈련 4칸 전부에 어떻게 넣었는지 공개 → 합치면 정렬 점수가 좋아짐 → 안 통한 장치(헌법 글 효과 작음, 인오큘레이션)는 빼고 계속 바꿈",
+  "seomun": {
+   "madi": [
+    "Anthropic은 Claude를 착하게 행동하게 만드는 정렬 기법들을 하나씩 발표해 왔는데,",
+    "그 기법들이 한 모델의 훈련 안에서 어떻게 맞물리는지는 밖에서 알 수 없었다.",
+    "Anthropic이 프런티어 모델 정렬 훈련의 투명성을 높이고자,",
+    "사전학습·SFT·RL 1단계·RL 2단계 네 곳에 넣은 장치를 모두 정리하고 효과가 없어 뺀 장치까지 공개하니,",
+    "장치를 합치면 측정하는 정렬 성질 여러 개가 좋아지고 태도 훈련(RL 2단계)은 평가를 대체로 좋게 했다."
+   ],
+   "hangye": "다만 장치마다 효과를 따로 재지 않았고 평가도 불완전해, 이것은 지금 모습을 찍은 사진일 뿐 따라 할 처방은 아니다."
+  },
+  "hannun": "정렬 장치, 훈련 4곳 모두에"
  }
 ]
