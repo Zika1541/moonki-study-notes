@@ -6,6 +6,7 @@
 
 | 날짜 | 제목 | 링크 | 노트 파일 | 학습 분석 |
 |---|---|---|---|---|
+| 2026-12-29 | Interpretability team priorities update | [원문](https://transformer-circuits.pub/2026/priorities-update/index.html) | [노트](./2026-12-29-interp-priorities-update.md) | [분석](../learning/2026-12-29-anthropic-interp-priorities-update.md) |
 | 2026-12-28 | How many neurons does a model use to store someone's birthday? | [원문](https://transformer-circuits.pub/2026/birthyears/index.html) | [노트](./2026-12-28-birthyear-neurons.md) | [분석](../learning/2026-12-28-anthropic-birthyear-neurons.md) |
 | 2026-12-27 | Anthropic's alignment training interventions | [원문](https://alignment.anthropic.com/training/interventions/) | [노트](./2026-12-27-alignment-training-interventions.md) | [분석](../learning/2026-12-27-anthropic-alignment-training-interventions.md) |
 | 2026-12-26 | Will Claude discover dark matter? No, but it can help (a lot) | [원문](https://www.anthropic.com/research/will-claude-discover-dark-matter) | [노트](./2026-12-26-claude-dark-matter.md) | [분석](../learning/2026-12-26-anthropic-claude-dark-matter.md) |
